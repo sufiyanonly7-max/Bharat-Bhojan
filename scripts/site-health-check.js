@@ -62,7 +62,7 @@ async function runHealthCheck() {
     }));
 
     await testEndpoint('Explore Foods Page', '/explore.html', res => ({
-        pass: res.status === 200 && res.body.includes('Explore Traditional Indian Foods'),
+        pass: res.status === 200 && res.body.includes('Explore the Food Atlas'),
         reason: `Status ${res.status} or missing heading`
     }));
 

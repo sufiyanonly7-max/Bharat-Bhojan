@@ -63,7 +63,7 @@ async function runFullAudit() {
 
         // Step 4: Open Explore Foods
         const expRes = await request({ host: '127.0.0.1', port: 3000, path: '/explore.html', method: 'GET' });
-        check(4, 'Open Explore Foods page', expRes.status === 200 && expRes.body.includes('Explore Traditional Indian Foods'));
+        check(4, 'Open Explore Foods page', expRes.status === 200 && expRes.body.includes('Explore the Food Atlas'));
 
         // Step 5: Confirm food cards appear (all 37)
         const allFoodsRes = await request({ host: '127.0.0.1', port: 3000, path: '/api/foods', method: 'GET' });
@@ -152,7 +152,7 @@ async function runFullAudit() {
 
         // Step 25: Test mobile navigation & styles
         const cssRes = await request({ host: '127.0.0.1', port: 3000, path: '/css/responsive.css', method: 'GET' });
-        check(25, 'Test responsive CSS breakpoints', cssRes.status === 200 && cssRes.body.includes('max-width: 768px') && cssRes.body.includes('max-width: 400px'));
+        check(25, 'Test responsive CSS breakpoints', cssRes.status === 200 && cssRes.body.includes('max-width: 960px') && cssRes.body.includes('max-width: 640px') && cssRes.body.includes('max-width: 390px'));
 
         // Step 26: Log into admin
         const loginPayload = JSON.stringify({ username: 'admin', password: 'admin123' });
