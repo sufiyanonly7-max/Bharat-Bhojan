@@ -1,6 +1,7 @@
 /**
- * Bharat Bhojan - Asset Generator
- * Generates lightweight, beautiful, local SVG illustrations for traditional Indian dishes.
+ * Bharat Bhojan - Indian Food Atlas Asset Generator
+ * Generates distinct, lightweight museum-plate SVG illustrations for traditional Indian dishes
+ * matching the Forest Green, Stone, Sage, and Brass editorial palette.
  * Ensures zero broken images and complete offline reliability.
  */
 
@@ -12,138 +13,191 @@ if (!fs.existsSync(imagesDir)) {
     fs.mkdirSync(imagesDir, { recursive: true });
 }
 
-// Color palettes inspired by traditional Indian spices and cooking vessels
+// Editorial Atlas Color System (derived strictly from Forest Green & Stone design tokens)
 const palettes = {
-    warmEarthy: { bg: '#F5ECE3', border: '#D9C7B6', accent: '#A8422B', icon: '#8C321E', text: '#3E342B' },
-    turmericGold: { bg: '#FDF6E2', border: '#EBD89F', accent: '#D48817', icon: '#B36B09', text: '#423315' },
-    corianderGreen: { bg: '#EEF5ED', border: '#C7DEC4', accent: '#2E6B4E', icon: '#1D4E37', text: '#21382A' },
-    clayTerracotta: { bg: '#F7EDE7', border: '#E4C9BD', accent: '#BA4E33', icon: '#93351E', text: '#452A22' },
-    saffronWarm: { bg: '#FAF0E6', border: '#E6D0BE', accent: '#C85A17', icon: '#A23F06', text: '#402919' },
-    indigoHeritage: { bg: '#EDF1F7', border: '#CBD5E4', accent: '#375A7F', icon: '#233E5C', text: '#1E2C3D' }
+    forestArchive: { bg: '#E4EAE5', frame: '#173C35', accent: '#173C35', secondary: '#587D70', gold: '#D9B96E', ink: '#182822', paper: '#F3F1EB' },
+    botanicalSage: { bg: '#EDF1EC', frame: '#587D70', accent: '#254E45', secondary: '#587D70', gold: '#D9B96E', ink: '#182822', paper: '#FAF9F5' },
+    brassStone:    { bg: '#F3F1EB', frame: '#173C35', accent: '#8E6D2F', secondary: '#587D70', gold: '#D9B96E', ink: '#182822', paper: '#FFFFFF' },
+    slateHeritage: { bg: '#EAEEEC', frame: '#1F3B34', accent: '#36584E', secondary: '#739185', gold: '#D9B96E', ink: '#182822', paper: '#F7F6F1' }
 };
 
-// Dish design specifications
 const dishSvgs = [
-    { file: 'placeholder.svg', title: 'Traditional Indian Dish', region: 'Heritage Recipe', palette: 'warmEarthy', symbol: 'thali' },
-    { file: 'litti-chokha.svg', title: 'Litti Chokha', region: 'Bihar • East India', palette: 'clayTerracotta', symbol: 'litti' },
-    { file: 'thekua.svg', title: 'Thekua', region: 'Bihar • Festival Prasad', palette: 'turmericGold', symbol: 'sweet' },
-    { file: 'sattu-ghol.svg', title: 'Sattu Ghol', region: 'Bihar • Cooling Drink', palette: 'turmericGold', symbol: 'drink' },
-    { file: 'silao-khaja.svg', title: 'Silao Khaja', region: 'Bihar • GI Heritage', palette: 'turmericGold', symbol: 'pastry' },
-    { file: 'mithila-makhana-kheer.svg', title: 'Mithila Makhana Kheer', region: 'Bihar • GI Heritage', palette: 'turmericGold', symbol: 'kheer' },
-    { file: 'bihari-malpua.svg', title: 'Bihari Malpua', region: 'Bihar • Festive Sweet', palette: 'saffronWarm', symbol: 'sweet' },
-    { file: 'dal-pittha.svg', title: 'Dal Pittha', region: 'Bihar • Steamed Bagiya', palette: 'warmEarthy', symbol: 'dumpling' },
-    { file: 'gaya-tilkut.svg', title: 'Gaya Tilkut', region: 'Bihar • Artisanal Sweet', palette: 'warmEarthy', symbol: 'sesame' },
-    { file: 'mishti-doi.svg', title: 'Mishti Doi', region: 'West Bengal • Clay Handi', palette: 'clayTerracotta', symbol: 'handi' },
-    { file: 'machher-jhol.svg', title: 'Machher Jhol', region: 'West Bengal • River Carp', palette: 'saffronWarm', symbol: 'fish' },
-    { file: 'chhena-poda.svg', title: 'Chhena Poda', region: 'Odisha • Burnt Confection', palette: 'saffronWarm', symbol: 'cake' },
-    { file: 'dalma.svg', title: 'Dalma', region: 'Odisha • Temple Lentils', palette: 'turmericGold', symbol: 'bowl' },
-    { file: 'sarson-saag.svg', title: 'Sarson Ka Saag', region: 'Punjab • Makki Roti', palette: 'corianderGreen', symbol: 'saag' },
-    { file: 'rogan-josh.svg', title: 'Kashmiri Rogan Josh', region: 'Kashmir • Wazwan', palette: 'clayTerracotta', symbol: 'curry' },
-    { file: 'himachali-siddu.svg', title: 'Himachali Siddu', region: 'Himachal • Mountain Bread', palette: 'warmEarthy', symbol: 'bread' },
-    { file: 'garhwal-fannah.svg', title: 'Garhwal Ka Fannah', region: 'Uttarakhand • Gahat Dal', palette: 'clayTerracotta', symbol: 'ironpot' },
-    { file: 'kadhi-pakora.svg', title: 'Kadhi Pakora', region: 'Uttar Pradesh • Tangy Kadhi', palette: 'turmericGold', symbol: 'bowl' },
-    { file: 'dal-baati.svg', title: 'Dal Baati Churma', region: 'Rajasthan • Mewar Heritage', palette: 'saffronWarm', symbol: 'baati' },
-    { file: 'gatte-sabzi.svg', title: 'Gatte Ki Sabzi', region: 'Rajasthan • Desert Cuisine', palette: 'turmericGold', symbol: 'bowl' },
-    { file: 'gujarati-dhokla.svg', title: 'Gujarati Dhokla', region: 'Gujarat • Fermented Farsan', palette: 'turmericGold', symbol: 'dhokla' },
-    { file: 'puran-poli.svg', title: 'Puran Poli', region: 'Maharashtra • Festive Bread', palette: 'turmericGold', symbol: 'flatbread' },
-    { file: 'misal-pav.svg', title: 'Maharashtrian Misal', region: 'Maharashtra • Sprouted Matki', palette: 'clayTerracotta', symbol: 'curry' },
-    { file: 'goan-fish-curry.svg', title: 'Goan Fish Curry', region: 'Goa • Kokum & Coconut', palette: 'saffronWarm', symbol: 'fish' },
-    { file: 'goan-bebinca.svg', title: 'Goan Bebinca', region: 'Goa • GI Layered Dessert', palette: 'saffronWarm', symbol: 'cake' },
-    { file: 'masala-dosa.svg', title: 'Masala Dosa', region: 'Karnataka • Crisp Crepe', palette: 'turmericGold', symbol: 'dosa' },
-    { file: 'ven-pongal.svg', title: 'Ven Pongal', region: 'Tamil Nadu • Harvest Feast', palette: 'warmEarthy', symbol: 'bowl' },
-    { file: 'kerala-appam.svg', title: 'Kerala Palappam', region: 'Kerala • Lacy Fermented Bowl', palette: 'warmEarthy', symbol: 'appam' },
-    { file: 'kerala-avial.svg', title: 'Kerala Avial', region: 'Kerala • Coconut Sadya', palette: 'corianderGreen', symbol: 'bowl' },
-    { file: 'bisi-bele-bath.svg', title: 'Bisi Bele Bath', region: 'Karnataka • Mysore Palace', palette: 'saffronWarm', symbol: 'bowl' },
-    { file: 'hyderabadi-haleem.svg', title: 'Hyderabadi Haleem', region: 'Telangana • GI Pounded Stew', palette: 'clayTerracotta', symbol: 'handi' },
-    { file: 'indori-poha.svg', title: 'Indori Poha', region: 'Madhya Pradesh • Malwa Street', palette: 'turmericGold', symbol: 'poha' },
-    { file: 'bhutte-ka-kees.svg', title: 'Bhutte Ka Kees', region: 'Madhya Pradesh • Grated Corn', palette: 'turmericGold', symbol: 'corn' },
-    { file: 'omita-khaar.svg', title: 'Omita Khaar', region: 'Assam • Banana Kolakhar', palette: 'corianderGreen', symbol: 'bowl' },
-    { file: 'masor-tenga.svg', title: 'Masor Tenga', region: 'Assam • Ou Tenga Broth', palette: 'turmericGold', symbol: 'fish' },
-    { file: 'naga-pork.svg', title: 'Naga Pork & Bamboo', region: 'Nagaland • Fermented Shoot', palette: 'clayTerracotta', symbol: 'meat' },
-    { file: 'manipuri-kangshoi.svg', title: 'Manipuri Kangshoi', region: 'Manipur • Ngari Broth', palette: 'corianderGreen', symbol: 'bowl' },
-    { file: 'himalayan-thukpa.svg', title: 'Himalayan Thukpa', region: 'Sikkim • Mountain Soup', palette: 'saffronWarm', symbol: 'noodles' }
+    { file: 'placeholder.svg', plate: '00', title: 'Traditional Indian Dish', region: 'Indian Food Atlas', palette: 'forestArchive', symbol: 'thali' },
+    { file: 'litti-chokha.svg', plate: '01', title: 'Litti Chokha', region: 'Bihar · East India', palette: 'brassStone', symbol: 'litti' },
+    { file: 'thekua.svg', plate: '02', title: 'Thekua', region: 'Bihar · Festival Prasad', palette: 'brassStone', symbol: 'sweet' },
+    { file: 'sattu-ghol.svg', plate: '03', title: 'Sattu Ghol', region: 'Bihar · Cooling Drink', palette: 'botanicalSage', symbol: 'drink' },
+    { file: 'silao-khaja.svg', plate: '04', title: 'Silao Khaja', region: 'Bihar · GI Heritage', palette: 'brassStone', symbol: 'pastry' },
+    { file: 'mithila-makhana-kheer.svg', plate: '05', title: 'Mithila Makhana Kheer', region: 'Bihar · GI Heritage', palette: 'forestArchive', symbol: 'kheer' },
+    { file: 'bihari-malpua.svg', plate: '06', title: 'Bihari Malpua', region: 'Bihar · Festive Sweet', palette: 'brassStone', symbol: 'flatbread' },
+    { file: 'dal-pittha.svg', plate: '07', title: 'Dal Pittha', region: 'Bihar · Steamed Bagiya', palette: 'botanicalSage', symbol: 'dumpling' },
+    { file: 'gaya-tilkut.svg', plate: '08', title: 'Gaya Tilkut', region: 'Bihar · Artisanal Sweet', palette: 'slateHeritage', symbol: 'sesame' },
+    { file: 'mishti-doi.svg', plate: '09', title: 'Mishti Doi', region: 'West Bengal · Clay Handi', palette: 'brassStone', symbol: 'handi' },
+    { file: 'machher-jhol.svg', plate: '10', title: 'Machher Jhol', region: 'West Bengal · River Carp', palette: 'forestArchive', symbol: 'fish' },
+    { file: 'chhena-poda.svg', plate: '11', title: 'Chhena Poda', region: 'Odisha · Baked Confection', palette: 'brassStone', symbol: 'cake' },
+    { file: 'dalma.svg', plate: '12', title: 'Dalma', region: 'Odisha · Temple Lentils', palette: 'botanicalSage', symbol: 'bowl' },
+    { file: 'sarson-saag.svg', plate: '13', title: 'Sarson Ka Saag', region: 'Punjab · Makki Roti', palette: 'forestArchive', symbol: 'saag' },
+    { file: 'rogan-josh.svg', plate: '14', title: 'Kashmiri Rogan Josh', region: 'Kashmir · Wazwan', palette: 'slateHeritage', symbol: 'curry' },
+    { file: 'himachali-siddu.svg', plate: '15', title: 'Himachali Siddu', region: 'Himachal · Mountain Bread', palette: 'brassStone', symbol: 'bread' },
+    { file: 'garhwal-fannah.svg', plate: '16', title: 'Garhwal Ka Fannah', region: 'Uttarakhand · Gahat Dal', palette: 'slateHeritage', symbol: 'ironpot' },
+    { file: 'kadhi-pakora.svg', plate: '17', title: 'Kadhi Pakora', region: 'Uttar Pradesh · Tangy Kadhi', palette: 'botanicalSage', symbol: 'bowl' },
+    { file: 'dal-baati.svg', plate: '18', title: 'Dal Baati Churma', region: 'Rajasthan · Mewar Heritage', palette: 'brassStone', symbol: 'baati' },
+    { file: 'gatte-sabzi.svg', plate: '19', title: 'Gatte Ki Sabzi', region: 'Rajasthan · Desert Cuisine', palette: 'slateHeritage', symbol: 'curry' },
+    { file: 'gujarati-dhokla.svg', plate: '20', title: 'Gujarati Dhokla', region: 'Gujarat · Fermented Farsan', palette: 'brassStone', symbol: 'dhokla' },
+    { file: 'puran-poli.svg', plate: '21', title: 'Puran Poli', region: 'Maharashtra · Festive Bread', palette: 'brassStone', symbol: 'flatbread' },
+    { file: 'misal-pav.svg', plate: '22', title: 'Maharashtrian Misal', region: 'Maharashtra · Sprouted Matki', palette: 'slateHeritage', symbol: 'curry' },
+    { file: 'goan-fish-curry.svg', plate: '23', title: 'Goan Fish Curry', region: 'Goa · Kokum & Coconut', palette: 'forestArchive', symbol: 'fish' },
+    { file: 'goan-bebinca.svg', plate: '24', title: 'Goan Bebinca', region: 'Goa · GI Layered Dessert', palette: 'brassStone', symbol: 'cake' },
+    { file: 'masala-dosa.svg', plate: '25', title: 'Masala Dosa', region: 'Karnataka · Crisp Crepe', palette: 'botanicalSage', symbol: 'dosa' },
+    { file: 'ven-pongal.svg', plate: '26', title: 'Ven Pongal', region: 'Tamil Nadu · Harvest Feast', palette: 'brassStone', symbol: 'bowl' },
+    { file: 'kerala-appam.svg', plate: '27', title: 'Kerala Palappam', region: 'Kerala · Lacy Fermented Bowl', palette: 'forestArchive', symbol: 'appam' },
+    { file: 'kerala-avial.svg', plate: '28', title: 'Kerala Avial', region: 'Kerala · Coconut Sadya', palette: 'botanicalSage', symbol: 'saag' },
+    { file: 'bisi-bele-bath.svg', plate: '29', title: 'Bisi Bele Bath', region: 'Karnataka · Mysore Palace', palette: 'slateHeritage', symbol: 'bowl' },
+    { file: 'hyderabadi-haleem.svg', plate: '30', title: 'Hyderabadi Haleem', region: 'Telangana · GI Pounded Stew', palette: 'slateHeritage', symbol: 'handi' },
+    { file: 'indori-poha.svg', plate: '31', title: 'Indori Poha', region: 'Madhya Pradesh · Malwa Street', palette: 'brassStone', symbol: 'poha' },
+    { file: 'bhutte-ka-kees.svg', plate: '32', title: 'Bhutte Ka Kees', region: 'Madhya Pradesh · Grated Corn', palette: 'botanicalSage', symbol: 'corn' },
+    { file: 'omita-khaar.svg', plate: '33', title: 'Omita Khaar', region: 'Assam · Banana Kolakhar', palette: 'forestArchive', symbol: 'bowl' },
+    { file: 'masor-tenga.svg', plate: '34', title: 'Masor Tenga', region: 'Assam · Ou Tenga Broth', palette: 'botanicalSage', symbol: 'fish' },
+    { file: 'naga-pork.svg', plate: '35', title: 'Naga Pork & Bamboo', region: 'Nagaland · Fermented Shoot', palette: 'slateHeritage', symbol: 'meat' },
+    { file: 'manipuri-kangshoi.svg', plate: '36', title: 'Manipuri Kangshoi', region: 'Manipur · Ngari Broth', palette: 'forestArchive', symbol: 'bowl' },
+    { file: 'himalayan-thukpa.svg', plate: '37', title: 'Himalayan Thukpa', region: 'Sikkim · Mountain Soup', palette: 'botanicalSage', symbol: 'noodles' }
 ];
 
+function renderArtworkBySymbol(symbol, p) {
+    switch (symbol) {
+        case 'litti':
+        case 'baati':
+            return `
+              <ellipse cx="0" cy="24" rx="98" ry="26" fill="${p.paper}" stroke="${p.frame}" stroke-width="1.5"/>
+              <circle cx="-30" cy="2" r="22" fill="${p.gold}" stroke="${p.frame}" stroke-width="1.5"/>
+              <circle cx="28" cy="0" r="23" fill="${p.gold}" stroke="${p.frame}" stroke-width="1.5"/>
+              <circle cx="0" cy="-16" r="21" fill="#C49E4E" stroke="${p.frame}" stroke-width="1.5"/>
+              <path d="M-36 0 Q-30 -6 -24 2 M22 -4 Q28 4 34 -2 M-5 -20 Q2 -12 7 -18" stroke="${p.frame}" stroke-width="1.2" fill="none"/>
+              <ellipse cx="0" cy="22" rx="45" ry="11" fill="${p.secondary}" opacity="0.28"/>`;
+        case 'drink':
+            return `
+              <path d="M-34 -42 L34 -42 L26 42 C24 50 -24 50 -26 42 Z" fill="${p.paper}" stroke="${p.frame}" stroke-width="2"/>
+              <path d="M-30 -16 L30 -16 L24 38 C22 44 -22 44 -24 38 Z" fill="${p.gold}" opacity="0.72"/>
+              <ellipse cx="0" cy="-16" rx="30" ry="7" fill="${p.gold}" stroke="${p.frame}" stroke-width="1.2"/>
+              <path d="M6 -56 L22 18" stroke="${p.frame}" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M-16 -24 C-22 -38 -6 -40 -2 -28" fill="${p.secondary}"/>`;
+        case 'dosa':
+        case 'appam':
+            return `
+              <ellipse cx="0" cy="26" rx="112" ry="30" fill="${p.paper}" stroke="${p.frame}" stroke-width="1.5"/>
+              <path d="M-85 16 L75 -24 C90 -10 85 18 65 24 L-75 28 C-92 26 -95 20 -85 16 Z" fill="${p.gold}" stroke="${p.frame}" stroke-width="1.5"/>
+              <circle cx="48" cy="22" r="18" fill="${p.paper}" stroke="${p.frame}" stroke-width="1.5"/>
+              <circle cx="48" cy="22" r="13" fill="${p.secondary}" opacity="0.7"/>
+              <circle cx="-48" cy="24" r="15" fill="${p.paper}" stroke="${p.frame}" stroke-width="1.5"/>
+              <circle cx="-48" cy="24" r="10" fill="${p.gold}" opacity="0.5"/>`;
+        case 'dhokla':
+        case 'cake':
+            return `
+              <rect x="-78" y="20" width="156" height="12" rx="2" fill="${p.paper}" stroke="${p.frame}" stroke-width="1.5"/>
+              <rect x="-56" y="-22" width="48" height="40" fill="${p.gold}" stroke="${p.frame}" stroke-width="1.5"/>
+              <rect x="6" y="-22" width="48" height="40" fill="${p.gold}" stroke="${p.frame}" stroke-width="1.5"/>
+              <rect x="-25" y="-44" width="48" height="36" fill="#E3C77F" stroke="${p.frame}" stroke-width="1.5"/>
+              <circle cx="-35" cy="-10" r="2" fill="${p.frame}"/><circle cx="28" cy="-8" r="2" fill="${p.frame}"/>
+              <path d="M-8 -44 C-14 -56 2 -60 6 -48" fill="${p.secondary}"/>`;
+        case 'pastry':
+        case 'sweet':
+        case 'sesame':
+            return `
+              <ellipse cx="0" cy="26" rx="102" ry="26" fill="${p.paper}" stroke="${p.frame}" stroke-width="1.5"/>
+              <ellipse cx="-26" cy="4" rx="26" ry="18" fill="${p.gold}" stroke="${p.frame}" stroke-width="1.5"/>
+              <ellipse cx="26" cy="6" rx="26" ry="18" fill="${p.gold}" stroke="${p.frame}" stroke-width="1.5"/>
+              <ellipse cx="0" cy="-14" rx="28" ry="19" fill="#E5CA84" stroke="${p.frame}" stroke-width="1.5"/>
+              <path d="M-12 -14 L12 -14 M0 -24 L0 -4" stroke="${p.frame}" stroke-width="1.1"/>`;
+        case 'dumpling':
+        case 'bread':
+        case 'flatbread':
+            return `
+              <ellipse cx="0" cy="28" rx="106" ry="28" fill="${p.paper}" stroke="${p.frame}" stroke-width="1.5"/>
+              <path d="M-54 12 C-42 -24 42 -24 54 12 C34 26 -34 26 -54 12 Z" fill="${p.gold}" stroke="${p.frame}" stroke-width="1.5"/>
+              <path d="M-36 12 Q0 -8 36 12" fill="none" stroke="${p.frame}" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <circle cx="0" cy="-4" r="5" fill="${p.secondary}"/>`;
+        case 'fish':
+            return `
+              <ellipse cx="0" cy="24" rx="106" ry="30" fill="${p.paper}" stroke="${p.frame}" stroke-width="1.5"/>
+              <ellipse cx="0" cy="20" rx="88" ry="22" fill="${p.gold}" opacity="0.35"/>
+              <path d="M-45 6 C-15 -18 25 -14 48 6 C25 24 -15 24 -45 6 Z" fill="${p.secondary}" stroke="${p.frame}" stroke-width="1.5"/>
+              <path d="M48 6 L66 -6 L62 18 Z" fill="${p.secondary}" stroke="${p.frame}" stroke-width="1.5"/>
+              <circle cx="-26" cy="4" r="3" fill="${p.paper}"/>
+              <circle cx="10" cy="-2" r="6" fill="${p.gold}" opacity="0.7"/>`;
+        case 'saag':
+        case 'corn':
+        case 'poha':
+            return `
+              <path d="M-76 0 C-72 48 72 48 76 0 Z" fill="${p.accent}" stroke="${p.frame}" stroke-width="1.5"/>
+              <ellipse cx="0" cy="0" rx="76" ry="18" fill="${p.paper}" stroke="${p.frame}" stroke-width="1.5"/>
+              <ellipse cx="0" cy="0" rx="64" ry="13" fill="${p.secondary}" opacity="0.85"/>
+              <circle cx="-18" cy="-4" r="7" fill="${p.gold}"/>
+              <circle cx="16" cy="2" r="8" fill="${p.gold}"/>
+              <path d="M-4 -10 C-10 -22 6 -24 8 -10" fill="${p.accent}"/>`;
+        case 'noodles':
+        case 'kheer':
+        case 'handi':
+        case 'bowl':
+        case 'curry':
+        case 'ironpot':
+        case 'meat':
+        default:
+            return `
+              <ellipse cx="0" cy="42" rx="92" ry="14" fill="${p.frame}" opacity="0.09"/>
+              <path d="M-72 0 C-68 46 68 46 72 0 Z" fill="${p.accent}" stroke="${p.frame}" stroke-width="1.5"/>
+              <ellipse cx="0" cy="0" rx="72" ry="18" fill="${p.paper}" stroke="${p.frame}" stroke-width="1.5"/>
+              <ellipse cx="0" cy="0" rx="60" ry="13" fill="${p.gold}" opacity="0.55"/>
+              <circle cx="-14" cy="-2" r="9" fill="${p.secondary}" opacity="0.85"/>
+              <circle cx="15" cy="1" r="10" fill="${p.gold}" stroke="${p.frame}" stroke-width="1"/>
+              <path d="M-24 -26 C-28 -44 -14 -52 -20 -68 M0 -30 C6 -48 -6 -58 0 -74 M24 -26 C18 -44 32 -52 26 -68" fill="none" stroke="${p.secondary}" stroke-width="1.8" stroke-linecap="round"/>`;
+    }
+}
+
+function escapeXml(str) {
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+}
+
 function generateSvgContent(item) {
-    const p = palettes[item.palette] || palettes.warmEarthy;
+    const p = palettes[item.palette] || palettes.forestArchive;
+    const artwork = renderArtworkBySymbol(item.symbol, p);
+    const safeTitle = escapeXml(item.title);
+    const safeRegion = escapeXml(item.region.toUpperCase());
 
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%">
-  <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="${p.bg}"/>
-      <stop offset="100%" stop-color="#FFFFFF"/>
-    </linearGradient>
-    <radialGradient id="plateShine" cx="50%" cy="40%" r="50%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8"/>
-      <stop offset="100%" stop-color="${p.border}" stop-opacity="0.4"/>
-    </radialGradient>
-  </defs>
+  <!-- Archival Stone & Botanical Backdrop -->
+  <rect width="600" height="400" fill="${p.bg}"/>
+  <rect x="14" y="14" width="572" height="372" fill="none" stroke="${p.frame}" stroke-width="1" opacity="0.35"/>
+  <rect x="20" y="20" width="560" height="360" fill="none" stroke="${p.frame}" stroke-width="0.5" opacity="0.25"/>
 
-  <!-- Background Base -->
-  <rect width="600" height="400" fill="url(#bgGrad)"/>
-  <rect x="15" y="15" width="570" height="370" rx="16" fill="none" stroke="${p.border}" stroke-width="2" stroke-dasharray="8 6"/>
-
-  <!-- Indian Decorative Mandala Watermark -->
-  <g opacity="0.08" transform="translate(300, 180) scale(1.4)">
-    <circle r="90" fill="none" stroke="${p.icon}" stroke-width="3"/>
-    <circle r="70" fill="none" stroke="${p.icon}" stroke-width="2"/>
-    <circle r="50" fill="none" stroke="${p.icon}" stroke-width="1.5"/>
-    <path d="M0 -90 L15 -70 L0 -50 L-15 -70 Z M90 0 L70 15 L50 0 L70 -15 Z M0 90 L15 70 L0 50 L-15 70 Z M-90 0 L-70 15 L-50 0 L-70 -15 Z" fill="${p.icon}"/>
-    <path d="M64 -64 L50 -40 L35 -50 L40 -35 Z M64 64 L50 40 L35 50 L40 35 Z M-64 64 L-50 40 L-35 50 L-40 35 Z M-64 -64 L-50 -40 L-35 -50 L-40 -35 Z" fill="${p.icon}"/>
+  <!-- Cartographic / Botanical Grid Lines -->
+  <g opacity="0.14" stroke="${p.frame}" stroke-width="1" fill="none">
+    <circle cx="300" cy="175" r="118" stroke-dasharray="4 4"/>
+    <circle cx="300" cy="175" r="92"/>
+    <line x1="140" y1="175" x2="460" y2="175"/>
+    <line x1="300" y1="42" x2="300" y2="308"/>
   </g>
 
-  <!-- Central Earthen Cooking Vessel / Platter -->
-  <g transform="translate(300, 175)">
-    <!-- Base Plate Shadow -->
-    <ellipse cx="0" cy="55" rx="140" ry="24" fill="#000000" opacity="0.08"/>
+  <!-- Museum Plate Index Tag -->
+  <text x="36" y="46" font-family="'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="${p.frame}" letter-spacing="1.5" opacity="0.75">
+    PLATE NO. ${escapeXml(item.plate)} · ILLUSTRATED ARCHIVE
+  </text>
+  <circle cx="556" cy="42" r="5" fill="${p.gold}"/>
 
-    <!-- Plate / Thali Rim -->
-    <ellipse cx="0" cy="40" rx="130" ry="45" fill="${p.border}"/>
-    <ellipse cx="0" cy="38" rx="122" ry="40" fill="url(#plateShine)"/>
-    <ellipse cx="0" cy="36" rx="108" ry="32" fill="${p.bg}"/>
-
-    <!-- Inner Earthen / Brass Handi Bowl -->
-    <path d="M-80 15 C-85 60, 85 60, 80 15 C75 3, -75 3, -80 15 Z" fill="${p.accent}" opacity="0.95"/>
-    <ellipse cx="0" cy="15" rx="78" ry="22" fill="${p.icon}"/>
-    <ellipse cx="0" cy="15" rx="68" ry="18" fill="#FDFBF7" opacity="0.9"/>
-
-    <!-- Dish Graphic Rendering -->
-    <g transform="translate(0, 10)">
-      <circle cx="-25" cy="-2" r="16" fill="${p.accent}" opacity="0.9"/>
-      <circle cx="22" cy="-4" r="18" fill="${p.accent}"/>
-      <circle cx="0" cy="6" r="15" fill="${p.border}"/>
-      <circle cx="-8" cy="-8" r="14" fill="${p.icon}" opacity="0.85"/>
-      <!-- Garnish Leaves / Cumin Seeds -->
-      <path d="M-6 -2 C-12 -12, -2 -14, 2 -8 C4 -2, 0 4, -6 -2 Z" fill="#2E6B4E"/>
-      <path d="M8 2 C14 -8, 20 -4, 16 4 C12 8, 4 6, 8 2 Z" fill="#3E835F"/>
-      <circle cx="-14" cy="4" r="2.5" fill="#D48817"/>
-      <circle cx="12" cy="-2" r="2.5" fill="#D48817"/>
-      <circle cx="0" cy="-14" r="2" fill="#D48817"/>
-    </g>
-
-    <!-- Rising Steam Swirls -->
-    <path d="M-28 -20 C-36 -45, -20 -60, -28 -80" fill="none" stroke="${p.accent}" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
-    <path d="M0 -25 C8 -50, -8 -65, 0 -90" fill="none" stroke="${p.accent}" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
-    <path d="M28 -20 C20 -45, 36 -60, 28 -80" fill="none" stroke="${p.accent}" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+  <!-- Dish Illustration Composition -->
+  <g transform="translate(300, 178)">
+    ${artwork}
   </g>
 
-  <!-- Cultural Region Badge -->
-  <g transform="translate(300, 285)">
-    <rect x="-140" y="0" width="280" height="26" rx="13" fill="${p.accent}" opacity="0.12"/>
-    <text x="0" y="17" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600" fill="${p.icon}" text-anchor="middle" letter-spacing="1">
-      ${item.region.toUpperCase()}
-    </text>
-  </g>
-
-  <!-- Dish Title Header Banner -->
-  <g transform="translate(300, 335)">
-    <text x="0" y="0" font-family="'Georgia', 'Times New Roman', serif" font-size="24" font-weight="bold" fill="${p.text}" text-anchor="middle">
-      ${item.title}
-    </text>
-    <text x="0" y="24" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" fill="${p.icon}" text-anchor="middle" letter-spacing="0.5">
-      Traditional Indian Culinary Knowledge Archive
-    </text>
-  </g>
+  <!-- Editorial Caption Footer Strip -->
+  <line x1="40" y1="308" x2="560" y2="308" stroke="${p.frame}" stroke-width="1" opacity="0.25"/>
+  <text x="300" y="336" font-family="Georgia, 'Times New Roman', serif" font-size="23" font-weight="bold" fill="${p.ink}" text-anchor="middle">
+    ${safeTitle}
+  </text>
+  <text x="300" y="360" font-family="'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="${p.secondary}" text-anchor="middle" letter-spacing="1.8">
+    ${safeRegion}
+  </text>
 </svg>`;
 }
 
@@ -152,4 +206,4 @@ dishSvgs.forEach(item => {
     fs.writeFileSync(filePath, generateSvgContent(item), 'utf8');
 });
 
-console.log(`✓ Generated ${dishSvgs.length} high-fidelity SVG assets in public/assets/images/`);
+console.log(`✓ Generated ${dishSvgs.length} Atlas plate SVG illustrations in public/assets/images/`);

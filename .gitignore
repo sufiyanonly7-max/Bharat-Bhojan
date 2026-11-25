@@ -21,5 +21,6 @@ logs/
 *.log
 
 .vercel
+*.zip
+bharat_bhojan_backup*.db
 
-.vercel

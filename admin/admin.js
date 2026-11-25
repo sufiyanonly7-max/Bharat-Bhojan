@@ -167,9 +167,10 @@ async function loadDashboardData() {
         }
 
         tbody.innerHTML = foods.map(f => {
-            const dietBadge = f.veg_type === 'Vegetarian'
-                ? '<span style="color: #2E7D32; font-weight: 700;">🟢 Veg</span>'
-                : '<span style="color: #C62828; font-weight: 700;">🔴 Non-Veg</span>';
+            const isVeg = f.veg_type === 'Vegetarian';
+            const dietBadge = isVeg
+                ? '<span class="diet-tag veg">● Veg</span>'
+                : '<span class="diet-tag non-veg">▲ Non-Veg</span>';
 
             return `
                 <tr data-id="${f.id}">
@@ -193,10 +194,10 @@ async function loadDashboardData() {
                                 View
                             </a>
                             <a href="/admin/food-form.html?id=${f.id}" class="btn-action-edit" title="Edit food record">
-                                ✏️ Edit
+                                Edit
                             </a>
                             <button type="button" class="btn-action-del" onclick="handleDeleteFood(${f.id}, '${escapeHtml(f.name)}')" title="Delete food record">
-                                🗑️ Delete
+                                Delete
                             </button>
                         </div>
                     </td>
@@ -206,15 +207,46 @@ async function loadDashboardData() {
 
     } catch (err) {
         console.error('Failed to load dashboard:', err);
-        tbody.innerHTML = `<tr><td colspan="7" style="color: red; text-align: center; padding: 2rem;">Error: ${escapeHtml(err.message)}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" style="color: #7E2D24; text-align: center; padding: 2rem;">Error: ${escapeHtml(err.message)}</td></tr>`;
     }
 }
 
+function showDashboardAlert(msg, type) {
+    const alertBox = document.getElementById('dashboardAlert');
+    if (!alertBox) return;
+    alertBox.textContent = msg;
+    alertBox.className = `admin-alert ${type}`;
+    alertBox.style.display = 'block';
+}
+
 /**
- * Handle Food Record Deletion
+ * Handle Food Record Deletion (uses accessible in-page modal confirmation with native confirm fallback)
  */
 window.handleDeleteFood = async function(id, foodName) {
-    const confirmed = window.confirm(`Are you sure you want to permanently delete "${foodName}" (ID #${id})?\n\nThis will remove the food record and its associations with ingredients and seasons from the database.`);
+    const modal = document.getElementById('deleteConfirmModal');
+    const msgEl = document.getElementById('deleteModalMessage');
+    const cancelBtn = document.getElementById('cancelDeleteBtn');
+    const confirmBtn = document.getElementById('confirmDeleteBtn');
+
+    let confirmed = false;
+    if (modal && msgEl && cancelBtn && confirmBtn) {
+        msgEl.textContent = `Are you sure you want to permanently remove "${foodName}" (Record #${id})? Linked ingredients, seasons, and reference associations will also be cleaned up.`;
+        modal.classList.add('open');
+        confirmBtn.focus();
+
+        confirmed = await new Promise(resolve => {
+            const cleanup = (result) => {
+                modal.classList.remove('open');
+                cancelBtn.onclick = null;
+                confirmBtn.onclick = null;
+                resolve(result);
+            };
+            cancelBtn.onclick = () => cleanup(false);
+            confirmBtn.onclick = () => cleanup(true);
+        });
+    } else {
+        confirmed = window.confirm(`Permanently delete "${foodName}" (ID #${id})?`);
+    }
 
     if (!confirmed) return;
 
@@ -226,15 +258,14 @@ window.handleDeleteFood = async function(id, foodName) {
         const json = await response.json();
 
         if (response.ok && json.success) {
-            alert(`✓ Success: ${json.message}`);
-            // Reload dashboard metrics and table
+            showDashboardAlert(`✓ ${json.message}`, 'success');
             loadDashboardData();
         } else {
-            alert(`Error: ${json.message || 'Failed to delete food record.'}`);
+            showDashboardAlert(`Error: ${json.message || 'Failed to delete food record.'}`, 'error');
         }
     } catch (err) {
         console.error('Delete error:', err);
-        alert('Network or server error while deleting food record.');
+        showDashboardAlert('Network or server error while deleting food record.', 'error');
     }
 };
 

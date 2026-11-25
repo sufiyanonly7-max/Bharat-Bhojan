@@ -1,128 +1,152 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scholarly & Institutional References | Bharat Bhojan</title>
-    <meta name="description" content="Verified bibliography of books, government institutions, academic papers, and cultural archives backing the Bharat Bhojan food database.">
+    <title>Scholarly Bibliography &amp; Sources | Bharat Bhojan</title>
+    <meta name="description"
+        content="Academic bibliography of Oxford historical works, Government of India archives, and peer-reviewed journals supporting Bharat Bhojan.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/responsive.css">
 </head>
+
 <body>
 
-    <!-- Header Navigation -->
-    <header class="site-header">
+    <header class="atlas-header">
+        <div class="atlas-top-meta">
+            <div class="container atlas-top-meta-inner">
+                <span><strong>Indian Knowledge Systems</strong> · Academic Bibliography</span>
+                <span>Verified Books · Government Gazettes · Peer-Reviewed Papers</span>
+            </div>
+        </div>
+
         <div class="container nav-wrapper">
-            <a href="/" class="brand-logo" aria-label="Bharat Bhojan Home">
-                <div class="brand-icon">भ</div>
-                <div class="brand-info">
+            <a href="/" class="brand-wordmark" aria-label="Bharat Bhojan Home">
+                <div class="brand-emblem">भ</div>
+                <div class="brand-text-group">
                     <span class="brand-title">Bharat Bhojan</span>
-                    <span class="brand-subtitle">Traditional Food Knowledge Information System</span>
+                    <span class="brand-subtitle">The Indian Food Atlas</span>
                 </div>
             </a>
 
-            <button class="nav-toggle-btn" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
-                ☰
-            </button>
-
-            <nav>
+            <nav class="atlas-nav-center" aria-label="Primary Navigation">
                 <ul class="nav-links" id="navLinks">
-                    <li><a href="/" class="nav-link">Home</a></li>
-                    <li><a href="/explore.html" class="nav-link">Explore Foods</a></li>
+                    <li><a href="/" class="nav-link">Discover</a></li>
+                    <li><a href="/explore.html" class="nav-link">Food Atlas</a></li>
                     <li><a href="/regions.html" class="nav-link">Regions</a></li>
-                    <li><a href="/seasonal.html" class="nav-link">Seasonal Foods</a></li>
+                    <li><a href="/seasonal.html" class="nav-link">Seasons</a></li>
                     <li><a href="/about.html" class="nav-link">About</a></li>
-                    <li><a href="/references.html" class="nav-link active">References</a></li>
-                    <li>
-                        <a href="/admin/login.html" class="nav-admin-btn">
-                            <span>🔒</span> Admin
-                        </a>
-                    </li>
+                    <li><a href="/references.html" class="nav-link active">Sources</a></li>
                 </ul>
             </nav>
+
+            <div class="nav-actions">
+                <a href="/admin/login.html" class="nav-admin-link">Admin Portal</a>
+                <button class="nav-toggle-btn" id="navToggle" aria-label="Open navigation menu" aria-expanded="false"
+                    aria-controls="mobileDrawer">
+                    ☰
+                </button>
+            </div>
         </div>
     </header>
 
-    <!-- Page Header Banner -->
-    <section class="section" style="padding: 2.5rem 0 1.5rem; background: linear-gradient(180deg, #FDF9F4 0%, #FAF5ED 100%); border-bottom: 1px solid var(--border-color);">
+    <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+        <div class="mobile-drawer-panel">
+            <div class="mobile-drawer-header">
+                <span style="font-family: var(--font-display); font-size: 1.35rem; color: var(--accent-gold);">The Food
+                    Atlas</span>
+                <button type="button" class="mobile-drawer-close" id="mobileDrawerClose"
+                    aria-label="Close navigation menu">✕</button>
+            </div>
+            <ul class="mobile-drawer-links">
+                <li><a href="/">Discover <span class="num">01</span></a></li>
+                <li><a href="/explore.html">Food Atlas <span class="num">02</span></a></li>
+                <li><a href="/regions.html">Regions <span class="num">03</span></a></li>
+                <li><a href="/seasonal.html">Seasons <span class="num">04</span></a></li>
+                <li><a href="/about.html">About <span class="num">05</span></a></li>
+                <li><a href="/references.html">Sources <span class="num">06</span></a></li>
+                <li><a href="/admin/login.html">Admin Portal <span class="num">LOCK</span></a></li>
+            </ul>
+        </div>
+    </div>
+
+    <section class="atlas-page-banner">
         <div class="container">
-            <span class="section-badge">Academic Credibility & Bibliography</span>
-            <h1 class="section-title" style="margin-bottom: 0.5rem;">Authoritative Sources & References</h1>
-            <p class="section-subtitle" style="max-width: 800px;">
-                Every food record in Bharat Bhojan is anchored in credible source material: official government tourism departments, geographical indication gazettes, university press publications, and peer-reviewed ethnic food journals.
+            <span class="section-index-label">05 / Academic Citations</span>
+            <h1 class="editorial-heading">Scholarly &amp; Institutional Sources</h1>
+            <p class="editorial-lead" style="margin-top: 0.5rem;">
+                Every dish entry in Bharat Bhojan links directly to verifiable publications across four archival
+                categories.
             </p>
         </div>
     </section>
 
-    <!-- Main References Content -->
     <main class="section">
-        <div class="container" style="max-width: 960px;">
-
-            <div class="academic-callout" style="margin-bottom: 2rem;">
-                <strong>Source Integrity Principle:</strong>
-                Bharat Bhojan deliberately avoids unverified recipe blogs. Descriptions, geographical indications, and historical origins are cross-referenced with established academic and government literature.
+        <div class="container" style="max-width: 1020px;">
+            <div class="archival-callout" style="margin-bottom: 2.5rem;">
+                <strong>Citation Policy:</strong> Citations reflect real institutional archives, GI gazettes,
+                peer-reviewed papers, and recognized historical texts stored in the database's
+                <code>references_tbl</code> entity.
             </div>
 
-            <!-- Dynamic References List -->
             <div id="referencesList">
                 <div class="state-container">
                     <div class="spinner"></div>
-                    <h3 class="state-title">Loading Reference Library...</h3>
+                    <h3 class="state-title">Loading Bibliography Index...</h3>
                 </div>
             </div>
-
         </div>
     </main>
 
-    <!-- Footer -->
     <footer class="site-footer">
         <div class="container">
             <div class="footer-grid">
                 <div>
                     <h3 class="footer-brand-title">Bharat Bhojan</h3>
                     <p class="footer-brand-desc">
-                        A database-driven traditional food knowledge information system documenting regional foods, ingredients, seasonality, preparation traditions, and cultural context.
+                        The Indian Food Atlas — A normalized database-driven portal documenting traditional regional
+                        foods, ingredients, seasonality, and cultural provenance.
                     </p>
                     <span class="footer-disclaimer-badge">Curated Educational Prototype</span>
                 </div>
-
                 <div>
-                    <h4 class="footer-heading">Navigation</h4>
+                    <h4 class="footer-heading">Atlas Navigation</h4>
                     <ul class="footer-links">
-                        <li><a href="/">Home</a></li>
-                        <li><a href="/explore.html">Explore Foods</a></li>
-                        <li><a href="/regions.html">Regional Diversity</a></li>
-                        <li><a href="/seasonal.html">Seasonal Rhythms</a></li>
+                        <li><a href="/">Discover</a></li>
+                        <li><a href="/explore.html">Food Atlas</a></li>
+                        <li><a href="/regions.html">Geographical Regions</a></li>
+                        <li><a href="/seasonal.html">Seasonal Traditions</a></li>
                     </ul>
                 </div>
-
                 <div>
-                    <h4 class="footer-heading">Project Info</h4>
+                    <h4 class="footer-heading">Documentation</h4>
                     <ul class="footer-links">
-                        <li><a href="/about.html">About Project</a></li>
-                        <li><a href="/references.html">References</a></li>
-                        <li><a href="/admin/login.html">Admin Portal</a></li>
+                        <li><a href="/about.html">About the Project</a></li>
+                        <li><a href="/references.html">Scholarly Sources</a></li>
+                        <li><a href="/admin/login.html">Administrator Portal</a></li>
                     </ul>
                 </div>
-
                 <div>
-                    <h4 class="footer-heading">Academic Information</h4>
-                    <p style="font-size: 0.85rem; line-height: 1.6; color: #A9A29A;">
+                    <h4 class="footer-heading">Academic Metadata</h4>
+                    <p style="font-size: 0.85rem; line-height: 1.65; color: #B9C7C0;">
                         <strong>BCA 5th-Semester Project #25</strong><br>
-                        Relational Database Model: SQLite<br>
-                        REST-Driven MVC Pattern
+                        Architecture: HTML5 · CSS3 · Vanilla JS · Express · SQLite
                     </p>
                 </div>
             </div>
-
             <div class="footer-bottom">
-                <div>© 2026 Bharat Bhojan. Educational Academic Project. Built with Web Fundamentals.</div>
-                <div>Focus: Cultural Knowledge • Structured Database • Zero Overengineering</div>
+                <div>© 2026 Bharat Bhojan — The Indian Food Atlas. Educational Academic Project.</div>
+                <div>Preserving Culinary Knowledge Through Structured Databases</div>
             </div>
         </div>
     </footer>
 
-    <!-- Scripts -->
     <script src="/js/main.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', async () => {
@@ -135,108 +159,77 @@
 
                 if (json.success && json.data) {
                     const refs = json.data;
-
                     if (refs.length === 0) {
-                        container.innerHTML = `<p style="text-align: center;">No reference records found.</p>`;
+                        container.innerHTML = `<div class="state-container"><h3 class="state-title">No References Indexed</h3></div>`;
                         return;
                     }
 
                     const groups = {
-                        'Government & Institutional Sources': {
-                            icon: '🏛️',
-                            desc: 'Official gazettes, Geographical Indication registries, and state tourism archives.',
-                            items: []
-                        },
-                        'Authoritative Books & Scholarly Monographs': {
-                            icon: '📖',
-                            desc: 'Foundational culinary history treatises, Oxford university monographs, and historical compendia.',
-                            items: []
-                        },
-                        'Academic & Research Journals': {
-                            icon: '🔬',
-                            desc: 'Peer-reviewed research exploring ethno-botanical diversity and food heritage.',
-                            items: []
-                        },
-                        'National Cultural Archives & Documentation': {
-                            icon: '📜',
-                            desc: 'Ministry of Culture archives, Sangeet Natak Akademi documentation, and traditional folklore records.',
-                            items: []
-                        }
+                        'I. Government & Institutional Sources': { desc: 'Official gazettes, Geographical Indication registries, and state tourism archives.', items: [] },
+                        'II. Authoritative Books & Scholarly Monographs': { desc: 'Historical culinary treatises and university press companions.', items: [] },
+                        'III. Academic & Research Journals': { desc: 'Peer-reviewed studies examining ethnobotanical diversity and fermentation.', items: [] },
+                        'IV. National Cultural Archives': { desc: 'Anthropological and cultural ministry records.', items: [] }
                     };
 
-                    function getCategoryKey(sourceType) {
-                        const s = (sourceType || '').toLowerCase();
-                        if (s.includes('gazette') || s.includes('registry') || s.includes('tourism') || s.includes('government')) {
-                            return 'Government & Institutional Sources';
-                        } else if (s.includes('journal') || s.includes('peer-reviewed')) {
-                            return 'Academic & Research Journals';
-                        } else if (s.includes('archive') || s.includes('directorate') || s.includes('institution')) {
-                            return 'National Cultural Archives & Documentation';
-                        } else {
-                            return 'Authoritative Books & Scholarly Monographs';
-                        }
-                    }
-
                     refs.forEach(r => {
-                        const cat = getCategoryKey(r.source_type);
-                        if (groups[cat]) {
-                            groups[cat].items.push(r);
+                        const s = (r.source_type || '').toLowerCase();
+                        if (s.includes('government') || s.includes('gazette') || s.includes('registry')) {
+                            groups['I. Government & Institutional Sources'].items.push(r);
+                        } else if (s.includes('paper') || s.includes('journal')) {
+                            groups['III. Academic & Research Journals'].items.push(r);
+                        } else if (s.includes('institution') || s.includes('archive')) {
+                            groups['IV. National Cultural Archives'].items.push(r);
                         } else {
-                            groups['Authoritative Books & Scholarly Monographs'].items.push(r);
+                            groups['II. Authoritative Books & Scholarly Monographs'].items.push(r);
                         }
                     });
 
+                    let seq = 1;
                     let html = '';
                     for (const [groupName, groupData] of Object.entries(groups)) {
                         if (groupData.items.length === 0) continue;
                         html += `
-                            <div class="reference-group" style="margin-bottom: 3rem;">
-                                <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--primary-light);">
-                                    <span style="font-size: 1.6rem;">${groupData.icon}</span>
+                            <section style="margin-bottom: 3rem;">
+                                <div class="editorial-header" style="margin-bottom: 1.5rem;">
                                     <div>
-                                        <h2 style="font-family: var(--font-serif); font-size: 1.5rem; color: var(--primary-dark); margin: 0;">${escapeHtml(groupName)}</h2>
-                                        <p style="font-size: 0.88rem; color: var(--medium-slate); margin: 0.2rem 0 0 0;">${escapeHtml(groupData.desc)} (${groupData.items.length} records)</p>
+                                        <span class="section-index-label">${groupData.items.length} Indexed Works</span>
+                                        <h2 class="editorial-heading" style="font-size: 1.75rem;">${escapeHtml(groupName)}</h2>
                                     </div>
+                                    <p class="editorial-lead" style="font-size: 0.9rem;">${escapeHtml(groupData.desc)}</p>
                                 </div>
-                                <div style="margin-top: 1.25rem;">
-                                    ${groupData.items.map(r => `
-                                        <article class="content-block" style="margin-bottom: 1.5rem;">
-                                            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem;">
-                                                <span class="reference-type-badge">${escapeHtml(r.source_type)}</span>
-                                                <span style="font-size: 0.85rem; font-weight: 600; color: var(--primary);">
-                                                    Referenced by ${r.food_count || 0} Dishes
-                                                </span>
-                                            </div>
-                                            <h3 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--primary-dark); margin-bottom: 0.25rem;">
-                                                ${escapeHtml(r.title)}
-                                            </h3>
-                                            <p style="font-size: 0.95rem; font-weight: 600; color: var(--dark-slate); margin-bottom: 0.25rem;">
-                                                Author / Institution: <span style="font-weight: 400; color: var(--medium-slate);">${escapeHtml(r.author || 'Institutional Publication')}</span>
-                                            </p>
-                                            <p style="font-size: 0.9rem; color: var(--light-slate); margin-bottom: 0.75rem;">
-                                                Publisher: ${escapeHtml(r.publisher || 'N/A')} ${r.publication_year ? `• Year: ${r.publication_year}` : ''}
-                                            </p>
-                                            <p style="font-size: 0.95rem; color: var(--medium-slate); line-height: 1.6; margin-bottom: 1rem;">
-                                                ${escapeHtml(r.notes || '')}
-                                            </p>
-                                            ${r.url ? `
-                                                <a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-                                                    Access Source / Catalog ↗
-                                                </a>
-                                            ` : ''}
-                                        </article>
-                                    `).join('')}
+                                <div style="display: grid; gap: 1rem;">
+                                    ${groupData.items.map(r => {
+                            const indexStr = String(seq++).padStart(2, '0');
+                            return `
+                                            <article class="ref-index-row">
+                                                <div class="ref-index-num">[${indexStr}]</div>
+                                                <div>
+                                                    <span class="reference-type-pill">${escapeHtml(r.source_type)}</span>
+                                                    <h3 style="font-family: var(--font-display); font-size: 1.3rem; color: var(--text-primary); margin-bottom: 0.25rem;">${escapeHtml(r.title)}</h3>
+                                                    <div style="font-size: 0.88rem; color: var(--brand-primary); font-weight: 600; margin-bottom: 0.3rem;">
+                                                        ${escapeHtml(r.author || 'Institutional Author')} · ${escapeHtml(r.publisher || '')} ${r.publication_year ? `(${r.publication_year})` : ''}
+                                                    </div>
+                                                    <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.55;">${escapeHtml(r.notes || '')}</p>
+                                                </div>
+                                                <div>
+                                                    <div style="font-size: 0.78rem; color: var(--text-subtle); margin-bottom: 0.6rem;">Cited by <strong>${r.food_count || 0}</strong> entries</div>
+                                                    ${r.url ? `<a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Open Source ↗</a>` : ''}
+                                                </div>
+                                            </article>
+                                        `;
+                        }).join('')}
                                 </div>
-                            </div>
+                            </section>
                         `;
                     }
                     container.innerHTML = html;
                 }
             } catch (err) {
                 console.error('Error loading references:', err);
-                container.innerHTML = `<p style="color: var(--primary);">Failed to load reference archive.</p>`;
+                container.innerHTML = `<div class="state-container"><h3 class="state-title">Failed to Load References</h3></div>`;
             }
         });
     </script>
 </body>
+
 </html>

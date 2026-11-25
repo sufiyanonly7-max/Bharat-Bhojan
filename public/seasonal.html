@@ -3,128 +3,139 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Seasonal Indian Foods & Ritu Rhythms | Bharat Bhojan</title>
-    <meta name="description" content="Explore how traditional Indian foods align with the six seasonal cycles (Ritus), agricultural harvests, and cultural dietary practices.">
+    <title>Seasonal Culinary Calendar | Bharat Bhojan — The Indian Food Atlas</title>
+    <meta name="description" content="Explore how traditional Indian diets harmonize with seasonal weather, crop harvests, and cultural observances.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/responsive.css">
 </head>
 <body>
 
-    <!-- Header Navigation -->
-    <header class="site-header">
+    <header class="atlas-header">
+        <div class="atlas-top-meta">
+            <div class="container atlas-top-meta-inner">
+                <span><strong>Indian Knowledge Systems</strong> · Ritu-Charya Calendar</span>
+                <span>Six Seasonal Rhythms · Agrarian Harvest Alignment</span>
+            </div>
+        </div>
+
         <div class="container nav-wrapper">
-            <a href="/" class="brand-logo" aria-label="Bharat Bhojan Home">
-                <div class="brand-icon">भ</div>
-                <div class="brand-info">
+            <a href="/" class="brand-wordmark" aria-label="Bharat Bhojan Home">
+                <div class="brand-emblem">भ</div>
+                <div class="brand-text-group">
                     <span class="brand-title">Bharat Bhojan</span>
-                    <span class="brand-subtitle">Traditional Food Knowledge Information System</span>
+                    <span class="brand-subtitle">The Indian Food Atlas</span>
                 </div>
             </a>
 
-            <button class="nav-toggle-btn" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
-                ☰
-            </button>
-
-            <nav>
+            <nav class="atlas-nav-center" aria-label="Primary Navigation">
                 <ul class="nav-links" id="navLinks">
-                    <li><a href="/" class="nav-link">Home</a></li>
-                    <li><a href="/explore.html" class="nav-link">Explore Foods</a></li>
+                    <li><a href="/" class="nav-link">Discover</a></li>
+                    <li><a href="/explore.html" class="nav-link">Food Atlas</a></li>
                     <li><a href="/regions.html" class="nav-link">Regions</a></li>
-                    <li><a href="/seasonal.html" class="nav-link active">Seasonal Foods</a></li>
+                    <li><a href="/seasonal.html" class="nav-link active">Seasons</a></li>
                     <li><a href="/about.html" class="nav-link">About</a></li>
-                    <li><a href="/references.html" class="nav-link">References</a></li>
-                    <li>
-                        <a href="/admin/login.html" class="nav-admin-btn">
-                            <span>🔒</span> Admin
-                        </a>
-                    </li>
+                    <li><a href="/references.html" class="nav-link">Sources</a></li>
                 </ul>
             </nav>
+
+            <div class="nav-actions">
+                <a href="/admin/login.html" class="nav-admin-link">Admin Portal</a>
+                <button class="nav-toggle-btn" id="navToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+                    ☰
+                </button>
+            </div>
         </div>
     </header>
 
-    <!-- Page Header Banner -->
-    <section class="section" style="padding: 2.5rem 0 1.5rem; background: linear-gradient(180deg, #FDF9F4 0%, #FAF5ED 100%); border-bottom: 1px solid var(--border-color);">
+    <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+        <div class="mobile-drawer-panel">
+            <div class="mobile-drawer-header">
+                <span style="font-family: var(--font-display); font-size: 1.35rem; color: var(--accent-gold);">The Food Atlas</span>
+                <button type="button" class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Close navigation menu">✕</button>
+            </div>
+            <ul class="mobile-drawer-links">
+                <li><a href="/">Discover <span class="num">01</span></a></li>
+                <li><a href="/explore.html">Food Atlas <span class="num">02</span></a></li>
+                <li><a href="/regions.html">Regions <span class="num">03</span></a></li>
+                <li><a href="/seasonal.html">Seasons <span class="num">04</span></a></li>
+                <li><a href="/about.html">About <span class="num">05</span></a></li>
+                <li><a href="/references.html">Sources <span class="num">06</span></a></li>
+                <li><a href="/admin/login.html">Admin Portal <span class="num">LOCK</span></a></li>
+            </ul>
+        </div>
+    </div>
+
+    <section class="atlas-page-banner">
         <div class="container">
-            <span class="section-badge">Ritu-Charya & Agro-Climatic Cycles</span>
-            <h1 class="section-title" style="margin-bottom: 0.5rem;">Seasonal Foods of India</h1>
-            <p class="section-subtitle" style="max-width: 800px;">
-                Traditional Indian diets harmonized with the rhythm of the natural world, using seasonal harvests to sustain the body through hot summers, humid monsoons, and frosty winters.
+            <span class="section-index-label">03 / Agro-Climatic Food Calendar</span>
+            <h1 class="editorial-heading">Seasonal Traditions of India</h1>
+            <p class="editorial-lead" style="margin-top: 0.5rem;">
+                Select a season below to inspect traditional harvest ingredients, climate adaptations, and cultural dishes across the simplified 6-season index.
             </p>
         </div>
     </section>
 
-    <!-- Main Seasonal Content -->
     <main class="section">
         <div class="container">
-
-            <!-- Season Switcher Buttons -->
-            <div class="region-tabs" id="seasonTabs">
+            <div class="season-tabs-bar" id="seasonTabs" role="tablist" aria-label="Indian Seasons">
                 <!-- Populated via seasonal.js -->
             </div>
 
-            <!-- Dynamic Seasonal Philosophy & Explanation Card -->
-            <div class="region-detail-box" id="seasonDetailBox">
+            <div class="atlas-dossier-banner" id="seasonDetailBox">
                 <!-- Populated via seasonal.js -->
             </div>
 
-            <!-- Dishes Grid for Selected Season -->
             <div class="foods-grid" id="seasonFoodsGrid">
                 <!-- Populated via seasonal.js -->
             </div>
-
         </div>
     </main>
 
-    <!-- Footer -->
     <footer class="site-footer">
         <div class="container">
             <div class="footer-grid">
                 <div>
                     <h3 class="footer-brand-title">Bharat Bhojan</h3>
                     <p class="footer-brand-desc">
-                        A database-driven traditional food knowledge information system documenting regional foods, ingredients, seasonality, preparation traditions, and cultural context.
+                        The Indian Food Atlas — A normalized database-driven portal documenting traditional regional foods, ingredients, seasonality, and cultural provenance.
                     </p>
                     <span class="footer-disclaimer-badge">Curated Educational Prototype</span>
                 </div>
-
                 <div>
-                    <h4 class="footer-heading">Navigation</h4>
+                    <h4 class="footer-heading">Atlas Navigation</h4>
                     <ul class="footer-links">
-                        <li><a href="/">Home</a></li>
-                        <li><a href="/explore.html">Explore Foods</a></li>
-                        <li><a href="/regions.html">Regional Diversity</a></li>
-                        <li><a href="/seasonal.html">Seasonal Rhythms</a></li>
+                        <li><a href="/">Discover</a></li>
+                        <li><a href="/explore.html">Food Atlas</a></li>
+                        <li><a href="/regions.html">Geographical Regions</a></li>
+                        <li><a href="/seasonal.html">Seasonal Traditions</a></li>
                     </ul>
                 </div>
-
                 <div>
-                    <h4 class="footer-heading">Project Info</h4>
+                    <h4 class="footer-heading">Documentation</h4>
                     <ul class="footer-links">
-                        <li><a href="/about.html">About Project</a></li>
-                        <li><a href="/references.html">References</a></li>
-                        <li><a href="/admin/login.html">Admin Portal</a></li>
+                        <li><a href="/about.html">About the Project</a></li>
+                        <li><a href="/references.html">Scholarly Sources</a></li>
+                        <li><a href="/admin/login.html">Administrator Portal</a></li>
                     </ul>
                 </div>
-
                 <div>
-                    <h4 class="footer-heading">Academic Information</h4>
-                    <p style="font-size: 0.85rem; line-height: 1.6; color: #A9A29A;">
+                    <h4 class="footer-heading">Academic Metadata</h4>
+                    <p style="font-size: 0.85rem; line-height: 1.65; color: #B9C7C0;">
                         <strong>BCA 5th-Semester Project #25</strong><br>
-                        Relational Database Model: SQLite<br>
-                        REST-Driven MVC Pattern
+                        Architecture: HTML5 · CSS3 · Vanilla JS · Express · SQLite
                     </p>
                 </div>
             </div>
-
             <div class="footer-bottom">
-                <div>© 2026 Bharat Bhojan. Educational Academic Project. Built with Web Fundamentals.</div>
-                <div>Focus: Cultural Knowledge • Structured Database • Zero Overengineering</div>
+                <div>© 2026 Bharat Bhojan — The Indian Food Atlas. Educational Academic Project.</div>
+                <div>Preserving Culinary Knowledge Through Structured Databases</div>
             </div>
         </div>
     </footer>
 
-    <!-- Scripts -->
     <script src="/js/main.js"></script>
     <script src="/js/seasonal.js"></script>
 </body>

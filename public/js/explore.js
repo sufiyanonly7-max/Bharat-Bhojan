@@ -1,6 +1,7 @@
 /**
- * Bharat Bhojan - Explore Foods Page JavaScript
- * Handles real-time search, multi-filter combinations, sorting, debouncing, and DOM updates.
+ * BHARAT BHOJAN — THE INDIAN FOOD ATLAS
+ * Explore Foods Page Logic: Real-time search, multi-filter combinations, active filter pills, sorting & mobile filter drawer.
+ * Preserves exact API routes and query contracts.
  */
 
 let allStates = [];
@@ -16,9 +17,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     fetchAndRenderFoods();
 });
 
-/**
- * Fetch filter dropdown data from backend metadata endpoints
- */
 async function loadFilterDropdowns() {
     try {
         const [statesRes, regionsRes, catsRes, seasonsRes] = await Promise.all([
@@ -84,9 +82,6 @@ async function loadFilterDropdowns() {
     }
 }
 
-/**
- * Read query parameters from URL to pre-fill filters
- */
 function readUrlParams() {
     const params = new URLSearchParams(window.location.search);
 
@@ -107,9 +102,6 @@ function readUrlParams() {
     if (sortVal && document.getElementById('sortSelect')) document.getElementById('sortSelect').value = sortVal;
 }
 
-/**
- * Attach UI event listeners
- */
 function attachEventListeners() {
     const searchInput = document.getElementById('searchInput');
     const filterState = document.getElementById('filterState');
@@ -119,18 +111,26 @@ function attachEventListeners() {
     const filterDiet = document.getElementById('filterDiet');
     const sortSelect = document.getElementById('sortSelect');
     const resetBtn = document.getElementById('resetFiltersBtn');
+    const mobileToggle = document.getElementById('mobileFilterToggle');
+    const filterRail = document.getElementById('filterRailPanel');
 
-    // Debounced search input
+    if (mobileToggle && filterRail) {
+        mobileToggle.addEventListener('click', () => {
+            const isOpen = filterRail.classList.toggle('open');
+            mobileToggle.setAttribute('aria-expanded', String(isOpen));
+            mobileToggle.textContent = isOpen ? '✕ Close Filters Panel' : '⚙ Open Filters Panel';
+        });
+    }
+
     if (searchInput) {
         searchInput.addEventListener('input', () => {
             clearTimeout(debounceTimer);
             debounceTimer = setTimeout(() => {
                 fetchAndRenderFoods();
-            }, 300);
+            }, 280);
         });
     }
 
-    // Direct filter triggers
     [filterState, filterRegion, filterSeason, filterCategory, filterDiet, sortSelect].forEach(el => {
         if (el) {
             el.addEventListener('change', () => {
@@ -140,39 +140,63 @@ function attachEventListeners() {
     });
 
     if (resetBtn) {
-        resetBtn.addEventListener('click', () => {
-            resetAllFilters();
-        });
+        resetBtn.addEventListener('click', resetAllFilters);
     }
 }
 
+window.clearSingleFilter = function(elementId) {
+    const el = document.getElementById(elementId);
+    if (el) {
+        el.value = elementId === 'sortSelect' ? 'a-z' : '';
+        fetchAndRenderFoods();
+    }
+};
+
+function renderActiveFilters() {
+    const strip = document.getElementById('activeFiltersStrip');
+    if (!strip) return;
+
+    const filters = [
+        { id: 'searchInput', label: 'Query', val: (document.getElementById('searchInput')?.value || '').trim() },
+        { id: 'filterRegion', label: 'Zone', val: document.getElementById('filterRegion')?.value || '' },
+        { id: 'filterState', label: 'State', val: document.getElementById('filterState')?.value || '' },
+        { id: 'filterSeason', label: 'Season', val: document.getElementById('filterSeason')?.value || '' },
+        { id: 'filterCategory', label: 'Category', val: document.getElementById('filterCategory')?.value || '' },
+        { id: 'filterDiet', label: 'Diet', val: document.getElementById('filterDiet')?.value || '' }
+    ].filter(f => f.val !== '');
+
+    strip.innerHTML = filters.map(f => `
+        <span class="active-filter-pill">
+            ${escapeHtml(f.label)}: ${escapeHtml(f.val)}
+            <button type="button" onclick="clearSingleFilter('${f.id}')" aria-label="Remove ${escapeHtml(f.label)} filter">×</button>
+        </span>
+    `).join('');
+}
+
 function resetAllFilters() {
-    document.getElementById('searchInput').value = '';
-    document.getElementById('filterState').value = '';
-    document.getElementById('filterRegion').value = '';
-    document.getElementById('filterSeason').value = '';
-    document.getElementById('filterCategory').value = '';
-    document.getElementById('filterDiet').value = '';
-    document.getElementById('sortSelect').value = 'a-z';
+    if (document.getElementById('searchInput')) document.getElementById('searchInput').value = '';
+    if (document.getElementById('filterState')) document.getElementById('filterState').value = '';
+    if (document.getElementById('filterRegion')) document.getElementById('filterRegion').value = '';
+    if (document.getElementById('filterSeason')) document.getElementById('filterSeason').value = '';
+    if (document.getElementById('filterCategory')) document.getElementById('filterCategory').value = '';
+    if (document.getElementById('filterDiet')) document.getElementById('filterDiet').value = '';
+    if (document.getElementById('sortSelect')) document.getElementById('sortSelect').value = 'a-z';
     window.history.replaceState({}, '', window.location.pathname);
     fetchAndRenderFoods();
 }
 
-/**
- * Fetch foods based on active search and filter criteria
- */
 async function fetchAndRenderFoods() {
     const grid = document.getElementById('foodsGrid');
     const resultsCountEl = document.getElementById('resultsCount');
-
     if (!grid) return;
 
-    // Show loading spinner state
+    renderActiveFilters();
+
     grid.innerHTML = `
         <div class="state-container" style="grid-column: 1 / -1;">
             <div class="spinner"></div>
-            <h3 class="state-title">Loading Traditional Foods...</h3>
-            <p class="state-desc">Retrieving verified culinary records from the database.</p>
+            <h3 class="state-title">Querying the Food Atlas...</h3>
+            <p class="state-desc">Retrieving regional culinary entries from SQLite archive.</p>
         </div>
     `;
 
@@ -194,48 +218,40 @@ async function fetchAndRenderFoods() {
         if (vegVal) params.append('veg_type', vegVal);
         if (sortVal) params.append('sort', sortVal);
 
-        const url = `/api/foods?${params.toString()}`;
-
-        const response = await fetch(url);
+        const response = await fetch(`/api/foods?${params.toString()}`);
         const result = await response.json();
 
         if (!response.ok || !result.success) {
             throw new Error(result.message || 'Failed to retrieve food records.');
         }
 
-        let foods = result.data || [];
+        const foods = result.data || [];
 
-        // Update results counter
         if (resultsCountEl) {
-            resultsCountEl.innerHTML = `Showing <strong>${foods.length}</strong> traditional dishes`;
+            resultsCountEl.innerHTML = `Showing <strong>${foods.length}</strong> cataloged entries`;
         }
 
-        // Render Empty State
         if (foods.length === 0) {
             grid.innerHTML = `
                 <div class="state-container" style="grid-column: 1 / -1;">
-                    <div class="state-icon">🍲</div>
-                    <h3 class="state-title">No Matching Traditional Foods</h3>
+                    <h3 class="state-title">No Matching Atlas Entries Found</h3>
                     <p class="state-desc">
-                        No dishes found matching your current filter criteria. Try clearing some filters or searching for another regional delicacy.
+                        No traditional food records matched your active search or filter criteria. Clear filters to view the full archive.
                     </p>
-                    <button class="btn btn-primary" onclick="resetAllFilters()">Reset All Filters</button>
+                    <button type="button" class="btn btn-primary" onclick="resetAllFilters()">Reset All Filters</button>
                 </div>
             `;
             return;
         }
 
-        // Render Food Cards
         grid.innerHTML = foods.map(f => createFoodCardHtml(f)).join('');
-
     } catch (error) {
         console.error('Fetch error:', error);
         grid.innerHTML = `
             <div class="state-container" style="grid-column: 1 / -1;">
-                <div class="state-icon">⚠️</div>
-                <h3 class="state-title">Unable to Load Food Knowledge</h3>
+                <h3 class="state-title">Unable to Query Archive</h3>
                 <p class="state-desc">${escapeHtml(error.message)}</p>
-                <button class="btn btn-secondary" onclick="fetchAndRenderFoods()">Try Again</button>
+                <button type="button" class="btn btn-secondary" onclick="fetchAndRenderFoods()">Retry Query</button>
             </div>
         `;
     }

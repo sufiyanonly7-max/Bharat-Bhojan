@@ -3,76 +3,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Sign In | Bharat Bhojan</title>
+    <title>Archive Administration Login | Bharat Bhojan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/admin/admin.css">
 </head>
-<body class="admin-body" style="justify-content: center; align-items: center; padding: 2rem 1rem;">
+<body class="admin-body">
 
-    <div style="width: 100%; max-width: 440px;">
-        <div style="text-align: center; margin-bottom: 2rem;">
-            <a href="/" style="display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none;">
-                <div class="brand-icon" style="width: 48px; height: 48px; font-size: 1.6rem;">भ</div>
-                <div style="text-align: left;">
-                    <span style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; color: var(--admin-primary); display: block; line-height: 1.1;">
-                        Bharat Bhojan
-                    </span>
-                    <span style="font-size: 0.8rem; color: var(--admin-muted);">Administrator Portal</span>
-                </div>
-            </a>
-        </div>
-
-        <div class="form-card">
-            <h2 style="font-family: var(--font-serif); font-size: 1.5rem; color: var(--admin-text); margin-bottom: 0.5rem; text-align: center;">
-                Admin Authentication
-            </h2>
-            <p style="font-size: 0.9rem; color: var(--admin-muted); text-align: center; margin-bottom: 1.5rem;">
-                Sign in to manage traditional food records, categories, and cultural references.
-            </p>
-
-            <div id="loginAlert" class="admin-alert"></div>
-
-            <form id="adminLoginForm">
-                <div style="margin-bottom: 1.25rem;">
-                    <label for="username" class="admin-label">Username</label>
-                    <input
-                        type="text"
-                        id="username"
-                        class="admin-input"
-                        placeholder="e.g. admin"
-                        required
-                        autocomplete="username"
-                    />
-                </div>
-
-                <div style="margin-bottom: 1.5rem;">
-                    <label for="password" class="admin-label">Password</label>
-                    <input
-                        type="password"
-                        id="password"
-                        class="admin-input"
-                        placeholder="••••••••"
-                        required
-                        autocomplete="current-password"
-                    />
-                </div>
-
-                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.75rem; font-size: 1rem;">
-                    Sign In to Portal
-                </button>
-            </form>
-
-            <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--admin-border); text-align: center;">
-                <p style="font-size: 0.82rem; color: var(--admin-muted); margin-bottom: 0.75rem;">
-                    Academic Prototype • Authorized access only.<br>
-                    Default setup credentials documented in project README.
-                </p>
-                <a href="/" style="font-size: 0.85rem; color: var(--admin-primary); font-weight: 600;">
-                    ← Return to Public Website
+    <main class="admin-login-shell">
+        <!-- Left Archival Editorial Column -->
+        <section class="admin-login-brand-pane">
+            <div>
+                <a href="/" style="display: inline-flex; align-items: center; gap: 0.75rem; color: #FFFFFF; margin-bottom: 2.5rem;">
+                    <div class="brand-emblem" style="background-color: var(--admin-gold); border-color: var(--admin-gold); color: var(--admin-text);">भ</div>
+                    <div>
+                        <span style="font-family: var(--font-display); font-size: 1.5rem; display: block; line-height: 1.05;">Bharat Bhojan</span>
+                        <span style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--admin-gold);">The Indian Food Atlas</span>
+                    </div>
                 </a>
+
+                <span style="font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--admin-gold); display: block; margin-bottom: 0.75rem;">
+                    Curatorial Workspace
+                </span>
+                <h1 style="font-family: var(--font-display); font-size: 2.6rem; line-height: 1.1; margin-bottom: 1.25rem; font-weight: 400;">
+                    Editorial Archive Administration
+                </h1>
+                <p style="color: #CFDAD4; line-height: 1.7; max-width: 440px;">
+                    Authorized curators manage regional dish records, seasonal classifications, agrarian ingredient ledgers, and academic references through this protected portal.
+                </p>
             </div>
-        </div>
-    </div>
+
+            <div style="border-top: 1px solid rgba(217, 185, 110, 0.3); padding-top: 1.25rem; font-size: 0.85rem; color: #B9C7C0;">
+                Session-protected MVC interface · All write actions enforce relational foreign keys.
+            </div>
+        </section>
+
+        <!-- Right Authentication Form Pane -->
+        <section class="admin-login-form-pane">
+            <div class="admin-login-box">
+                <span class="section-index-label">Authorized Access</span>
+                <h2 style="font-family: var(--font-display); font-size: 1.85rem; color: var(--admin-primary); margin-bottom: 0.5rem;">
+                    Curator Sign In
+                </h2>
+                <p style="font-size: 0.9rem; color: var(--admin-muted); margin-bottom: 1.5rem;">
+                    Enter your administrator credentials to manage Food Atlas records.
+                </p>
+
+                <div id="loginAlert" class="admin-alert" role="alert"></div>
+
+                <form id="adminLoginForm">
+                    <div style="margin-bottom: 1.25rem;">
+                        <label for="username" class="admin-label">Administrator Username</label>
+                        <input
+                            type="text"
+                            id="username"
+                            class="admin-input"
+                            placeholder="Enter administrator username"
+                            required
+                            autocomplete="username"
+                        />
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <label for="password" class="admin-label">Password</label>
+                        <input
+                            type="password"
+                            id="password"
+                            class="admin-input"
+                            placeholder="Enter password"
+                            required
+                            autocomplete="current-password"
+                        />
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.85rem;">
+                        Sign In to Archive Portal →
+                    </button>
+                </form>
+
+                <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--admin-border); text-align: center;">
+                    <a href="/" class="atlas-entry-link">← Return to Public Food Atlas</a>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <script src="/admin/admin.js"></script>
 </body>

@@ -3,127 +3,145 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard | Bharat Bhojan</title>
+    <title>Curator Dashboard | Bharat Bhojan — The Indian Food Atlas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/admin/admin.css">
 </head>
 <body class="admin-body">
 
-    <!-- Admin Navigation Header -->
-    <header class="admin-header">
-        <div class="admin-nav">
-            <a href="/admin/dashboard.html" class="admin-brand">
-                <span>भ Bharat Bhojan</span>
-                <span class="badge">Admin Portal</span>
-            </a>
+    <div class="admin-shell">
+        <!-- Persistent Editorial Sidebar -->
+        <aside class="admin-sidebar" aria-label="Admin Sidebar Navigation">
+            <div>
+                <div class="admin-sidebar-brand">
+                    <span class="admin-sidebar-title">Bharat Bhojan</span>
+                    <span class="admin-sidebar-sub">Atlas Admin Portal</span>
+                </div>
 
-            <div class="admin-user-menu">
-                <span style="font-size: 0.9rem; color: #D4C7B4;">
-                    Signed in as: <strong id="adminUsernameDisplay" style="color: #FFFFFF;">admin</strong>
-                </span>
-                <a href="/" target="_blank" class="btn btn-secondary btn-sm" style="background: transparent; color: #FFFFFF; border-color: rgba(255,255,255,0.3);">
-                    🌐 View Live Site
-                </a>
-                <button type="button" onclick="handleLogout()" class="btn btn-sm btn-danger">
-                    🚪 Sign Out
+                <ul class="admin-nav-list">
+                    <li><a href="/admin/dashboard.html" class="admin-nav-item active">01 · Overview &amp; Records</a></li>
+                    <li><a href="/admin/food-form.html" class="admin-nav-item">02 · Add Food Record</a></li>
+                    <li><a href="/" target="_blank" class="admin-nav-item">03 · View Public Atlas ↗</a></li>
+                    <li><a href="/explore.html" target="_blank" class="admin-nav-item">04 · Explore Index ↗</a></li>
+                </ul>
+            </div>
+
+            <div class="admin-sidebar-footer">
+                <div style="font-size: 0.84rem; color: #D7E2DC;">
+                    Curator: <strong id="adminUsernameDisplay" style="color: var(--admin-gold);">admin</strong>
+                </div>
+                <button type="button" onclick="handleLogout()" class="btn btn-outline-light btn-sm" style="width: 100%;">
+                    Sign Out
                 </button>
             </div>
-        </div>
-    </header>
+        </aside>
 
-    <!-- Main Dashboard Body -->
-    <main class="admin-main">
-
-        <!-- Top Welcome & Actions Bar -->
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
-            <div>
-                <h1 style="font-family: var(--font-serif); font-size: 2rem; color: var(--admin-primary); margin-bottom: 0.25rem;">
-                    Platform Overview
-                </h1>
-                <p style="font-size: 0.95rem; color: var(--admin-muted);">
-                    Manage traditional food records, ingredients, seasonality data, and academic sources.
-                </p>
-            </div>
-            <div>
-                <a href="/admin/food-form.html" class="btn btn-primary" style="padding: 0.75rem 1.5rem; font-size: 1rem;">
-                    ➕ Add New Food Record
-                </a>
-            </div>
-        </div>
-
-        <!-- Metric Stat Cards -->
-        <div class="admin-stats-grid">
-            <div class="admin-stat-card">
-                <div class="admin-stat-title">Cataloged Dishes</div>
-                <div class="admin-stat-val" id="statTotalFoods">0</div>
-            </div>
-            <div class="admin-stat-card">
-                <div class="admin-stat-title">Represented States</div>
-                <div class="admin-stat-val" id="statTotalStates">0</div>
-            </div>
-            <div class="admin-stat-card">
-                <div class="admin-stat-title">Geographical Zones</div>
-                <div class="admin-stat-val" id="statTotalRegions">0</div>
-            </div>
-            <div class="admin-stat-card">
-                <div class="admin-stat-title">Verified Sources</div>
-                <div class="admin-stat-val" id="statTotalRefs">0</div>
-            </div>
-            <div class="admin-stat-card">
-                <div class="admin-stat-title">Dietary Profile</div>
-                <div class="admin-stat-val" id="statVegRatio" style="font-size: 1.35rem; color: var(--admin-text); padding-top: 0.4rem;">
-                    0 Veg / 0 Non-Veg
-                </div>
-            </div>
-        </div>
-
-        <!-- Food Records Data Management Table -->
-        <div class="table-card">
-            <div class="table-header-bar">
+        <!-- Main Workspace -->
+        <main class="admin-main">
+            <div class="admin-page-topbar">
                 <div>
-                    <h2 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--admin-text); margin-bottom: 0.25rem;">
-                        Food Records Management
-                    </h2>
-                    <p style="font-size: 0.85rem; color: var(--admin-muted);">
-                        Filter, inspect, edit, or delete dishes in the database.
-                    </p>
+                    <span class="section-index-label">Archive Management</span>
+                    <h1 style="font-family: var(--font-display); font-size: 2.1rem; color: var(--admin-primary); line-height: 1.15;">
+                        Food Atlas Curatorial Overview
+                    </h1>
                 </div>
-                <div style="min-width: 280px;">
-                    <input
-                        type="search"
-                        id="tableSearchInput"
-                        class="admin-input"
-                        placeholder="Search food name, state, or category..."
-                        style="padding: 0.5rem 0.85rem; font-size: 0.9rem;"
-                    />
+                <a href="/admin/food-form.html" class="btn btn-primary">+ Add New Food Record</a>
+            </div>
+
+            <div id="dashboardAlert" class="admin-alert" role="status"></div>
+
+            <!-- 5-Column Database Metrics Ledger -->
+            <div class="admin-stats-grid">
+                <div class="admin-stat-card">
+                    <div class="admin-stat-title">Cataloged Dishes</div>
+                    <div class="admin-stat-val" id="statTotalFoods">0</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-title">States Represented</div>
+                    <div class="admin-stat-val" id="statTotalStates">0</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-title">Zones</div>
+                    <div class="admin-stat-val" id="statTotalRegions">0</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-title">Verified Sources</div>
+                    <div class="admin-stat-val" id="statTotalRefs">0</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-title">Dietary Ratio</div>
+                    <div class="admin-stat-val" id="statVegRatio" style="font-size: 1.25rem; padding-top: 0.35rem;">
+                        0 Veg / 0 Non-Veg
+                    </div>
                 </div>
             </div>
 
-            <div style="overflow-x: auto;">
-                <table class="admin-table">
-                    <thead>
-                        <tr>
-                            <th style="width: 60px;">ID</th>
-                            <th style="width: 70px;">Image</th>
-                            <th>Dish Name</th>
-                            <th>State & Region</th>
-                            <th>Category</th>
-                            <th>Diet</th>
-                            <th style="text-align: center; width: 180px;">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="adminFoodsTableBody">
-                        <tr>
-                            <td colspan="7" style="text-align: center; padding: 2rem;">Loading records...</td>
-                        </tr>
-                    </tbody>
-                </table>
+            <!-- Management Data Table -->
+            <div class="table-card">
+                <div class="table-header-bar">
+                    <div>
+                        <h2 style="font-family: var(--font-display); font-size: 1.35rem; color: var(--admin-primary);">
+                            Food Records Ledger
+                        </h2>
+                        <p style="font-size: 0.85rem; color: var(--admin-muted);">
+                            Search, preview, edit, or delete traditional culinary database records.
+                        </p>
+                    </div>
+                    <div style="min-width: 260px;">
+                        <label for="tableSearchInput" class="sr-only">Filter table rows</label>
+                        <input
+                            type="search"
+                            id="tableSearchInput"
+                            class="admin-input"
+                            placeholder="Filter by name, state, or category..."
+                        />
+                    </div>
+                </div>
+
+                <div class="table-scroll-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Plate</th>
+                                <th>Dish Title</th>
+                                <th>Provenance</th>
+                                <th>Category</th>
+                                <th>Diet</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminFoodsTableBody">
+                            <tr>
+                                <td colspan="7" style="text-align: center; padding: 2rem; color: var(--admin-muted);">
+                                    Loading database records...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Accessible Confirmation Modal -->
+    <div id="deleteConfirmModal" class="admin-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="admin-modal-card">
+            <span class="section-index-label">Confirm Deletion</span>
+            <h3 id="modalTitle" style="font-family: var(--font-display); font-size: 1.5rem; color: var(--admin-primary); margin-bottom: 0.65rem;">
+                Remove Food Record?
+            </h3>
+            <p id="deleteModalMessage" style="font-size: 0.92rem; color: var(--admin-muted); line-height: 1.6; margin-bottom: 1.5rem;"></p>
+            <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
+                <button type="button" id="cancelDeleteBtn" class="btn btn-secondary btn-sm">Cancel</button>
+                <button type="button" id="confirmDeleteBtn" class="btn btn-sm" style="background-color: #7E2D24; color: #FFFFFF;">Delete Permanently</button>
             </div>
         </div>
+    </div>
 
-    </main>
-
-    <!-- Scripts -->
     <script src="/admin/admin.js"></script>
 </body>
 </html>

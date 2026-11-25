@@ -1,6 +1,6 @@
 /**
- * Bharat Bhojan - Main Client JavaScript
- * Global utilities, mobile navigation toggle, and homepage metrics loader.
+ * BHARAT BHOJAN — THE INDIAN FOOD ATLAS
+ * Main Client Utilities, Accessible Mobile Drawer Navigation, Stats Loader & Editorial Tile Renderer
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -10,33 +10,55 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /**
- * Mobile Navigation Hamburger Menu & Active Link Highlighting
+ * Accessible Slide-Over Mobile Drawer & Active Navigation Highlighting
  */
 function initNavigation() {
     const navToggle = document.getElementById('navToggle');
-    const navLinks = document.getElementById('navLinks');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const mobileDrawerClose = document.getElementById('mobileDrawerClose');
 
-    if (navToggle && navLinks) {
+    const closeDrawer = () => {
+        if (!mobileDrawer) return;
+        mobileDrawer.classList.remove('open');
+        if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
+    };
+
+    if (navToggle && mobileDrawer) {
         navToggle.addEventListener('click', () => {
-            const isOpen = navLinks.classList.toggle('open');
-            navToggle.setAttribute('aria-expanded', isOpen);
-            navToggle.innerHTML = isOpen ? '✕' : '☰';
+            const isOpen = mobileDrawer.classList.toggle('open');
+            navToggle.setAttribute('aria-expanded', String(isOpen));
+            if (isOpen && mobileDrawerClose) mobileDrawerClose.focus();
         });
     }
 
-    // Highlight current page in navbar
+    if (mobileDrawerClose) {
+        mobileDrawerClose.addEventListener('click', closeDrawer);
+    }
+
+    if (mobileDrawer) {
+        mobileDrawer.addEventListener('click', (e) => {
+            if (e.target === mobileDrawer) closeDrawer();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+                closeDrawer();
+                if (navToggle) navToggle.focus();
+            }
+        });
+    }
+
+    // Highlight active route link in top editorial bar
     const currentPath = window.location.pathname;
-    const links = document.querySelectorAll('.nav-link');
-    links.forEach(link => {
+    document.querySelectorAll('.nav-link').forEach(link => {
         const href = link.getAttribute('href');
-        if (currentPath === href || (href !== '/' && href !== 'index.html' && currentPath.endsWith(href))) {
+        if (currentPath === href || (href !== '/' && href !== '/index.html' && currentPath.endsWith(href))) {
             link.classList.add('active');
         }
     });
 }
 
 /**
- * Automatic fallback for broken or missing images across all views
+ * Fallback handler for broken images across cards and article heroes
  */
 function initGlobalImageFallbacks() {
     window.handleImageError = function(imgElement) {
@@ -47,7 +69,7 @@ function initGlobalImageFallbacks() {
 }
 
 /**
- * Fetch and animate platform statistics for landing page counters
+ * Live Database Platform Statistics Loader
  */
 async function loadHomeStats() {
     const statsContainer = document.getElementById('statsGrid');
@@ -64,10 +86,10 @@ async function loadHomeStats() {
             const regionsEl = document.getElementById('statRegions');
             const refsEl = document.getElementById('statRefs');
 
-            if (foodsEl) foodsEl.textContent = d.total_foods || '35+';
-            if (statesEl) statesEl.textContent = d.represented_states || '20+';
-            if (regionsEl) regionsEl.textContent = d.represented_regions || '6';
-            if (refsEl) refsEl.textContent = d.total_references || '10+';
+            if (foodsEl) foodsEl.textContent = d.total_foods ?? '37';
+            if (statesEl) statesEl.textContent = d.represented_states ?? '21';
+            if (regionsEl) regionsEl.textContent = d.represented_regions ?? '6';
+            if (refsEl) refsEl.textContent = d.total_references ?? '12';
         }
     } catch (err) {
         console.warn('Could not load live statistics:', err.message);
@@ -75,48 +97,45 @@ async function loadHomeStats() {
 }
 
 /**
- * Helper to render an individual food card HTML string
- * Used across explore, home, regions, and seasonal pages
+ * Shared Editorial Food Tile Renderer
+ * Used across Home, Explore Foods, Regions, and Seasonal pages.
+ * Retains exact data fields and links to /food.html?slug=...
  */
 function createFoodCardHtml(food) {
-    const dietClass = food.veg_type === 'Vegetarian' ? 'veg' : 'non-veg';
-    const dietTitle = food.veg_type;
+    const isVeg = food.veg_type === 'Vegetarian';
+    const dietClass = isVeg ? 'veg' : 'non-veg';
+    const dietSymbol = isVeg ? '●' : '▲';
 
     const seasonsHtml = (food.seasons || [])
-        .map(s => `<span class="season-badge">${escapeHtml(s)}</span>`)
+        .map(s => `<span class="atlas-season-pill">${escapeHtml(s)}</span>`)
         .join('');
 
     return `
-        <article class="food-card" data-id="${food.id}">
-            <div class="food-card-image-wrap">
+        <article class="atlas-tile" data-id="${food.id}">
+            <div class="atlas-tile-top">
+                <span>${escapeHtml(food.state_name || '')} · ${escapeHtml(food.region_name || '')}</span>
+                <span class="diet-tag ${dietClass}" title="${escapeHtml(food.veg_type)}">${dietSymbol} ${isVeg ? 'Veg' : 'Non-Veg'}</span>
+            </div>
+            <a href="/food.html?slug=${encodeURIComponent(food.slug)}" class="atlas-tile-media" aria-label="Read entry for ${escapeHtml(food.name)}">
                 <img
                     src="${escapeHtml(food.image_url || '/assets/images/placeholder.svg')}"
-                    alt="${escapeHtml(food.name)}"
-                    class="food-card-img"
+                    alt="${escapeHtml(food.name)} (${escapeHtml(food.state_name || 'India')})"
                     loading="lazy"
                     onerror="handleImageError(this)"
                 />
-                <span class="diet-indicator ${dietClass}" title="${dietTitle}">
-                    <span class="diet-indicator-dot"></span>
-                </span>
-                <span class="food-card-category-tag">${escapeHtml(food.category_name || '')}</span>
-            </div>
-            <div class="food-card-body">
-                <div class="food-card-meta">
-                    <span>${escapeHtml(food.state_name || '')}</span>
-                    <span class="food-card-meta-dot">•</span>
-                    <span>${escapeHtml(food.region_name || '')}</span>
-                </div>
-                <h3 class="food-card-title">${escapeHtml(food.name)}</h3>
-                ${food.local_name ? `<p class="food-card-native-name">${escapeHtml(food.local_name)}</p>` : ''}
-                <p class="food-card-desc">${escapeHtml(food.short_description || '')}</p>
-                <div class="food-card-seasons">
-                    ${seasonsHtml}
-                </div>
-                <div class="food-card-footer">
-                    <span class="detail-badge ${dietClass}" style="font-size: 0.75rem;">${escapeHtml(food.veg_type)}</span>
-                    <a href="/food.html?slug=${encodeURIComponent(food.slug)}" class="btn btn-primary btn-sm">
-                        View Details →
+            </a>
+            <div class="atlas-tile-body">
+                <span class="atlas-tile-cat-inline">${escapeHtml(food.category_name || '')}</span>
+                <h3 class="atlas-tile-title">
+                    <a href="/food.html?slug=${encodeURIComponent(food.slug)}">${escapeHtml(food.name)}</a>
+                </h3>
+                ${food.local_name ? `<p class="atlas-tile-native">${escapeHtml(food.local_name)}</p>` : ''}
+                <p class="atlas-tile-desc">${escapeHtml(food.short_description || '')}</p>
+                ${seasonsHtml ? `<div class="atlas-tile-seasons">${seasonsHtml}</div>` : ''}
+                <div class="atlas-tile-footer">
+                    <span style="font-size: 0.74rem; color: var(--text-subtle);">Archive Entry</span>
+                    <a href="/food.html?slug=${encodeURIComponent(food.slug)}" class="atlas-entry-link">
+                        Read Entry ↗
                     </a>
                 </div>
             </div>
@@ -125,7 +144,7 @@ function createFoodCardHtml(food) {
 }
 
 /**
- * Basic XSS safety utility to escape dynamic strings
+ * Basic XSS safety utility to escape dynamic database strings
  */
 function escapeHtml(str) {
     if (!str) return '';

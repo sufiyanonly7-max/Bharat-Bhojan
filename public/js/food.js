@@ -1,6 +1,6 @@
 /**
- * Bharat Bhojan - Food Details Page JavaScript
- * Fetches and displays comprehensive cultural, culinary, and botanical details for a single dish.
+ * BHARAT BHOJAN — THE INDIAN FOOD ATLAS
+ * Food Details Encyclopedia Page Renderer
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const slug = params.get('slug');
 
     if (!slug) {
-        showError('No food slug specified in request URL.');
+        showError('No food entry slug specified in request URL.');
         return;
     }
 
@@ -28,9 +28,7 @@ async function loadFoodDetail(slug) {
             return;
         }
 
-        const food = json.data;
-        renderFoodDetail(food);
-
+        renderFoodDetail(json.data);
     } catch (err) {
         console.error('Error loading food details:', err);
         showError('Failed to communicate with database server.');
@@ -38,234 +36,208 @@ async function loadFoodDetail(slug) {
 }
 
 function renderFoodDetail(food) {
-    // Update document title
-    document.title = `${food.name} | Bharat Bhojan – Traditional Indian Food Knowledge`;
+    document.title = `${food.name} | Bharat Bhojan — The Indian Food Atlas`;
 
     const mainContainer = document.getElementById('foodDetailContent');
-    const dietClass = food.veg_type === 'Vegetarian' ? 'veg' : 'non-veg';
+    const isVeg = food.veg_type === 'Vegetarian';
+    const dietClass = isVeg ? 'veg' : 'non-veg';
 
-    // Format seasons badges
-    const seasonsBadges = (food.seasons || [])
-        .map(s => `<span class="detail-badge tag">📅 ${escapeHtml(s.name || s)}</span>`)
-        .join('');
+    const seasonNames = (food.seasons || []).map(s => s.name || s);
+    const seasonsText = seasonNames.length > 0 ? seasonNames.join(', ') : 'All Seasons';
 
-    // Format ingredients list items
     const ingredientsHtml = (food.ingredients && food.ingredients.length > 0)
         ? food.ingredients.map(ing => `
             <li class="ingredient-item">
-                <span class="ingredient-name">
-                    ${escapeHtml(ing.name)}
-                    ${ing.is_primary ? `<span class="ingredient-primary-badge">Key</span>` : ''}
+                <span>
+                    ${ing.is_primary ? `<span class="ingredient-primary-dot" title="Key ingredient"></span>` : ''}
+                    <strong>${escapeHtml(ing.name)}</strong>
                 </span>
-                <span class="ingredient-note">${escapeHtml(ing.quantity_or_note || 'To taste')}</span>
+                <span class="ingredient-note">${escapeHtml(ing.quantity_or_note || 'Traditional proportion')}</span>
             </li>
         `).join('')
-        : `<p style="color: var(--medium-slate); font-style: italic; padding: 0.5rem 0;">Traditional ingredients being cataloged.</p>`;
+        : `<p style="font-size: 0.9rem; color: var(--text-subtle);">Ingredient records currently being archived.</p>`;
 
-    // Format references items
     const referencesHtml = (food.references && food.references.length > 0)
         ? food.references.map(r => `
-            <div class="reference-card">
-                <span class="reference-type-badge">${escapeHtml(r.source_type || 'Scholarly Source')}</span>
-                <h4 class="reference-title">${escapeHtml(r.title)}</h4>
-                <p class="reference-authors">${escapeHtml(r.author || '')} ${r.publication_year ? `(${r.publication_year})` : ''}</p>
-                <p class="reference-notes">${escapeHtml(r.notes || r.publisher || '')}</p>
-                ${r.url ? `<a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary" style="margin-top: 0.5rem;">View Source Link ↗</a>` : ''}
+            <div class="reference-item">
+                <span class="reference-type-pill">${escapeHtml(r.source_type || 'Archive')}</span>
+                <div style="font-weight: 700; font-size: 0.92rem; color: var(--text-primary); margin-bottom: 0.2rem;">${escapeHtml(r.title)}</div>
+                <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.4rem;">
+                    ${escapeHtml(r.author || '')} ${r.publication_year ? `(${r.publication_year})` : ''}
+                </div>
+                ${r.url ? `<a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" class="atlas-entry-link" style="font-size: 0.76rem;">Consult Source ↗</a>` : ''}
             </div>
         `).join('')
-        : `<p style="color: var(--medium-slate); font-style: italic;">Reference records are currently being archived for this entry.</p>`;
+        : `<p style="font-size: 0.88rem; color: var(--text-subtle);">Source citations pending archival indexing.</p>`;
 
-    // Format related dishes
     const relatedHtml = (food.related_dishes && food.related_dishes.length > 0)
         ? `
-            <section class="section" style="padding-top: 1rem;">
-                <div class="section-header" style="text-align: left; margin-bottom: 1.5rem;">
-                    <span class="section-badge">Culinary Exploration</span>
-                    <h3 class="section-title" style="font-size: 1.75rem;">Related Regional Foods</h3>
-                </div>
-                <div class="foods-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
-                    ${food.related_dishes.map(r => `
-                        <article class="food-card" style="margin-bottom: 0;">
-                            <div class="food-card-image-wrap" style="aspect-ratio: 16 / 9;">
-                                <img src="${escapeHtml(r.image_url || '/assets/images/placeholder.svg')}"
-                                     alt="${escapeHtml(r.name)}"
-                                     class="food-card-img"
-                                     onerror="handleImageError(this)"/>
-                                <span class="diet-indicator ${r.veg_type === 'Vegetarian' ? 'veg' : 'non-veg'}">
-                                    <span class="diet-indicator-dot"></span>
-                                </span>
-                            </div>
-                            <div class="food-card-body" style="padding: 1rem;">
-                                <div class="food-card-meta"><span>${escapeHtml(r.state_name)}</span></div>
-                                <h4 class="food-card-title" style="font-size: 1.15rem;">${escapeHtml(r.name)}</h4>
-                                ${r.local_name ? `<p class="food-card-native-name">${escapeHtml(r.local_name)}</p>` : ''}
-                                <a href="/food.html?slug=${encodeURIComponent(r.slug)}" class="btn btn-secondary btn-sm" style="margin-top: 0.75rem;">
-                                    View Dish Details →
+            <section class="section section-surface-muted">
+                <div class="container">
+                    <div class="editorial-header">
+                        <div>
+                            <span class="section-index-label">Related Entries</span>
+                            <h2 class="editorial-heading" style="font-size: 2rem;">Continue Exploring the Region &amp; Category</h2>
+                        </div>
+                        <a href="/explore.html?region=${encodeURIComponent(food.region_name)}" class="btn btn-secondary btn-sm">Explore More from ${escapeHtml(food.region_name)} →</a>
+                    </div>
+                    <div class="foods-grid">
+                        ${food.related_dishes.map(r => `
+                            <article class="atlas-tile">
+                                <div class="atlas-tile-top">
+                                    <span>${escapeHtml(r.state_name)}</span>
+                                    <span class="diet-tag ${r.veg_type === 'Vegetarian' ? 'veg' : 'non-veg'}">${escapeHtml(r.veg_type)}</span>
+                                </div>
+                                <a href="/food.html?slug=${encodeURIComponent(r.slug)}" class="atlas-tile-media">
+                                    <img src="${escapeHtml(r.image_url || '/assets/images/placeholder.svg')}" alt="${escapeHtml(r.name)}" loading="lazy" onerror="handleImageError(this)" />
                                 </a>
-                            </div>
-                        </article>
-                    `).join('')}
+                                <div class="atlas-tile-body">
+                                    <span class="atlas-tile-cat-inline">${escapeHtml(r.category_name)}</span>
+                                    <h3 class="atlas-tile-title"><a href="/food.html?slug=${encodeURIComponent(r.slug)}">${escapeHtml(r.name)}</a></h3>
+                                    ${r.local_name ? `<p class="atlas-tile-native">${escapeHtml(r.local_name)}</p>` : ''}
+                                    <div class="atlas-tile-footer" style="margin-top: auto;">
+                                        <span style="font-size: 0.74rem; color: var(--text-subtle);">Related Entry</span>
+                                        <a href="/food.html?slug=${encodeURIComponent(r.slug)}" class="atlas-entry-link">Read Entry ↗</a>
+                                    </div>
+                                </div>
+                            </article>
+                        `).join('')}
+                    </div>
                 </div>
             </section>
         `
         : '';
 
     mainContainer.innerHTML = `
-        <!-- Top Header & Hero Showcase -->
-        <header class="food-detail-header">
+        <!-- Encyclopedia Article Hero -->
+        <header class="encyclopedia-hero">
             <div class="container">
-                <nav style="margin-bottom: 1.5rem;">
-                    <a href="/explore.html" style="color: var(--primary); font-weight: 600;">← Back to Explore Foods</a>
-                </nav>
-                <div class="food-detail-grid">
-                    <div class="food-detail-img-box">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                    <a href="/explore.html" class="atlas-entry-link">← Return to Food Atlas</a>
+                    <span style="font-size: 0.76rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-subtle);">
+                        Atlas Record #${String(food.id).padStart(2, '0')} · ${escapeHtml(food.state_name)}
+                    </span>
+                </div>
+
+                <div class="encyclopedia-hero-grid">
+                    <div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+                            <span class="diet-tag ${dietClass}">${escapeHtml(food.veg_type)}</span>
+                            <span class="atlas-season-pill">${escapeHtml(food.category_name)}</span>
+                            <span class="atlas-season-pill">${escapeHtml(food.region_name)}</span>
+                        </div>
+                        <h1 class="encyclopedia-title">${escapeHtml(food.name)}</h1>
+                        ${food.local_name ? `<p class="encyclopedia-native">${escapeHtml(food.local_name)}</p>` : ''}
+                        <p class="encyclopedia-lead">${escapeHtml(food.short_description)}</p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+                            <a href="/explore.html?state=${encodeURIComponent(food.state_name)}" class="btn btn-secondary btn-sm">More from ${escapeHtml(food.state_name)} →</a>
+                            <a href="/regions.html?region=${encodeURIComponent(food.region_name)}" class="btn btn-secondary btn-sm">${escapeHtml(food.region_name)} Atlas →</a>
+                        </div>
+                    </div>
+
+                    <div class="encyclopedia-plate-box">
                         <img
                             src="${escapeHtml(food.image_url || '/assets/images/placeholder.svg')}"
                             alt="${escapeHtml(food.name)}"
-                            class="food-detail-img"
                             onerror="handleImageError(this)"
                         />
-                        <span class="diet-indicator ${dietClass}" style="top: 16px; right: 16px; width: 28px; height: 28px;">
-                            <span class="diet-indicator-dot" style="width: 14px; height: 14px;"></span>
-                        </span>
-                    </div>
-
-                    <div class="food-detail-intro">
-                        <div class="detail-badge-group">
-                            <span class="detail-badge ${dietClass}">${escapeHtml(food.veg_type)}</span>
-                            <span class="detail-badge tag">🏷️ ${escapeHtml(food.category_name)}</span>
-                            ${seasonsBadges}
-                        </div>
-
-                        <h1 class="food-detail-title">${escapeHtml(food.name)}</h1>
-                        ${food.local_name ? `<p class="food-detail-native">${escapeHtml(food.local_name)}</p>` : ''}
-                        <p class="food-detail-lead">${escapeHtml(food.short_description)}</p>
-
-                        <div class="meta-key-value-grid">
-                            <div>
-                                <span class="meta-item-label">State of Origin</span>
-                                <p class="meta-item-value">${escapeHtml(food.state_name)}</p>
-                            </div>
-                            <div>
-                                <span class="meta-item-label">Geographical Region</span>
-                                <p class="meta-item-value">${escapeHtml(food.region_name)}</p>
-                            </div>
-                            <div>
-                                <span class="meta-item-label">Category</span>
-                                <p class="meta-item-value">${escapeHtml(food.category_name)}</p>
-                            </div>
-                            <div>
-                                <span class="meta-item-label">Occasion / Festival</span>
-                                <p class="meta-item-value">${escapeHtml(food.festival_context || 'General Culinary Heritage')}</p>
-                            </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--text-subtle); padding-top: 0.6rem; text-transform: uppercase; letter-spacing: 0.08em;">
+                            <span>Archival Plate Illustration</span>
+                            <span>${escapeHtml(food.state_name)} · ${escapeHtml(food.region_name)}</span>
                         </div>
                     </div>
                 </div>
             </div>
         </header>
 
-        <!-- Detailed Body Section -->
-        <main class="detail-body-section">
-            <div class="container">
-                <div class="detail-columns">
-                    <!-- Left Primary Column: Cultural & Preparation Narrative -->
-                    <div class="detail-narrative">
-
-                        <!-- Cultural Context Block -->
-                        <div class="content-block">
-                            <h2 class="content-block-title">
-                                <span>🏛️</span> Cultural & Historical Significance
-                            </h2>
-                            <p class="content-block-text">${escapeHtml(food.cultural_context)}</p>
-
-                            <!-- Academic Callout: Variations Note -->
-                            <div class="academic-callout">
-                                <strong>Academic Context & Household Variations:</strong>
-                                Preparation techniques, spice balances, and accompanying condiments naturally vary across specific communities, villages, and households. Bharat Bhojan documents verified cultural baselines without claiming a single exclusive recipe.
-                            </div>
+        <!-- Two-Column Encyclopedia Article Body -->
+        <main class="container article-layout">
+            <div>
+                ${food.cultural_context && food.cultural_context.trim() ? `
+                    <article class="article-section-block">
+                        <span class="article-section-num">01 / Cultural &amp; Historical Significance</span>
+                        <h2 class="article-section-title">Origins &amp; Regional Heritage</h2>
+                        <p class="article-prose">${escapeHtml(food.cultural_context)}</p>
+                        <div class="archival-callout" style="margin-top: 1.5rem;">
+                            <strong>Note on Household Variations:</strong> Culinary techniques, proportions, and accompaniments naturally differ across specific villages, communities, and households. This archive documents representative cultural baselines.
                         </div>
+                    </article>
+                ` : ''}
 
-                        <!-- Traditional Preparation Block -->
-                        <div class="content-block">
-                            <h2 class="content-block-title">
-                                <span>🔥</span> Traditional Preparation Traditions
-                            </h2>
-                            <p class="content-block-text">${escapeHtml(food.traditional_preparation)}</p>
-                        </div>
+                ${food.traditional_preparation && food.traditional_preparation.trim() ? `
+                    <article class="article-section-block">
+                        <span class="article-section-num">02 / Culinary Craftsmanship</span>
+                        <h2 class="article-section-title">Traditional Preparation Traditions</h2>
+                        <p class="article-prose">${escapeHtml(food.traditional_preparation)}</p>
+                    </article>
+                ` : ''}
 
-                        <!-- Seasonality Context Block -->
-                        <div class="content-block">
-                            <h2 class="content-block-title">
-                                <span>🌾</span> Seasonality & Ritu Associations
-                            </h2>
-                            <p class="content-block-text">${escapeHtml(food.seasonality_notes)}</p>
-                            ${food.festival_context && food.festival_context.trim() ? `
-                                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
-                                    <strong style="color: var(--primary);">Festival & Ceremonial Role:</strong>
-                                    <p style="margin-top: 0.25rem;">${escapeHtml(food.festival_context)}</p>
-                                </div>
-                            ` : ''}
-                        </div>
+                ${food.seasonality_notes && food.seasonality_notes.trim() ? `
+                    <article class="article-section-block">
+                        <span class="article-section-num">03 / Agro-Climatic Rhythm</span>
+                        <h2 class="article-section-title">Seasonality &amp; Ritu Associations</h2>
+                        <p class="article-prose">${escapeHtml(food.seasonality_notes)}</p>
+                    </article>
+                ` : ''}
 
-                        <!-- Serving Traditions -->
-                        ${food.serving_tradition && food.serving_tradition.trim() ? `
-                            <div class="content-block">
-                                <h2 class="content-block-title">
-                                    <span>🍃</span> Serving Customs & Accompaniments
-                                </h2>
-                                <p class="content-block-text">${escapeHtml(food.serving_tradition)}</p>
-                            </div>
-                        ` : ''}
+                ${food.festival_context && food.festival_context.trim() ? `
+                    <article class="article-section-block">
+                        <span class="article-section-num">04 / Ceremonial &amp; Community Role</span>
+                        <h2 class="article-section-title">Festival &amp; Occasion Associations</h2>
+                        <p class="article-prose">${escapeHtml(food.festival_context)}</p>
+                    </article>
+                ` : ''}
 
-                        <!-- Scholarly & Institutional References -->
-                        <div class="content-block">
-                            <h2 class="content-block-title">
-                                <span>📚</span> Credible Sources & References
-                            </h2>
-                            <p style="font-size: 0.9rem; color: var(--medium-slate); margin-bottom: 1.25rem;">
-                                Sourced from government cultural departments, university publications, and authoritative culinary history archives.
-                            </p>
-                            ${referencesHtml}
-                        </div>
-                    </div>
+                ${food.serving_tradition && food.serving_tradition.trim() ? `
+                    <article class="article-section-block">
+                        <span class="article-section-num">05 / Accompaniments</span>
+                        <h2 class="article-section-title">Serving Customs &amp; Traditions</h2>
+                        <p class="article-prose">${escapeHtml(food.serving_tradition)}</p>
+                    </article>
+                ` : ''}
+            </div>
 
-                    <!-- Right Sticky Column: Ingredients -->
-                    <aside class="detail-sidebar">
-                        <div class="ingredients-card">
-                            <h3 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--primary); margin-bottom: 0.25rem;">
-                                Key Ingredients
-                            </h3>
-                            <p style="font-size: 0.85rem; color: var(--light-slate); margin-bottom: 1rem;">
-                                Traditional agrarian ingredients and native spices
-                            </p>
-                            <ul class="ingredients-list">
-                                ${ingredientsHtml}
-                            </ul>
-                        </div>
-                    </aside>
+            <!-- Editorial Dossier Sidebar -->
+            <aside class="dossier-sidebar" aria-label="Entry Metadata and Sources">
+                <div class="dossier-card">
+                    <h3 class="dossier-card-title">Archival Index</h3>
+                    <div class="spec-row"><span class="spec-label">State</span><span class="spec-value">${escapeHtml(food.state_name)}</span></div>
+                    <div class="spec-row"><span class="spec-label">Zone</span><span class="spec-value">${escapeHtml(food.region_name)}</span></div>
+                    <div class="spec-row"><span class="spec-label">Category</span><span class="spec-value">${escapeHtml(food.category_name)}</span></div>
+                    <div class="spec-row"><span class="spec-label">Classification</span><span class="spec-value">${escapeHtml(food.veg_type)}</span></div>
+                    <div class="spec-row" style="border-bottom: none;"><span class="spec-label">Seasonality</span><span class="spec-value">${escapeHtml(seasonsText)}</span></div>
                 </div>
 
-                <!-- Related Regional Dishes -->
-                ${relatedHtml}
-            </div>
+                <div class="dossier-card">
+                    <h3 class="dossier-card-title">Ingredients Ledger</h3>
+                    <p style="font-size: 0.78rem; color: var(--text-subtle); margin-bottom: 0.75rem;">
+                        <span class="ingredient-primary-dot"></span> Indicates primary defining ingredient
+                    </p>
+                    <ul class="ingredients-ledger">
+                        ${ingredientsHtml}
+                    </ul>
+                </div>
+
+                <div class="dossier-card">
+                    <h3 class="dossier-card-title">Source Citations</h3>
+                    ${referencesHtml}
+                </div>
+            </aside>
         </main>
+
+        ${relatedHtml}
     `;
 }
 
 function showNotFound(slug) {
     const mainContainer = document.getElementById('foodDetailContent');
     if (!mainContainer) return;
-
     mainContainer.innerHTML = `
-        <div class="container" style="padding: 4rem 1.5rem;">
+        <div class="container section">
             <div class="state-container">
-                <div class="state-icon">🔍</div>
-                <h2 class="state-title">Dish Record Not Found</h2>
-                <p class="state-desc">
-                    No culinary archive found for identifier: <strong>"${escapeHtml(slug)}"</strong>.
-                    It may have been renamed, removed, or yet to be cataloged.
-                </p>
-                <a href="/explore.html" class="btn btn-primary">Browse All Traditional Foods</a>
+                <h2 class="state-title">Atlas Entry Not Found</h2>
+                <p class="state-desc">No culinary record found for identifier: <strong>"${escapeHtml(slug)}"</strong>.</p>
+                <a href="/explore.html" class="btn btn-primary">Return to Food Atlas</a>
             </div>
         </div>
     `;
@@ -274,14 +246,12 @@ function showNotFound(slug) {
 function showError(message) {
     const mainContainer = document.getElementById('foodDetailContent');
     if (!mainContainer) return;
-
     mainContainer.innerHTML = `
-        <div class="container" style="padding: 4rem 1.5rem;">
+        <div class="container section">
             <div class="state-container">
-                <div class="state-icon">⚠️</div>
-                <h2 class="state-title">An Error Occurred</h2>
+                <h2 class="state-title">Unable to Load Record</h2>
                 <p class="state-desc">${escapeHtml(message)}</p>
-                <a href="/explore.html" class="btn btn-secondary">Return to Exploration</a>
+                <a href="/explore.html" class="btn btn-secondary">Return to Food Atlas</a>
             </div>
         </div>
     `;
