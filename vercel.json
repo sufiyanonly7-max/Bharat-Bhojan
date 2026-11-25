@@ -2,7 +2,7 @@
   "version": 2,
   "functions": {
     "api/index.js": {
-      "includeFiles": "database/**,public/**,admin/**"
+      "includeFiles": "database/**,public/**,admin/**,adapters/**"
     }
   },
   "rewrites": [

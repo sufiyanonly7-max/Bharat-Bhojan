@@ -30,12 +30,23 @@ app.use((req, res, next) => {
 });
 
 // Session Middleware for Admin Authentication
+if (process.env.VERCEL || process.env.USE_SQL_SESSION_STORE === 'true') {
+    app.set('trust proxy', 1);
+}
+const createSqlSessionStore = require('./adapters/sqlSessionStore');
+const sessionStore = (process.env.VERCEL || process.env.USE_SQL_SESSION_STORE === 'true')
+    ? createSqlSessionStore(session)
+    : undefined;
+
 app.use(session({
     secret: process.env.SESSION_SECRET || 'bharat_bhojan_academic_default_secret_2026',
+    store: sessionStore,
     resave: false,
     saveUninitialized: false,
     cookie: {
         httpOnly: true,
+        sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production' && Boolean(process.env.VERCEL),
         maxAge: 1000 * 60 * 60 * 24 // 24 hours session
     }
 }));

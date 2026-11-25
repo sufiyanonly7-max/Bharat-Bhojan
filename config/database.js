@@ -1,8 +1,14 @@
 /**
  * Bharat Bhojan - Database Configuration
- * Uses Node.js native SQLite (node:sqlite) module.
- * No external native binaries required - 100% portable and local.
+ * Uses Node.js native SQLite (node:sqlite) locally.
+ * When TURSO_DATABASE_URL & TURSO_AUTH_TOKEN are provided in production,
+ * delegates transparently to the isolated Turso HTTP adapter.
  */
+
+if (process.env.TURSO_DATABASE_URL && process.env.TURSO_AUTH_TOKEN) {
+    module.exports = require('../adapters/tursoDatabase');
+    return;
+}
 
 const { DatabaseSync } = require('node:sqlite');
 const path = require('path');
