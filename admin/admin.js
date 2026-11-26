@@ -6,6 +6,51 @@
 // Global state
 let currentAdminUser = null;
 
+// Verified WebP thumbnail map matching public/js/main.js
+const ADMIN_PHOTO_MAP = {
+    'litti-chokha': '/assets/images/foods/litti-chokha.webp',
+    'thekua': '/assets/images/foods/thekua.webp',
+    'sattu-ghol': '/assets/images/foods/sattu-sharbat.webp',
+    'silao-khaja': '/assets/images/foods/silao-khaja.webp',
+    'mithila-makhana-kheer': '/assets/images/foods/makhana-kheer.webp',
+    'bihari-malpua': '/assets/images/foods/malpua.webp',
+    'dal-pittha': '/assets/images/foods/dal-pittha.webp',
+    'gaya-tilkut': '/assets/images/foods/gaya-tilkut.webp',
+    'mishti-doi': '/assets/images/foods/mishti-doi.webp',
+    'machher-jhol': '/assets/images/foods/machher-jhol.webp',
+    'chhena-poda': '/assets/images/foods/chhena-poda.webp',
+    'dalma': '/assets/images/foods/dalma.webp',
+    'sarson-ka-saag-makki-di-roti': '/assets/images/foods/sarson-saag.webp',
+    'kashmiri-rogan-josh': '/assets/images/foods/rogan-josh.webp',
+    'himachali-siddu': '/assets/images/foods/himachali-siddu.webp',
+    'kadhi-pakora': '/assets/images/foods/kadhi-pakora.webp',
+    'dal-baati-churma': '/assets/images/foods/dal-baati.webp',
+    'gatte-ki-sabzi': '/assets/images/foods/gatte-sabzi.webp',
+    'gujarati-dhokla': '/assets/images/foods/gujarati-dhokla.webp',
+    'puran-poli': '/assets/images/foods/puran-poli.webp',
+    'maharashtrian-misal-pav': '/assets/images/foods/misal-pav.webp',
+    'goan-fish-curry': '/assets/images/foods/goan-fish-curry.webp',
+    'goan-bebinca': '/assets/images/foods/goan-bebinca.webp',
+    'traditional-masala-dosa': '/assets/images/foods/masala-dosa.webp',
+    'ven-pongal': '/assets/images/foods/ven-pongal.webp',
+    'kerala-appam-with-stew': '/assets/images/foods/kerala-appam.webp',
+    'kerala-avial': '/assets/images/foods/kerala-avial.webp',
+    'bisi-bele-bath': '/assets/images/foods/bisi-bele-bath.webp',
+    'hyderabadi-haleem': '/assets/images/foods/hyderabadi-haleem.webp',
+    'indori-poha': '/assets/images/foods/indori-poha.webp',
+    'masor-tenga': '/assets/images/foods/masor-tenga.webp',
+    'naga-pork-bamboo-shoot': '/assets/images/foods/naga-pork.webp',
+    'manipuri-kangshoi': '/assets/images/foods/manipuri-kangshoi.webp',
+    'himalayan-thukpa': '/assets/images/foods/himalayan-thukpa.webp'
+};
+
+function resolveAdminThumb(f) {
+    const raw = f.image_url || '/assets/images/placeholder.svg';
+    const isSeededSvg = raw.startsWith('/assets/images/') && raw.endsWith('.svg') && !raw.includes('/foods/');
+    if (ADMIN_PHOTO_MAP[f.slug] && isSeededSvg) return ADMIN_PHOTO_MAP[f.slug];
+    return raw;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     const path = window.location.pathname;
 
@@ -176,7 +221,7 @@ async function loadDashboardData() {
                 <tr data-id="${f.id}">
                     <td><strong>#${f.id}</strong></td>
                     <td>
-                        <img src="${escapeHtml(f.image_url || '/assets/images/placeholder.svg')}"
+                        <img src="${escapeHtml(resolveAdminThumb(f))}"
                              alt="${escapeHtml(f.name)}"
                              class="table-thumb"
                              onerror="this.src='/assets/images/placeholder.svg'" />

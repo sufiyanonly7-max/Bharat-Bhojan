@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Archive Entry Editor | Bharat Bhojan Admin</title>
+    <title>Dish Record Editor | Bharat Bhojan Admin</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Noto+Sans+Devanagari:wght@400;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/admin/admin.css">
 </head>
@@ -17,18 +17,18 @@
             <div>
                 <div class="admin-sidebar-brand">
                     <span class="admin-sidebar-title">Bharat Bhojan</span>
-                    <span class="admin-sidebar-sub">Atlas Admin Portal</span>
+                    <span class="admin-sidebar-sub">Taste of India · Admin</span>
                 </div>
 
                 <ul class="admin-nav-list">
-                    <li><a href="/admin/dashboard.html" class="admin-nav-item">01 · Overview &amp; Records</a></li>
-                    <li><a href="/admin/food-form.html" class="admin-nav-item active">02 · Food Record Editor</a></li>
-                    <li><a href="/" target="_blank" class="admin-nav-item">03 · View Public Atlas ↗</a></li>
+                    <li><a href="/admin/dashboard.html" class="admin-nav-item">Overview &amp; Dishes</a></li>
+                    <li><a href="/admin/food-form.html" class="admin-nav-item active">+ Add / Edit Dish</a></li>
+                    <li><a href="/" target="_blank" class="admin-nav-item">View Public Website ↗</a></li>
                 </ul>
             </div>
 
             <div class="admin-sidebar-footer">
-                <div style="font-size: 0.84rem; color: #D7E2DC;">
+                <div style="font-size: 0.84rem; color: #EADAC9;">
                     Curator: <strong id="adminUsernameDisplay" style="color: var(--admin-gold);">admin</strong>
                 </div>
                 <button type="button" onclick="handleLogout()" class="btn btn-outline-light btn-sm" style="width: 100%;">
@@ -40,8 +40,8 @@
         <main class="admin-main" style="max-width: 980px;">
             <div class="admin-page-topbar">
                 <div>
-                    <a href="/admin/dashboard.html" class="atlas-entry-link" style="margin-bottom: 0.45rem;">← Return to Overview Ledger</a>
-                    <h1 id="formTitle" style="font-family: var(--font-display); font-size: 2rem; color: var(--admin-primary);">
+                    <a href="/admin/dashboard.html" class="view-dish-link" style="margin-bottom: 0.45rem;">← Back to Dashboard</a>
+                    <h1 id="formTitle" style="font-family: var(--font-display); font-size: 2rem; color: var(--admin-text);">
                         Add New Traditional Food Record
                     </h1>
                 </div>
@@ -51,7 +51,7 @@
 
             <div class="form-card">
                 <form id="foodForm">
-                    <h2 class="form-section-heading">01 · Core Provenance &amp; Identity</h2>
+                    <h2 class="form-section-heading">1. Dish Identity &amp; Origin</h2>
                     <div class="form-grid">
                         <div>
                             <label for="name" class="admin-label">Food Name (Standard English) *</label>
@@ -64,9 +64,9 @@
                         </div>
 
                         <div>
-                            <label for="state_id" class="admin-label">State of Provenance *</label>
+                            <label for="state_id" class="admin-label">Origin State *</label>
                             <select id="state_id" class="admin-select" required>
-                                <option value="">-- Select Origin State --</option>
+                                <option value="">-- Select State --</option>
                             </select>
                         </div>
 
@@ -86,68 +86,68 @@
                         </div>
 
                         <div>
-                            <label for="image_url" class="admin-label">Plate Visual Asset Path</label>
-                            <input type="text" id="image_url" class="admin-input" placeholder="/assets/images/litti-chokha.svg" value="/assets/images/placeholder.svg" />
+                            <label for="image_url" class="admin-label">Food Image Path</label>
+                            <input type="text" id="image_url" class="admin-input" placeholder="/assets/images/foods/litti-chokha.webp" value="/assets/images/placeholder.svg" />
                         </div>
 
-                        <div class="form-group-full" style="background-color: var(--admin-bg); padding: 0.85rem 1rem; border: 1px solid var(--admin-border);">
+                        <div class="form-group-full" style="background-color: var(--admin-bg); padding: 0.85rem 1rem; border-radius: 10px; border: 1px solid var(--admin-border);">
                             <label style="display: flex; align-items: center; gap: 0.6rem; font-weight: 600; font-size: 0.9rem; cursor: pointer;">
                                 <input type="checkbox" id="featured" />
-                                Highlight as Featured Plate on Editorial Discover Page
+                                Show in Popular Traditional Foods on Homepage
                             </label>
                         </div>
                     </div>
 
-                    <h2 class="form-section-heading" style="margin-top: 1.5rem;">02 · Cultural Narrative &amp; Craft</h2>
+                    <h2 class="form-section-heading" style="margin-top: 1.5rem;">2. Story, Significance &amp; Preparation</h2>
                     <div style="margin-bottom: 1.25rem;">
-                        <label for="short_description" class="admin-label">Short Summary Description *</label>
-                        <textarea id="short_description" class="admin-textarea" rows="2" placeholder="Concise 1-2 sentence overview..." required></textarea>
+                        <label for="short_description" class="admin-label">Short Introduction *</label>
+                        <textarea id="short_description" class="admin-textarea" rows="2" placeholder="Warm 1-2 sentence overview..." required></textarea>
                     </div>
 
                     <div style="margin-bottom: 1.25rem;">
-                        <label for="cultural_context" class="admin-label">Cultural &amp; Historical Significance *</label>
-                        <textarea id="cultural_context" class="admin-textarea" rows="4" placeholder="Historical origins, cultural importance, and regional notes..." required></textarea>
+                        <label for="cultural_context" class="admin-label">Cultural Significance *</label>
+                        <textarea id="cultural_context" class="admin-textarea" rows="4" placeholder="Historical origins and cultural context..." required></textarea>
                     </div>
 
                     <div style="margin-bottom: 1.5rem;">
-                        <label for="traditional_preparation" class="admin-label">Traditional Preparation Traditions *</label>
-                        <textarea id="traditional_preparation" class="admin-textarea" rows="4" placeholder="Artisanal cooking techniques, vessels, fermentation, or baking..." required></textarea>
+                        <label for="traditional_preparation" class="admin-label">How It Is Traditionally Prepared *</label>
+                        <textarea id="traditional_preparation" class="admin-textarea" rows="4" placeholder="Cooking methods, earthen vessels, roasting, fermentation..." required></textarea>
                     </div>
 
-                    <h2 class="form-section-heading" style="margin-top: 1.5rem;">03 · Seasonality &amp; Ceremonial Role</h2>
+                    <h2 class="form-section-heading" style="margin-top: 1.5rem;">3. Seasonal &amp; Festive Customs</h2>
                     <div class="form-grid">
                         <div>
-                            <label for="seasonality_notes" class="admin-label">Seasonality &amp; Ritu Notes *</label>
+                            <label for="seasonality_notes" class="admin-label">Seasonal Connection *</label>
                             <textarea id="seasonality_notes" class="admin-textarea" rows="3" placeholder="Associated seasonal context..." required></textarea>
                         </div>
 
                         <div>
-                            <label for="festival_context" class="admin-label">Festival &amp; Occasion Context</label>
+                            <label for="festival_context" class="admin-label">Festivals &amp; Occasions</label>
                             <textarea id="festival_context" class="admin-textarea" rows="3" placeholder="Festivals, ceremonies, or feasts..."></textarea>
                         </div>
                     </div>
 
                     <div style="margin-bottom: 1.5rem;">
-                        <label for="serving_tradition" class="admin-label">Serving Customs &amp; Accompaniments</label>
+                        <label for="serving_tradition" class="admin-label">Traditional Serving Style</label>
                         <input type="text" id="serving_tradition" class="admin-input" placeholder="e.g. Served hot with melted ghee and roasted chokha." />
                     </div>
 
-                    <div style="margin-bottom: 1.5rem; padding: 1.15rem; background-color: var(--admin-bg); border: 1px solid var(--admin-border);">
+                    <div style="margin-bottom: 1.5rem; padding: 1.15rem; background-color: var(--admin-bg); border-radius: 10px; border: 1px solid var(--admin-border);">
                         <label class="admin-label" style="margin-bottom: 0.65rem;">Associated Seasons</label>
                         <div id="seasonsCheckboxContainer" style="display: flex; flex-wrap: wrap; gap: 0.75rem;"></div>
                     </div>
 
-                    <h2 class="form-section-heading" style="margin-top: 1.5rem;">04 · Dynamic Ingredients Ledger</h2>
-                    <div style="margin-bottom: 1.5rem; padding: 1.15rem; background-color: var(--admin-bg); border: 1px solid var(--admin-border);">
+                    <h2 class="form-section-heading" style="margin-top: 1.5rem;">4. Traditional Ingredients</h2>
+                    <div style="margin-bottom: 1.5rem; padding: 1.15rem; background-color: var(--admin-bg); border-radius: 10px; border: 1px solid var(--admin-border);">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.75rem;">
-                            <span style="font-size: 0.85rem; color: var(--admin-muted);">Add agrarian ingredients, measurements, and key markers.</span>
+                            <span style="font-size: 0.85rem; color: var(--admin-muted);">Add traditional ingredients, proportions, and primary markers.</span>
                             <button type="button" id="addIngredientRowBtn" class="btn btn-secondary btn-sm">+ Add Ingredient Row</button>
                         </div>
                         <div id="ingredientsContainer"></div>
                     </div>
 
-                    <h2 class="form-section-heading" style="margin-top: 1.5rem;">05 · Bibliographic Sources</h2>
-                    <div style="margin-bottom: 2rem; padding: 1.15rem; background-color: var(--admin-bg); border: 1px solid var(--admin-border);">
+                    <h2 class="form-section-heading" style="margin-top: 1.5rem;">5. Scholarly References</h2>
+                    <div style="margin-bottom: 2rem; padding: 1.15rem; background-color: var(--admin-bg); border-radius: 10px; border: 1px solid var(--admin-border);">
                         <div id="refsCheckboxContainer" style="max-height: 200px; overflow-y: auto;"></div>
                     </div>
 

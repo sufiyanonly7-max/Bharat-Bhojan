@@ -1,57 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About the Project | Bharat Bhojan — The Indian Food Atlas</title>
-    <meta name="description"
-        content="Academic scope, problem statement, objectives, architecture, and educational limitations behind Bharat Bhojan — The Indian Food Atlas.">
+    <title>About Bharat Bhojan | Taste of India</title>
+    <meta name="description" content="Learn why Bharat Bhojan was created, its connection to Indian Knowledge Systems, relational database design, and academic purpose.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Noto+Sans+Devanagari:wght@400;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/responsive.css">
 </head>
-
 <body>
 
-    <header class="atlas-header">
-        <div class="atlas-top-meta">
-            <div class="container atlas-top-meta-inner">
-                <span><strong>Indian Knowledge Systems</strong> · Digital Archive Monograph</span>
-                <span>BCA Fifth Semester · Academic Project #25</span>
-            </div>
-        </div>
-
+    <header class="taste-header">
         <div class="container nav-wrapper">
             <a href="/" class="brand-wordmark" aria-label="Bharat Bhojan Home">
-                <div class="brand-emblem">भ</div>
+                <div class="brand-plate-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFF9F1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"/>
+                        <circle cx="12" cy="12" r="4.5" fill="#E69B32" stroke="#FFF9F1" stroke-width="1.4"/>
+                        <path d="M12 5.5c1.5-2 3.8-2.3 5.2-1.2-0.5 1.9-2.2 3.1-4.5 3.1"/>
+                    </svg>
+                </div>
                 <div class="brand-text-group">
                     <span class="brand-title">Bharat Bhojan</span>
-                    <span class="brand-subtitle">The Indian Food Atlas</span>
+                    <span class="brand-subtitle">Taste of India</span>
                 </div>
             </a>
 
-            <nav class="atlas-nav-center" aria-label="Primary Navigation">
+            <nav class="taste-nav-center" aria-label="Primary Navigation">
                 <ul class="nav-links" id="navLinks">
-                    <li><a href="/" class="nav-link">Discover</a></li>
-                    <li><a href="/explore.html" class="nav-link">Food Atlas</a></li>
+                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li><a href="/explore.html" class="nav-link">Explore Foods</a></li>
                     <li><a href="/regions.html" class="nav-link">Regions</a></li>
-                    <li><a href="/seasonal.html" class="nav-link">Seasons</a></li>
+                    <li><a href="/seasonal.html" class="nav-link">Seasonal Foods</a></li>
                     <li><a href="/about.html" class="nav-link active">About</a></li>
-                    <li><a href="/references.html" class="nav-link">Sources</a></li>
+                    <li><a href="/references.html" class="nav-link">References</a></li>
                 </ul>
             </nav>
 
             <div class="nav-actions">
-                <a href="/admin/login.html" class="nav-admin-link">Admin Portal</a>
-                <button class="nav-toggle-btn" id="navToggle" aria-label="Open navigation menu" aria-expanded="false"
-                    aria-controls="mobileDrawer">
-                    ☰
-                </button>
+                <a href="/admin/login.html" class="nav-admin-link">Admin</a>
+                <button class="nav-toggle-btn" id="navToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">☰</button>
             </div>
         </div>
     </header>
@@ -59,200 +50,128 @@
     <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
         <div class="mobile-drawer-panel">
             <div class="mobile-drawer-header">
-                <span style="font-family: var(--font-display); font-size: 1.35rem; color: var(--accent-gold);">The Food
-                    Atlas</span>
-                <button type="button" class="mobile-drawer-close" id="mobileDrawerClose"
-                    aria-label="Close navigation menu">✕</button>
+                <span style="font-family: var(--font-display); font-size: 1.35rem; color: var(--brand-primary);">Taste of India</span>
+                <button type="button" class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Close navigation menu">✕</button>
             </div>
             <ul class="mobile-drawer-links">
-                <li><a href="/">Discover <span class="num">01</span></a></li>
-                <li><a href="/explore.html">Food Atlas <span class="num">02</span></a></li>
-                <li><a href="/regions.html">Regions <span class="num">03</span></a></li>
-                <li><a href="/seasonal.html">Seasons <span class="num">04</span></a></li>
-                <li><a href="/about.html">About <span class="num">05</span></a></li>
-                <li><a href="/references.html">Sources <span class="num">06</span></a></li>
-                <li><a href="/admin/login.html">Admin Portal <span class="num">LOCK</span></a></li>
+                <li><a href="/">Home <span>→</span></a></li>
+                <li><a href="/explore.html">Explore Foods <span>→</span></a></li>
+                <li><a href="/regions.html">Regions <span>→</span></a></li>
+                <li><a href="/seasonal.html">Seasonal Foods <span>→</span></a></li>
+                <li><a href="/about.html" class="active">About <span>→</span></a></li>
+                <li><a href="/references.html">References <span>→</span></a></li>
+                <li><a href="/admin/login.html">Admin Portal <span>→</span></a></li>
             </ul>
         </div>
     </div>
 
-    <section class="atlas-page-banner">
-        <div class="container">
-            <span class="section-index-label">04 / Project Monograph</span>
-            <h1 class="editorial-heading">About Bharat Bhojan</h1>
-            <p class="editorial-lead" style="margin-top: 0.5rem;">
-                How relational database design and accessible web technologies organize selected traditional Indian food
-                heritage into an interactive educational atlas.
-            </p>
+    <!-- Welcoming Indian Food Photography Banner -->
+    <section class="page-photo-banner">
+        <div class="container page-photo-banner-grid">
+            <div>
+                <span class="section-kicker">Project Monograph · BCA Project #25</span>
+                <h1 class="section-title" style="margin-bottom: 0.6rem;">About Bharat Bhojan</h1>
+                <p class="section-subtitle" style="margin-top: 0;">
+                    Sharing the stories, regional diversity, seasonal wisdom, and traditional ingredients behind India's heirloom dishes through clean web &amp; database craft.
+                </p>
+            </div>
+            <div class="page-banner-thumb">
+                <img src="/assets/images/foods/south-indian-thali.webp" alt="Traditional Indian Banana Leaf Thali spread" />
+            </div>
         </div>
     </section>
 
     <main class="section">
         <div class="container">
-            <!-- Process Flow Diagram -->
-            <div class="stats-ledger" style="margin-bottom: 3rem;">
-                <div class="stats-ledger-cell">
-                    <span class="region-cell-num">STAGE 01</span>
-                    <h3
-                        style="font-family: var(--font-display); font-size: 1.25rem; color: var(--brand-primary); margin-bottom: 0.35rem;">
-                        Archival Curation</h3>
-                    <p style="font-size: 0.85rem; color: var(--text-muted);">Regional foods cross-referenced with
-                        university books &amp; GI records.</p>
-                </div>
-                <div class="stats-ledger-cell">
-                    <span class="region-cell-num">STAGE 02</span>
-                    <h3
-                        style="font-family: var(--font-display); font-size: 1.25rem; color: var(--brand-primary); margin-bottom: 0.35rem;">
-                        3NF Normalization</h3>
-                    <p style="font-size: 0.85rem; color: var(--text-muted);">Structured into 11 relational SQL tables
-                        linking states, seasons, &amp; ingredients.</p>
-                </div>
-                <div class="stats-ledger-cell">
-                    <span class="region-cell-num">STAGE 03</span>
-                    <h3
-                        style="font-family: var(--font-display); font-size: 1.25rem; color: var(--brand-primary); margin-bottom: 0.35rem;">
-                        Express REST API</h3>
-                    <p style="font-size: 0.85rem; color: var(--text-muted);">Parameterized search, multi-filtering, and
-                        session-protected admin CRUD.</p>
-                </div>
-                <div class="stats-ledger-cell">
-                    <span class="region-cell-num">STAGE 04</span>
-                    <h3
-                        style="font-family: var(--font-display); font-size: 1.25rem; color: var(--brand-primary); margin-bottom: 0.35rem;">
-                        Editorial Atlas UI</h3>
-                    <p style="font-size: 0.85rem; color: var(--text-muted);">Accessible museum-journal interface built
-                        in pure HTML5, CSS3 &amp; Vanilla JS.</p>
-                </div>
-            </div>
-
-            <div class="article-layout" style="padding-top: 0;">
+            <div class="food-story-layout" style="padding-top: 0;">
                 <div>
-                    <article class="article-section-block" id="about-overview">
-                        <span class="article-section-num">Section 01</span>
-                        <h2 class="article-section-title">1. About Bharat Bhojan</h2>
-                        <p class="article-prose">
-                            <strong>Bharat Bhojan</strong> (Traditional Indian Food Knowledge Information System) is a
-                            database-driven web portal developed for <strong>BCA Fifth-Semester Academic Project
-                                #25</strong>. Styled as <em>The Indian Food Atlas</em>, it documents traditional
-                            regional dishes alongside native scripts, seasonal habits, agrarian ingredients, preparation
-                            craft, and historical narratives.
+                    <section class="story-card" id="about-overview">
+                        <h2 class="story-card-title">1. About Bharat Bhojan</h2>
+                        <p class="story-prose">
+                            <strong>Bharat Bhojan — Traditional Indian Food Knowledge Information System</strong> is a student-built academic portal created for <strong>BCA Fifth-Semester Project #25</strong>. Presented with warm photography and intuitive regional filtering, it preserves regional Indian food stories alongside native scripts, core ingredients, traditional preparation practices, and seasonal harvests.
                         </p>
-                    </article>
+                    </section>
 
-                    <article class="article-section-block" id="project-problem">
-                        <span class="article-section-num">Section 02</span>
-                        <h2 class="article-section-title">2. Project Problem</h2>
-                        <p class="article-prose">
-                            Regional Indian culinary knowledge is frequently scattered across unindexed blogs or fragile
-                            oral memories without systematic digital structure. Mainstream recipe sites isolate
-                            ingredients from seasonal ecology, cultural festivals, and primary bibliographic records.
+                    <section class="story-card" id="project-problem">
+                        <h2 class="story-card-title">2. Project Problem</h2>
+                        <p class="story-prose">
+                            Valuable regional dishes like Mithila's <em>Makhana Kheer</em>, Odisha's <em>Dalma</em>, or Assam's <em>Masor Tenga</em> are frequently scattered across unorganized blog posts or oral memories. Ordinary recipe sites rarely link dishes cleanly to their regional geography, agricultural seasons, cultural festivals, and reliable source publications.
                         </p>
-                    </article>
+                    </section>
 
-                    <article class="article-section-block" id="project-objectives">
-                        <span class="article-section-num">Section 03</span>
-                        <h2 class="article-section-title">3. Project Objectives</h2>
-                        <ul style="margin-left: 1.25rem; line-height: 1.8; color: var(--text-primary);">
-                            <li>Digitally archive selected traditional Indian dishes with verified state and cultural
-                                attributes.</li>
-                            <li>Implement a 3NF relational SQL schema with junction tables and foreign-key constraints.
-                            </li>
-                            <li>Provide instant keyword search, multi-criteria filtering, and encyclopedia detail
-                                dossiers.</li>
-                            <li>Maintain an authenticated Administrator Portal with complete transactional CRUD.</li>
+                    <section class="story-card" id="project-objectives">
+                        <h2 class="story-card-title">3. Project Objectives</h2>
+                        <ul style="margin-left: 1.25rem; line-height: 1.85; color: var(--text-primary);">
+                            <li>Build a welcoming photo-rich portal showcasing traditional dishes from across India.</li>
+                            <li>Structure food data using a normalized 3NF SQLite relational database with clear relationships.</li>
+                            <li>Support fast search (including native Devanagari script), multi-filter browsing, and clear dish story pages.</li>
+                            <li>Provide a session-protected Administrator Portal for adding, updating, and removing food records safely.</li>
                         </ul>
-                    </article>
+                    </section>
 
-                    <article class="article-section-block" id="iks-connection">
-                        <span class="article-section-num">Section 04</span>
-                        <h2 class="article-section-title">4. Indian Knowledge Systems Connection</h2>
-                        <p class="article-prose">
-                            The portal connects computer science with <em>Indian Knowledge Systems (IKS)</em> by
-                            organizing traditions such as <strong>Ritu-Charya</strong> (seasonal harvest eating),
-                            indigenous wild lactic fermentation (Dosa, Dhokla), alkaline banana-ash extraction
-                            (Kolakhar), and ritual temple foodways (Thekua, Dalma).
+                    <section class="story-card" id="iks-connection">
+                        <h2 class="story-card-title">4. Indian Knowledge Systems Connection</h2>
+                        <p class="story-prose">
+                            Every dish connects technology with <em>Indian Knowledge Systems (IKS)</em>: seasonal harvest alignment (<em>Ritu-Charya</em>), natural wild fermentation in dishes like Dosa, Appam, and Dhokla, sun-dried roasted gram storage in Bihar's <em>Sattu</em> traditions, and ceremonial harvest foods such as Chhath <em>Thekua</em> and Pongal.
                         </p>
-                    </article>
+                    </section>
 
-                    <article class="article-section-block" id="main-features">
-                        <span class="article-section-num">Section 05</span>
-                        <h2 class="article-section-title">5. Main System Features</h2>
-                        <p class="article-prose">
-                            Public Atlas views support live debounced keyword search (matching English names, Devanagari
-                            script, states, and ingredients), combined geographical/seasonal/dietary filters, sorting,
-                            and linked citations. The private Admin Portal verifies hashed passwords via
-                            <code>bcryptjs</code> and protects write routes via sessions.
+                    <section class="story-card" id="main-features">
+                        <h2 class="story-card-title">5. Main System Features</h2>
+                        <p class="story-prose">
+                            Public visitors enjoy live debounced search (matching dishes, scripts, states, and ingredients), combined region/state/season/category/diet filters, sorting, interactive Region &amp; Seasonal explorers, and source citations. Authorized administrators sign in with hashed passwords (<code>bcryptjs</code>) to manage entries via transactional CRUD endpoints.
                         </p>
-                    </article>
+                    </section>
 
-                    <article class="article-section-block" id="tech-stack">
-                        <span class="article-section-num">Section 06</span>
-                        <h2 class="article-section-title">6. Technology Stack</h2>
-                        <div class="spec-row"><span class="spec-label">Frontend</span><span class="spec-value">HTML5 ·
-                                CSS3 · Vanilla ES6 JavaScript</span></div>
-                        <div class="spec-row"><span class="spec-label">Backend</span><span class="spec-value">Node.js ·
-                                Express.js (MVC Architecture)</span></div>
-                        <div class="spec-row"><span class="spec-label">Database</span><span class="spec-value">SQLite
-                                (Local) / LibSQL Adapter (Production)</span></div>
-                        <div class="spec-row" style="border-bottom: none;"><span class="spec-label">Security</span><span
-                                class="spec-value">bcryptjs Hashing · Authenticated Sessions</span></div>
-                    </article>
+                    <section class="story-card" id="tech-stack">
+                        <h2 class="story-card-title">6. Technology Stack</h2>
+                        <div class="food-quick-facts" style="margin-bottom: 0;">
+                            <div class="food-fact-chip"><small>Frontend</small><strong>HTML5 · CSS3 · Vanilla ES6 JS</strong></div>
+                            <div class="food-fact-chip"><small>Backend</small><strong>Node.js · Express.js (MVC)</strong></div>
+                            <div class="food-fact-chip"><small>Database</small><strong>SQLite / LibSQL Cloud Sync</strong></div>
+                            <div class="food-fact-chip"><small>Authentication</small><strong>express-session · bcryptjs</strong></div>
+                        </div>
+                    </section>
 
-                    <article class="article-section-block" id="database-role">
-                        <span class="article-section-num">Section 07</span>
-                        <h2 class="article-section-title">7. Database Role &amp; Structure</h2>
-                        <p class="article-prose">
-                            Eleven normalized tables (<code>regions</code>, <code>states</code>,
-                            <code>categories</code>, <code>seasons</code>, <code>foods</code>, <code>ingredients</code>,
-                            <code>references_tbl</code>, <code>admins</code>, and three many-to-many junction tables)
-                            enforce referential integrity with <code>ON DELETE CASCADE</code> cleanup and B-tree
-                            indexes.
+                    <section class="story-card" id="database-role">
+                        <h2 class="story-card-title">7. Database Role &amp; Structure</h2>
+                        <p class="story-prose">
+                            Eleven relational tables (<code>regions</code>, <code>states</code>, <code>categories</code>, <code>seasons</code>, <code>foods</code>, <code>ingredients</code>, <code>references_tbl</code>, <code>admins</code>, plus many-to-many junction tables) maintain referential integrity with cascade cleanup and clean indexing.
                         </p>
-                    </article>
+                    </section>
 
-                    <article class="article-section-block" id="academic-scope">
-                        <span class="article-section-num">Section 08</span>
-                        <h2 class="article-section-title">8. Academic Scope</h2>
-                        <p class="article-prose">
-                            Built specifically to remain transparent and explainable in a fifth-semester academic viva
-                            without abstract heavy client frameworks. Currently catalogs <strong>37 dishes</strong>
-                            across <strong>21 represented states</strong> and <strong>6 zones</strong>, with deep
-                            coverage of Bihar (8 dishes).
+                    <section class="story-card" id="academic-scope">
+                        <h2 class="story-card-title">8. Academic Scope</h2>
+                        <p class="story-prose">
+                            Designed intentionally without heavy third-party frontend frameworks so every query, route, template, and SQL join remains clear and explainable during a BCA academic review. Currently showcases <strong>37 traditional dishes</strong> across <strong>21 represented states</strong> and <strong>6 regions</strong>, including 8 authentic specialties from Bihar.
                         </p>
-                    </article>
+                    </section>
 
-                    <article class="article-section-block" id="limitations">
-                        <span class="article-section-num">Section 09</span>
-                        <h2 class="article-section-title">9. Limitations &amp; Disclaimers</h2>
-                        <ul style="margin-left: 1.25rem; line-height: 1.8; color: var(--text-primary);">
-                            <li><strong>Curated Prototype:</strong> Documents selected representative entries rather
-                                than every regional variation across India.</li>
-                            <li><strong>Overlapping Regions:</strong> State and zone categories simplify shared cultural
-                                borderlands for digital indexing.</li>
-                            <li><strong>Household Variations:</strong> Techniques differ naturally across homes and
-                                communities.</li>
-                            <li><strong>No Medical Advice:</strong> Entries convey cultural and historical context only;
-                                zero medical or clinical claims are made.</li>
+                    <section class="story-card" id="limitations">
+                        <h2 class="story-card-title">9. Limitations &amp; Disclaimers</h2>
+                        <ul style="margin-left: 1.25rem; line-height: 1.85; color: var(--text-primary);">
+                            <li><strong>Curated Educational Prototype:</strong> Documents representative dishes rather than an exhaustive catalog of every Indian household variation.</li>
+                            <li><strong>Regional Boundaries:</strong> Culinary traditions frequently overlap across state and zone borders.</li>
+                            <li><strong>Photography &amp; Fallbacks:</strong> Uses verified openly licensed food photographs where available, keeping labeled dish illustrations for the three rare regional entries lacking verified CC photographs.</li>
+                            <li><strong>No Medical Claims:</strong> Seasonal and traditional context notes are purely cultural and educational — never medical advice.</li>
                         </ul>
-                    </article>
+                    </section>
                 </div>
 
-                <aside class="dossier-sidebar">
-                    <div class="dossier-card">
-                        <h3 class="dossier-card-title">Archive Summary</h3>
-                        <div class="spec-row"><span class="spec-label">Project #</span><span
-                                class="spec-value">25</span></div>
-                        <div class="spec-row"><span class="spec-label">Level</span><span class="spec-value">BCA 5th
-                                Semester</span></div>
-                        <div class="spec-row"><span class="spec-label">Dishes Seeded</span><span class="spec-value">37
-                                Entries</span></div>
-                        <div class="spec-row"><span class="spec-label">Regions</span><span class="spec-value">6
-                                Zones</span></div>
-                        <div class="spec-row" style="border-bottom: none;"><span
-                                class="spec-label">Citations</span><span class="spec-value">12 Sources</span></div>
-                        <div style="margin-top: 1.25rem;">
-                            <a href="/explore.html" class="btn btn-primary" style="width: 100%;">Explore All 37 Dishes
-                                →</a>
+                <aside aria-label="Project Quick Summary">
+                    <div class="story-card">
+                        <img src="/assets/images/foods/indian-spices.webp" alt="Traditional Indian spices and ingredients" style="border-radius: var(--radius-sm); margin-bottom: 1rem; aspect-ratio: 4/3; object-fit: cover; width: 100%;" />
+                        <h3 class="story-card-title">Project At a Glance</h3>
+                        <ul class="ingredients-ledger">
+                            <li class="ingredient-item"><strong>Project Number</strong><span class="ingredient-note">25 (BCA 5th Sem)</span></li>
+                            <li class="ingredient-item"><strong>Traditional Dishes</strong><span class="ingredient-note">37 Curated Entries</span></li>
+                            <li class="ingredient-item"><strong>Geographical Zones</strong><span class="ingredient-note">6 Zones · 21 States</span></li>
+                            <li class="ingredient-item"><strong>Verified Photos</strong><span class="ingredient-note">34 WebP + 3 Illustrations</span></li>
+                            <li class="ingredient-item"><strong>Scholarly Sources</strong><span class="ingredient-note">12 Citations</span></li>
+                        </ul>
+                        <div style="margin-top: 1.25rem; display: grid; gap: 0.65rem;">
+                            <a href="/explore.html" class="btn btn-primary btn-sm">Explore All Foods →</a>
+                            <a href="/references.html" class="btn btn-secondary btn-sm">View Sources &amp; Citations</a>
                         </div>
                     </div>
                 </aside>
@@ -266,44 +185,42 @@
                 <div>
                     <h3 class="footer-brand-title">Bharat Bhojan</h3>
                     <p class="footer-brand-desc">
-                        The Indian Food Atlas — A normalized database-driven portal documenting traditional regional
-                        foods, ingredients, seasonality, and cultural provenance.
+                        Taste of India — A database-driven food discovery portal celebrating regional dishes, ingredients, seasonal cooking, and India's culinary heritage.
                     </p>
                     <span class="footer-disclaimer-badge">Curated Educational Prototype</span>
                 </div>
                 <div>
-                    <h4 class="footer-heading">Atlas Navigation</h4>
+                    <h4 class="footer-heading">Explore Taste of India</h4>
                     <ul class="footer-links">
-                        <li><a href="/">Discover</a></li>
-                        <li><a href="/explore.html">Food Atlas</a></li>
-                        <li><a href="/regions.html">Geographical Regions</a></li>
-                        <li><a href="/seasonal.html">Seasonal Traditions</a></li>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/explore.html">Explore Foods</a></li>
+                        <li><a href="/regions.html">Indian Regions</a></li>
+                        <li><a href="/seasonal.html">Seasonal Foods</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h4 class="footer-heading">Documentation</h4>
+                    <h4 class="footer-heading">About &amp; Sources</h4>
                     <ul class="footer-links">
                         <li><a href="/about.html">About the Project</a></li>
-                        <li><a href="/references.html">Scholarly Sources</a></li>
-                        <li><a href="/admin/login.html">Administrator Portal</a></li>
+                        <li><a href="/references.html">Sources &amp; References</a></li>
+                        <li><a href="/admin/login.html">Admin Login</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h4 class="footer-heading">Academic Metadata</h4>
-                    <p style="font-size: 0.85rem; line-height: 1.65; color: #B9C7C0;">
+                    <h4 class="footer-heading">Academic Project</h4>
+                    <p style="font-size: 0.85rem; line-height: 1.65; color: #DECBB9;">
                         <strong>BCA 5th-Semester Project #25</strong><br>
-                        Architecture: HTML5 · CSS3 · Vanilla JS · Express · SQLite
+                        Traditional Indian Food-Knowledge Information System
                     </p>
                 </div>
             </div>
             <div class="footer-bottom">
-                <div>© 2026 Bharat Bhojan — The Indian Food Atlas. Educational Academic Project.</div>
-                <div>Preserving Culinary Knowledge Through Structured Databases</div>
+                <div>© 2026 Bharat Bhojan — Taste of India. Educational Academic Project.</div>
+                <div>Celebrating Traditional Indian Food Heritage</div>
             </div>
         </div>
     </footer>
 
     <script src="/js/main.js"></script>
 </body>
-
 </html>

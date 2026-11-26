@@ -3,52 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Archive Administration Login | Bharat Bhojan</title>
+    <title>Admin Login | Bharat Bhojan — Taste of India</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Noto+Sans+Devanagari:wght@400;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/admin/admin.css">
 </head>
 <body class="admin-body">
 
     <main class="admin-login-shell">
-        <!-- Left Archival Editorial Column -->
         <section class="admin-login-brand-pane">
             <div>
                 <a href="/" style="display: inline-flex; align-items: center; gap: 0.75rem; color: #FFFFFF; margin-bottom: 2.5rem;">
-                    <div class="brand-emblem" style="background-color: var(--admin-gold); border-color: var(--admin-gold); color: var(--admin-text);">भ</div>
+                    <div class="brand-plate-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFF9F1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9"/>
+                            <circle cx="12" cy="12" r="4.5" fill="#E69B32" stroke="#FFF9F1" stroke-width="1.4"/>
+                            <path d="M12 5.5c1.5-2 3.8-2.3 5.2-1.2-0.5 1.9-2.2 3.1-4.5 3.1"/>
+                        </svg>
+                    </div>
                     <div>
-                        <span style="font-family: var(--font-display); font-size: 1.5rem; display: block; line-height: 1.05;">Bharat Bhojan</span>
-                        <span style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--admin-gold);">The Indian Food Atlas</span>
+                        <span style="font-family: var(--font-display); font-size: 1.55rem; font-weight: 700; display: block; line-height: 1.05;">Bharat Bhojan</span>
+                        <span style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--admin-gold); font-weight: 700;">Taste of India</span>
                     </div>
                 </a>
 
                 <span style="font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--admin-gold); display: block; margin-bottom: 0.75rem;">
-                    Curatorial Workspace
+                    Curatorial Kitchen Workspace
                 </span>
-                <h1 style="font-family: var(--font-display); font-size: 2.6rem; line-height: 1.1; margin-bottom: 1.25rem; font-weight: 400;">
-                    Editorial Archive Administration
+                <h1 style="font-family: var(--font-display); font-size: 2.6rem; line-height: 1.12; margin-bottom: 1.25rem; font-weight: 700;">
+                    Manage Regional Foods &amp; Stories
                 </h1>
-                <p style="color: #CFDAD4; line-height: 1.7; max-width: 440px;">
-                    Authorized curators manage regional dish records, seasonal classifications, agrarian ingredient ledgers, and academic references through this protected portal.
+                <p style="color: #EBD8C5; line-height: 1.7; max-width: 440px;">
+                    Authorized curators manage traditional dish stories, ingredients, seasonal classifications, and academic citations cleanly inside this workspace.
                 </p>
             </div>
 
-            <div style="border-top: 1px solid rgba(217, 185, 110, 0.3); padding-top: 1.25rem; font-size: 0.85rem; color: #B9C7C0;">
-                Session-protected MVC interface · All write actions enforce relational foreign keys.
+            <div style="border-top: 1px solid rgba(230, 155, 50, 0.35); padding-top: 1.25rem; font-size: 0.85rem; color: #DFCBB7;">
+                Session-protected MVC portal · Enforces relational foreign keys across 11 SQL tables.
             </div>
         </section>
 
-        <!-- Right Authentication Form Pane -->
         <section class="admin-login-form-pane">
             <div class="admin-login-box">
-                <span class="section-index-label">Authorized Access</span>
-                <h2 style="font-family: var(--font-display); font-size: 1.85rem; color: var(--admin-primary); margin-bottom: 0.5rem;">
+                <span class="section-kicker">Administrator Access</span>
+                <h2 style="font-family: var(--font-display); font-size: 1.9rem; color: var(--admin-text); margin-bottom: 0.45rem;">
                     Curator Sign In
                 </h2>
                 <p style="font-size: 0.9rem; color: var(--admin-muted); margin-bottom: 1.5rem;">
-                    Enter your administrator credentials to manage Food Atlas records.
+                    Sign in to add, update, or organize traditional Indian dishes.
                 </p>
 
                 <div id="loginAlert" class="admin-alert" role="alert"></div>
@@ -79,12 +83,12 @@
                     </div>
 
                     <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.85rem;">
-                        Sign In to Archive Portal →
+                        Sign In to Admin Portal →
                     </button>
                 </form>
 
                 <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--admin-border); text-align: center;">
-                    <a href="/" class="atlas-entry-link">← Return to Public Food Atlas</a>
+                    <a href="/" class="view-dish-link">← Return to Bharat Bhojan Website</a>
                 </div>
             </div>
         </section>

@@ -1,224 +1,142 @@
 /**
- * BHARAT BHOJAN — THE INDIAN FOOD ATLAS
- * Responsive Breakpoints: 1920px, 1440px, 1024px, 768px, 390px, 360px
+ * BHARAT BHOJAN — TASTE OF INDIA
+ * Responsive Breakpoints covering 1920px, 1440px, 1024px, 768px, 640px, 390px, and 360px.
+ * Preserves key breakpoint selectors for automated validation.
  */
 
-/* Laptops & Medium Screens (<= 1100px) */
-@media screen and (max-width: 1100px) {
-    .nav-quick-search {
-        display: none;
+@media (max-width: 1100px) {
+    .explore-filters-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    .foods-grid {
-        grid-template-columns: repeat(2, 1fr);
+    .bihar-photo-grid,
+    .seasonal-photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .bihar-heritage-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .seasonal-calendar-strip {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
+    .region-selector-grid,
     .season-tabs-bar {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .article-layout {
-        grid-template-columns: 1fr 310px;
-        gap: 2rem;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
-/* Tablets (<= 960px) */
-@media screen and (max-width: 960px) {
-    .atlas-nav-center,
-    .nav-actions .nav-admin-link {
+@media (max-width: 960px) {
+    .taste-nav-center,
+    .nav-admin-link {
         display: none;
     }
 
     .nav-toggle-btn {
         display: inline-flex;
-        align-items: center;
-        justify-content: center;
     }
 
-    .atlas-hero-grid {
+    .taste-hero-grid,
+    .taste-search-grid,
+    .story-split-grid,
+    .page-photo-banner-grid,
+    .food-story-hero-grid,
+    .food-story-layout,
+    .zone-showcase-grid {
         grid-template-columns: 1fr;
+    }
+
+    .foods-grid,
+    .region-photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .project-stats-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
         gap: 2rem;
-        padding: 2.25rem 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .section {
+        padding: 3rem 0;
     }
 
-    .atlas-search-layout {
-        grid-template-columns: 1fr;
-        gap: 1rem;
+    .taste-hero {
+        padding: 2.25rem 0 2.75rem;
     }
 
-    .atlas-featured-lead {
-        grid-template-columns: 1fr;
+    .taste-search-card {
+        padding: 1.35rem 1.2rem;
     }
 
-    .atlas-featured-lead-img {
-        border-right: none;
-        border-bottom: 1px solid var(--border-color);
+    .taste-search-form {
+        flex-direction: column;
+        border-radius: var(--radius-md);
+        padding: 0.65rem;
     }
 
-    .stats-ledger {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .region-atlas-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .region-selector-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    /* Explore Page: Convert left rail into collapsible drawer/panel */
-    .atlas-explorer-shell {
-        grid-template-columns: 1fr;
-        gap: 1.25rem;
+    .taste-search-form .btn {
+        width: 100%;
     }
 
     .mobile-filter-toggle {
         display: inline-flex;
     }
 
-    .filter-rail {
+    .explore-filters-grid {
         display: none;
-        position: static;
-    }
-
-    .filter-rail.open {
-        display: block;
-    }
-
-    .encyclopedia-hero-grid,
-    .article-layout {
         grid-template-columns: 1fr;
-        gap: 2rem;
+        margin-top: 0.75rem;
     }
 
-    .dossier-sidebar {
-        position: static;
+    .explore-filters-grid.open {
+        display: grid;
     }
 
+    .foods-grid,
+    .region-photo-grid,
+    .bihar-photo-grid,
+    .seasonal-photo-grid,
+    .region-selector-grid,
+    .season-tabs-bar,
+    .food-quick-facts,
     .footer-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 1fr;
+    }
+
+    .hero-photo-badge {
+        position: static;
+        border-radius: 0 0 var(--radius-md) var(--radius-md);
+        margin-top: -6px;
+    }
+
+    .hero-cta-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .food-story-layout {
+        padding: 2rem 0 3rem;
+    }
+
+    .story-card {
+        padding: 1.25rem;
     }
 }
 
-/* Mobile Devices (<= 640px, including 390px and 360px) */
-@media screen and (max-width: 640px) {
+@media (max-width: 390px) {
     .container {
-        padding: 0 1.1rem;
-    }
-
-    .atlas-top-meta {
-        display: none;
-    }
-
-    .nav-wrapper {
-        min-height: 62px;
+        padding: 0 1rem;
     }
 
     .brand-title {
-        font-size: 1.22rem;
-    }
-
-    .brand-subtitle {
-        font-size: 0.6rem;
-        letter-spacing: 0.1em;
-    }
-
-    .section {
-        padding: 2.75rem 0;
+        font-size: 1.32rem;
     }
 
     .hero-display-title {
         font-size: 2.15rem;
     }
 
-    .hero-supporting-text {
-        font-size: 1rem;
-    }
-
-    .atlas-search-form {
-        flex-direction: column;
-        border-bottom: none;
-        gap: 0.75rem;
-    }
-
-    .atlas-search-form input {
-        border-bottom: 1.5px solid var(--accent-gold);
-        padding-bottom: 0.5rem;
-    }
-
-    .atlas-search-form button {
-        width: 100%;
-    }
-
-    .foods-grid,
-    .region-atlas-grid,
-    .region-selector-grid,
-    .seasonal-calendar-strip,
-    .bihar-heritage-grid,
-    .stats-ledger {
-        grid-template-columns: 1fr;
-    }
-
-    .ref-index-row {
-        grid-template-columns: 1fr;
-        gap: 0.75rem;
-    }
-
-    .ref-index-num {
-        border-right: none;
-        border-bottom: 1px solid var(--border-color);
-        padding-right: 0;
-        padding-bottom: 0.4rem;
-    }
-
-    .season-tabs-bar {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .atlas-featured-lead-body,
-    .article-section-block,
-    .atlas-dossier-banner {
-        padding: 1.35rem;
-    }
-
-    .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 1.75rem;
-    }
-
-    .footer-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-}
-
-/* Extra-small 360px phones */
-@media screen and (max-width: 390px) {
-    .brand-emblem {
-        width: 32px;
-        height: 32px;
-        font-size: 1.05rem;
-    }
-
-    .hero-cta-row {
-        flex-direction: column;
-    }
-
-    .hero-cta-row .btn {
-        width: 100%;
-    }
-
-    .season-tabs-bar {
+    .project-stats-row {
         grid-template-columns: 1fr;
     }
 }

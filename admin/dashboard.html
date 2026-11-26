@@ -3,34 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Curator Dashboard | Bharat Bhojan — The Indian Food Atlas</title>
+    <title>Admin Dashboard | Bharat Bhojan — Taste of India</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Noto+Sans+Devanagari:wght@400;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/admin/admin.css">
 </head>
 <body class="admin-body">
 
     <div class="admin-shell">
-        <!-- Persistent Editorial Sidebar -->
         <aside class="admin-sidebar" aria-label="Admin Sidebar Navigation">
             <div>
                 <div class="admin-sidebar-brand">
                     <span class="admin-sidebar-title">Bharat Bhojan</span>
-                    <span class="admin-sidebar-sub">Atlas Admin Portal</span>
+                    <span class="admin-sidebar-sub">Taste of India · Admin</span>
                 </div>
 
                 <ul class="admin-nav-list">
-                    <li><a href="/admin/dashboard.html" class="admin-nav-item active">01 · Overview &amp; Records</a></li>
-                    <li><a href="/admin/food-form.html" class="admin-nav-item">02 · Add Food Record</a></li>
-                    <li><a href="/" target="_blank" class="admin-nav-item">03 · View Public Atlas ↗</a></li>
-                    <li><a href="/explore.html" target="_blank" class="admin-nav-item">04 · Explore Index ↗</a></li>
+                    <li><a href="/admin/dashboard.html" class="admin-nav-item active">Overview &amp; Dishes</a></li>
+                    <li><a href="/admin/food-form.html" class="admin-nav-item">+ Add New Dish</a></li>
+                    <li><a href="/" target="_blank" class="admin-nav-item">View Public Website ↗</a></li>
+                    <li><a href="/explore.html" target="_blank" class="admin-nav-item">Explore Foods ↗</a></li>
                 </ul>
             </div>
 
             <div class="admin-sidebar-footer">
-                <div style="font-size: 0.84rem; color: #D7E2DC;">
+                <div style="font-size: 0.84rem; color: #EADAC9;">
                     Curator: <strong id="adminUsernameDisplay" style="color: var(--admin-gold);">admin</strong>
                 </div>
                 <button type="button" onclick="handleLogout()" class="btn btn-outline-light btn-sm" style="width: 100%;">
@@ -39,55 +38,52 @@
             </div>
         </aside>
 
-        <!-- Main Workspace -->
         <main class="admin-main">
             <div class="admin-page-topbar">
                 <div>
-                    <span class="section-index-label">Archive Management</span>
-                    <h1 style="font-family: var(--font-display); font-size: 2.1rem; color: var(--admin-primary); line-height: 1.15;">
-                        Food Atlas Curatorial Overview
+                    <span class="section-kicker">Content Management</span>
+                    <h1 style="font-family: var(--font-display); font-size: 2.15rem; color: var(--admin-text); line-height: 1.15;">
+                        Traditional Foods Dashboard
                     </h1>
                 </div>
-                <a href="/admin/food-form.html" class="btn btn-primary">+ Add New Food Record</a>
+                <a href="/admin/food-form.html" class="btn btn-primary">+ Add New Dish</a>
             </div>
 
             <div id="dashboardAlert" class="admin-alert" role="status"></div>
 
-            <!-- 5-Column Database Metrics Ledger -->
             <div class="admin-stats-grid">
                 <div class="admin-stat-card">
-                    <div class="admin-stat-title">Cataloged Dishes</div>
+                    <div class="admin-stat-title">Total Dishes</div>
                     <div class="admin-stat-val" id="statTotalFoods">0</div>
                 </div>
                 <div class="admin-stat-card">
-                    <div class="admin-stat-title">States Represented</div>
+                    <div class="admin-stat-title">States Covered</div>
                     <div class="admin-stat-val" id="statTotalStates">0</div>
                 </div>
                 <div class="admin-stat-card">
-                    <div class="admin-stat-title">Zones</div>
+                    <div class="admin-stat-title">Regions</div>
                     <div class="admin-stat-val" id="statTotalRegions">0</div>
                 </div>
                 <div class="admin-stat-card">
-                    <div class="admin-stat-title">Verified Sources</div>
+                    <div class="admin-stat-title">References</div>
                     <div class="admin-stat-val" id="statTotalRefs">0</div>
                 </div>
                 <div class="admin-stat-card">
-                    <div class="admin-stat-title">Dietary Ratio</div>
-                    <div class="admin-stat-val" id="statVegRatio" style="font-size: 1.25rem; padding-top: 0.35rem;">
+                    <div class="admin-stat-title">Veg / Non-Veg</div>
+                    <div class="admin-stat-val" id="statVegRatio" style="font-size: 1.2rem; padding-top: 0.35rem;">
                         0 Veg / 0 Non-Veg
                     </div>
                 </div>
             </div>
 
-            <!-- Management Data Table -->
             <div class="table-card">
                 <div class="table-header-bar">
                     <div>
-                        <h2 style="font-family: var(--font-display); font-size: 1.35rem; color: var(--admin-primary);">
-                            Food Records Ledger
+                        <h2 style="font-family: var(--font-display); font-size: 1.38rem; color: var(--admin-text);">
+                            Traditional Dish Records
                         </h2>
                         <p style="font-size: 0.85rem; color: var(--admin-muted);">
-                            Search, preview, edit, or delete traditional culinary database records.
+                            Search, preview, edit, or remove traditional dishes cleanly.
                         </p>
                     </div>
                     <div style="min-width: 260px;">
@@ -106,9 +102,9 @@
                         <thead>
                             <tr>
                                 <th>ID</th>
-                                <th>Plate</th>
-                                <th>Dish Title</th>
-                                <th>Provenance</th>
+                                <th>Photo</th>
+                                <th>Dish Name</th>
+                                <th>State &amp; Region</th>
                                 <th>Category</th>
                                 <th>Diet</th>
                                 <th>Actions</th>
@@ -117,7 +113,7 @@
                         <tbody id="adminFoodsTableBody">
                             <tr>
                                 <td colspan="7" style="text-align: center; padding: 2rem; color: var(--admin-muted);">
-                                    Loading database records...
+                                    Loading dish records...
                                 </td>
                             </tr>
                         </tbody>
@@ -127,17 +123,16 @@
         </main>
     </div>
 
-    <!-- Accessible Confirmation Modal -->
     <div id="deleteConfirmModal" class="admin-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="admin-modal-card">
-            <span class="section-index-label">Confirm Deletion</span>
-            <h3 id="modalTitle" style="font-family: var(--font-display); font-size: 1.5rem; color: var(--admin-primary); margin-bottom: 0.65rem;">
+            <span class="section-kicker">Confirm Deletion</span>
+            <h3 id="modalTitle" style="font-family: var(--font-display); font-size: 1.5rem; color: var(--admin-text); margin-bottom: 0.65rem;">
                 Remove Food Record?
             </h3>
             <p id="deleteModalMessage" style="font-size: 0.92rem; color: var(--admin-muted); line-height: 1.6; margin-bottom: 1.5rem;"></p>
             <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
                 <button type="button" id="cancelDeleteBtn" class="btn btn-secondary btn-sm">Cancel</button>
-                <button type="button" id="confirmDeleteBtn" class="btn btn-sm" style="background-color: #7E2D24; color: #FFFFFF;">Delete Permanently</button>
+                <button type="button" id="confirmDeleteBtn" class="btn btn-sm" style="background-color: #A62F1D; color: #FFFFFF;">Delete Permanently</button>
             </div>
         </div>
     </div>

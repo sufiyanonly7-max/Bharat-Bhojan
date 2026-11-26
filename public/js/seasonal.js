@@ -1,6 +1,6 @@
 /**
- * BHARAT BHOJAN — THE INDIAN FOOD ATLAS
- * Editorial Seasonal Calendar (Ritu-Charya) Renderer
+ * BHARAT BHOJAN — TASTE OF INDIA
+ * Visual Seasonal Foods Explorer (Photo-Backed Seasonal Contexts)
  */
 
 let allSeasons = [];
@@ -10,50 +10,56 @@ const seasonalContexts = {
     'Summer': {
         ritu: 'Grishma Ritu',
         months: 'April – June',
-        weather: 'Intense dry heat and high daytime temperatures across river plains and peninsular plateaus.',
-        harvest: 'Roasted Bengal gram (sattu), barley, spring pulses, green mangoes, and cooling mint.',
-        festivals: 'Baisakhi, Poila Boishakh, and regional summer temple fairs.',
-        tradition: 'Hydrating earthen-pot sattu infusions, light elephant-apple fish broths, fermented panta bhat, and buttermilk.'
+        img: '/assets/images/foods/sattu-sharbat.webp',
+        caption: 'Chilled Sattu Ghol (Sharbat) in summer',
+        harvest: 'Roasted Bengal gram (sattu), barley, green mangoes, cucumbers, and cooling herbs.',
+        festivals: 'Baisakhi, Poila Boishakh, and regional harvest fairs.',
+        tradition: 'Cooling roasted gram sharbats, light sour fish broths like Masor Tenga, and simple hydrating grains.'
     },
     'Monsoon': {
         ritu: 'Varsha Ritu',
         months: 'July – August',
-        weather: 'Heavy monsoon rains, high ambient humidity, and freshly replenished river valleys.',
-        harvest: 'Tender fresh sweetcorn (bhutta), monsoon gourds, leafy wild greens, fresh ginger, and turmeric.',
+        img: '/assets/images/foods/kadhi-pakora.webp',
+        caption: 'Warm spiced Kadhi Pakora for monsoon evenings',
+        harvest: 'Fresh sweetcorn (bhutta), tender monsoon greens, ginger, turmeric, and aromatic spices.',
         festivals: 'Teej, Raksha Bandhan, and Krishna Janmashtami.',
-        tradition: 'Hot steamed corn preparations (bhutte ka kees), warm spiced kadhi, and warming aromatics.'
+        tradition: 'Hot spiced Kadhi Pakora, monsoon corn snacks, and freshly tempered lentil broths.'
     },
     'Autumn': {
         ritu: 'Sharad Ritu',
         months: 'September – October',
-        weather: 'Post-monsoon clear skies and pleasant transitional temperatures across the subcontinent.',
-        harvest: 'Newly harvested paddy, sugarcane jaggery (gur), wetland lotus seeds (makhana), and coconut.',
+        img: '/assets/images/foods/thekua.webp',
+        caption: 'Golden Chhath Puja Thekua cookies',
+        harvest: 'Freshly milled sugarcane jaggery, wetland lotus seeds (makhana), new paddy, and coconut.',
         festivals: 'Sharad Navratri, Durga Puja, Dussehra, and Chhath Puja.',
-        tradition: 'Ceremonial prasad offerings including wheat-jaggery thekua, temple dalma, and coconut-chhena confections.'
+        tradition: 'Ceremonial prasad offerings like wheat-jaggery Thekua, Makhana Kheer, and temple Dalma.'
     },
     'Winter': {
         ritu: 'Hemant & Shishir Ritu',
         months: 'November – February',
-        weather: 'Crisp winter mornings, northern plain fog, and brisk Himalayan mountain air.',
-        harvest: 'Mustard greens (sarson), bathua, spinach, winter roots, sesame seeds (til), and freshly pressed mustard oil.',
-        festivals: 'Makar Sankranti, Pongal, Lohri, and Magh Bihu harvest celebrations.',
-        tradition: 'Slow-cooked sarson saag with makki roti, ember-baked litti chokha, sesame tilkut, and hot mountain thukpa.'
+        img: '/assets/images/foods/gaya-tilkut.webp',
+        caption: 'Crisp sesame and jaggery Gaya Tilkut',
+        harvest: 'Mustard greens (sarson), bathua, roasted sesame seeds (til), and freshly pressed mustard oil.',
+        festivals: 'Makar Sankranti, Pongal, Lohri, and Magh Bihu.',
+        tradition: 'Slow-cooked Sarson Ka Saag with Makki Di Roti, charcoal-baked Litti Chokha, Gaya Tilkut, and steaming Himalayan Thukpa.'
     },
     'Spring': {
         ritu: 'Vasant Ritu',
         months: 'March – April',
-        weather: 'Gentle warming breezes and blooming mustard fields marking seasonal renewal.',
-        harvest: 'Spring wheat, chickpeas, green cardamom, and fragrant saffron threads.',
-        festivals: 'Vasant Panchami and Holi.',
-        tradition: 'Cardamom-spiced puran poli, celebratory malpua soaked in light syrup, and seasonal harvest sweets.'
+        img: '/assets/images/foods/puran-poli.webp',
+        caption: 'Saffron & cardamom spiced Puran Poli for Holi and Gudi Padwa',
+        harvest: 'New spring wheat, golden chana dal, cardamom, and tender spring greens.',
+        festivals: 'Vasant Panchami, Holi, Ugadi, and Gudi Padwa.',
+        tradition: 'Syrup-soaked festive Malpua, ghee-brushed Puran Poli, and spring celebration sweets.'
     },
     'Year-round': {
-        ritu: 'Sarva-Ritu Staples',
+        ritu: 'Sarva-Ritu Everyday Staples',
         months: 'All Twelve Months',
-        weather: 'Perennial household staples prepared across changing agro-climatic cycles.',
-        harvest: 'Aged rice grains, dried lentils (toor, chana, urad), whole wheat, and dried pantry spices.',
-        festivals: 'Daily communal meals, regional temple offerings, and family gatherings.',
-        tradition: 'Wild fermented batters (dosa, dhokla, appam), traditional lentil stews, and regional breads.'
+        img: '/assets/images/foods/masala-dosa.webp',
+        caption: 'Classic crisp Masala Dosa with sambar and coconut chutney',
+        harvest: 'Aged rice, split urad and chana dals, whole wheat, and sun-dried pantry spices.',
+        festivals: 'Daily family tables, breakfast tiffin traditions, and regional temple feasts.',
+        tradition: 'Wild-fermented dosas, appams, spongy khaman dhokla, crisp morning poha, and everyday dals.'
     }
 };
 
@@ -90,12 +96,12 @@ function renderSeasonTabs() {
     if (!tabsContainer) return;
 
     tabsContainer.innerHTML = allSeasons.map(s => {
-        const ctx = seasonalContexts[s.name] || { ritu: 'Traditional', months: 'Seasonal' };
+        const ctx = seasonalContexts[s.name] || { ritu: 'Seasonal' };
         return `
             <button type="button" class="season-tab-btn" role="tab" data-season="${escapeHtml(s.name)}" onclick="selectSeason('${escapeHtml(s.name)}')">
-                <small style="display:block; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.1em; opacity:0.85;">${escapeHtml(ctx.ritu)}</small>
-                <div style="font-family:var(--font-display); font-size:1.2rem; margin:0.15rem 0;">${escapeHtml(s.name)}</div>
-                <span style="font-size:0.78rem; opacity:0.85;">${s.food_count || 0} Dishes</span>
+                <small style="display:block; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em; opacity:0.8;">${escapeHtml(ctx.ritu)}</small>
+                <div style="font-family:var(--font-display); font-size:1.18rem; font-weight:700; margin:0.15rem 0;">${escapeHtml(s.name)}</div>
+                <span style="font-size:0.76rem; opacity:0.85;">${s.food_count || 0} Dishes</span>
             </button>
         `;
     }).join('');
@@ -119,43 +125,43 @@ window.selectSeason = async function(seasonName) {
 
     if (banner && seasonMeta) {
         banner.innerHTML = `
-            <div style="display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: start;">
+            <div class="zone-showcase-grid">
                 <div>
-                    <span class="section-index-label">${escapeHtml(ctx.ritu)} · ${escapeHtml(ctx.months)}</span>
-                    <h2 style="font-family: var(--font-display); font-size: 2.15rem; color: var(--brand-primary); line-height: 1.15;">
+                    <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
+                        <span class="section-kicker" style="margin-bottom: 0;">${escapeHtml(ctx.ritu)} · ${escapeHtml(ctx.months)}</span>
+                        <span class="season-pill">${seasonMeta.food_count || 0} Seasonal Dishes</span>
+                    </div>
+                    <h2 style="font-family: var(--font-display); font-size: 2.15rem; color: var(--brand-primary); line-height: 1.15; margin-bottom: 0.75rem;">
                         ${escapeHtml(seasonMeta.name)} Culinary Traditions
                     </h2>
-                    <p style="font-size: 1.02rem; color: var(--text-muted); margin-top: 0.75rem; line-height: 1.68;">
+                    <p style="font-size: 1rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1.25rem;">
                         ${escapeHtml(seasonMeta.description)}
                     </p>
-                </div>
-                <div style="background-color: var(--brand-primary); color: var(--surface-white); padding: 0.75rem 1.25rem; text-align: center;">
-                    <div style="font-family: var(--font-display); font-size: 2rem; line-height: 1; color: var(--accent-gold);">${seasonMeta.food_count}</div>
-                    <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.25rem;">Archived Dishes</div>
-                </div>
-            </div>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--border-color);">
-                <div style="background: var(--bg-primary); padding: 1rem; border: 1px solid var(--border-color);">
-                    <strong style="font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brand-primary); display: block; margin-bottom: 0.35rem;">Weather &amp; Climate</strong>
-                    <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">${escapeHtml(ctx.weather)}</p>
-                </div>
-                <div style="background: var(--bg-primary); padding: 1rem; border: 1px solid var(--border-color);">
-                    <strong style="font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brand-primary); display: block; margin-bottom: 0.35rem;">Crop Availability</strong>
-                    <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">${escapeHtml(ctx.harvest)}</p>
-                </div>
-                <div style="background: var(--bg-primary); padding: 1rem; border: 1px solid var(--border-color);">
-                    <strong style="font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brand-primary); display: block; margin-bottom: 0.35rem;">Festivals &amp; Observances</strong>
-                    <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">${escapeHtml(ctx.festivals)}</p>
-                </div>
-                <div style="background: var(--bg-primary); padding: 1rem; border: 1px solid var(--border-color);">
-                    <strong style="font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brand-primary); display: block; margin-bottom: 0.35rem;">Culinary Practices</strong>
-                    <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">${escapeHtml(ctx.tradition)}</p>
-                </div>
-            </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.85rem; margin-bottom: 1.25rem;">
+                        <div style="background: var(--bg-primary); padding: 0.9rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                            <strong style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--brand-primary); display: block; margin-bottom: 0.25rem;">Seasonal Harvest</strong>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);">${escapeHtml(ctx.harvest)}</p>
+                        </div>
+                        <div style="background: var(--bg-primary); padding: 0.9rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                            <strong style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--brand-primary); display: block; margin-bottom: 0.25rem;">Festivals &amp; Kitchen Craft</strong>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);">${escapeHtml(ctx.festivals)} — ${escapeHtml(ctx.tradition)}</p>
+                        </div>
+                    </div>
 
-            <div class="archival-callout" style="margin-top: 1.25rem;">
-                <strong>Simplified Cultural Classification:</strong> Classical Shad-Ritu traditions recognize six nuanced Indian seasons spanning distinct climatic regions. For digital indexing, this portal maps dishes onto simplified seasonal categories purely for cultural and agricultural context—not medical advice.
+                    <div class="warm-note-box">
+                        <strong>Cultural Note:</strong> Seasonal groupings reflect traditional harvest calendars and festive customs across India for educational exploration rather than dietary or medical prescriptions.
+                    </div>
+                </div>
+
+                <div>
+                    <div class="food-story-photo-wrap" style="border-width: 4px;">
+                        <img src="${escapeHtml(ctx.img)}" alt="${escapeHtml(ctx.caption)}" />
+                    </div>
+                    <p style="font-size: 0.8rem; color: var(--text-subtle); text-align: center; margin-top: 0.55rem;">
+                        Featured ${escapeHtml(seasonMeta.name)} Dish: ${escapeHtml(ctx.caption)}
+                    </p>
+                </div>
             </div>
         `;
     }
@@ -198,7 +204,7 @@ async function loadFoodsForSeason(seasonName) {
     } catch (err) {
         grid.innerHTML = `
             <div class="state-container" style="grid-column: 1 / -1;">
-                <h3 class="state-title">Error Loading Seasonal Records</h3>
+                <h3 class="state-title">Error Loading Seasonal Dishes</h3>
                 <p class="state-desc">${escapeHtml(err.message)}</p>
             </div>
         `;

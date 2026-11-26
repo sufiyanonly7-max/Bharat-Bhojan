@@ -3,52 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bharat Bhojan — The Indian Food Atlas | Discover India's Traditional Food Knowledge</title>
-    <meta name="description" content="Discover India's Traditional Food Knowledge through Bharat Bhojan — The Indian Food Atlas. Explore regional dishes, ingredients, seasonal practices, and cultural histories.">
+    <title>Bharat Bhojan — Taste of India | Discover India's Traditional Food Knowledge</title>
+    <meta name="description" content="Discover India's Traditional Food Knowledge through Bharat Bhojan — Taste of India. Explore regional dishes, traditional ingredients, seasonal foods, and the stories behind every recipe.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Noto+Sans+Devanagari:wght@400;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/responsive.css">
 </head>
 <body>
 
-    <!-- Editorial Masthead & Top Meta Strip -->
-    <header class="atlas-header">
-        <div class="atlas-top-meta">
-            <div class="container atlas-top-meta-inner">
-                <span><strong>Indian Knowledge Systems</strong> · Academic Project #25</span>
-                <span>Discover India's Traditional Food Knowledge · 6 Geographical Zones</span>
-            </div>
-        </div>
-
+    <!-- Food Discovery Sticky Navbar -->
+    <header class="taste-header">
         <div class="container nav-wrapper">
-            <a href="/" class="brand-wordmark" aria-label="Bharat Bhojan — The Indian Food Atlas Home">
-                <div class="brand-emblem">भ</div>
+            <a href="/" class="brand-wordmark" aria-label="Bharat Bhojan — Taste of India Home">
+                <div class="brand-plate-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFF9F1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"/>
+                        <circle cx="12" cy="12" r="4.5" fill="#E69B32" stroke="#FFF9F1" stroke-width="1.4"/>
+                        <path d="M12 5.5c1.5-2 3.8-2.3 5.2-1.2-0.5 1.9-2.2 3.1-4.5 3.1"/>
+                    </svg>
+                </div>
                 <div class="brand-text-group">
                     <span class="brand-title">Bharat Bhojan</span>
-                    <span class="brand-subtitle">The Indian Food Atlas</span>
+                    <span class="brand-subtitle">Taste of India</span>
                 </div>
             </a>
 
-            <nav class="atlas-nav-center" aria-label="Primary Navigation">
+            <nav class="taste-nav-center" aria-label="Primary Navigation">
                 <ul class="nav-links" id="navLinks">
-                    <li><a href="/" class="nav-link active">Discover</a></li>
-                    <li><a href="/explore.html" class="nav-link">Food Atlas</a></li>
+                    <li><a href="/" class="nav-link active">Home</a></li>
+                    <li><a href="/explore.html" class="nav-link">Explore Foods</a></li>
                     <li><a href="/regions.html" class="nav-link">Regions</a></li>
-                    <li><a href="/seasonal.html" class="nav-link">Seasons</a></li>
+                    <li><a href="/seasonal.html" class="nav-link">Seasonal Foods</a></li>
                     <li><a href="/about.html" class="nav-link">About</a></li>
-                    <li><a href="/references.html" class="nav-link">Sources</a></li>
+                    <li><a href="/references.html" class="nav-link">References</a></li>
                 </ul>
             </nav>
 
             <div class="nav-actions">
-                <form action="/explore.html" method="GET" class="nav-quick-search" role="search">
-                    <label for="navSearchInput" class="sr-only">Quick search Food Atlas</label>
-                    <input type="text" id="navSearchInput" name="search" placeholder="Search atlas..." required />
-                    <button type="submit">Go</button>
-                </form>
-                <a href="/admin/login.html" class="nav-admin-link">Admin Portal</a>
+                <a href="/admin/login.html" class="nav-admin-link">Admin</a>
                 <button class="nav-toggle-btn" id="navToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
                     ☰
                 </button>
@@ -56,339 +50,413 @@
         </div>
     </header>
 
-    <!-- Slide-Over Mobile Navigation Drawer -->
+    <!-- Mobile Navigation Drawer -->
     <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
         <div class="mobile-drawer-panel">
             <div class="mobile-drawer-header">
-                <span style="font-family: var(--font-display); font-size: 1.35rem; color: var(--accent-gold);">The Food Atlas</span>
+                <span style="font-family: var(--font-display); font-size: 1.35rem; color: var(--brand-primary);">Taste of India</span>
                 <button type="button" class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Close navigation menu">✕</button>
             </div>
             <ul class="mobile-drawer-links">
-                <li><a href="/">Discover <span class="num">01</span></a></li>
-                <li><a href="/explore.html">Food Atlas <span class="num">02</span></a></li>
-                <li><a href="/regions.html">Regions <span class="num">03</span></a></li>
-                <li><a href="/seasonal.html">Seasons <span class="num">04</span></a></li>
-                <li><a href="/about.html">About <span class="num">05</span></a></li>
-                <li><a href="/references.html">Sources <span class="num">06</span></a></li>
-                <li><a href="/admin/login.html">Admin Portal <span class="num">LOCK</span></a></li>
+                <li><a href="/" class="active">Home <span>→</span></a></li>
+                <li><a href="/explore.html">Explore Foods <span>→</span></a></li>
+                <li><a href="/regions.html">Regions <span>→</span></a></li>
+                <li><a href="/seasonal.html">Seasonal Foods <span>→</span></a></li>
+                <li><a href="/about.html">About <span>→</span></a></li>
+                <li><a href="/references.html">References <span>→</span></a></li>
+                <li><a href="/admin/login.html">Admin Portal <span>→</span></a></li>
             </ul>
         </div>
     </div>
 
-    <!-- 01. Split Editorial Hero -->
-    <section class="atlas-hero">
-        <div class="container atlas-hero-grid">
-            <div class="atlas-hero-copy">
-                <span class="hero-eyebrow">India's Living Food Heritage</span>
-                <h1 class="hero-display-title">Every Dish Has a Story.</h1>
+    <!-- 1. LARGE FOOD PHOTOGRAPHY HERO -->
+    <section class="taste-hero">
+        <div class="container taste-hero-grid">
+            <div>
+                <span class="hero-eyebrow">THE FLAVOURS OF INDIA</span>
+                <h1 class="hero-display-title">Discover the <em>Taste of Tradition.</em></h1>
                 <p class="hero-supporting-text">
-                    Discover the ingredients, traditions, seasons, and cultural histories behind India's regional foods.
+                    Explore India's regional dishes, traditional ingredients, seasonal foods, and the stories behind every recipe.
                 </p>
 
                 <div class="hero-cta-row">
-                    <a href="/explore.html" class="btn btn-primary">Explore the Food Atlas →</a>
+                    <a href="/explore.html" class="btn btn-primary">Explore Traditional Foods →</a>
                     <a href="/regions.html" class="btn btn-secondary">Discover Regions</a>
                 </div>
 
-                <div class="hero-classification-line">
-                    <strong>Archive Scope:</strong> A normalized cultural food knowledge database documenting selected regional traditions across 21+ Indian states without commercial noise.
+                <div class="hero-taste-tags">
+                    <span>Popular tastes:</span>
+                    <a href="/food.html?slug=litti-chokha" class="hero-taste-pill">Litti Chokha</a>
+                    <a href="/food.html?slug=thekua" class="hero-taste-pill">Thekua</a>
+                    <a href="/food.html?slug=traditional-masala-dosa" class="hero-taste-pill">Masala Dosa</a>
+                    <a href="/food.html?slug=dal-baati-churma" class="hero-taste-pill">Dal Baati Churma</a>
                 </div>
             </div>
 
-            <div class="atlas-hero-visual">
-                <div class="hero-plate-frame">
-                    <img src="/assets/images/litti-chokha.svg" alt="Illustrated representation of Litti Chokha from Bihar" />
-                </div>
-                <div class="hero-plate-caption">
-                    <div>
-                        <div class="hero-plate-meta">Plate 01 · Illustrated Representation</div>
-                        <div class="hero-plate-title">Litti Chokha — Magadh &amp; Bhojpur</div>
-                    </div>
-                    <a href="/food.html?slug=litti-chokha" class="btn btn-outline-light btn-sm">Read Entry ↗</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 02. Dynamic Atlas Search Band -->
-    <section class="atlas-search-band" aria-label="Search Traditional Foods">
-        <div class="container atlas-search-layout">
-            <div>
-                <h2 class="atlas-search-label">Query the Digital Archive</h2>
-                <p class="atlas-search-hint">Search across dish names, native script, ingredients, states, and festivals.</p>
-            </div>
-            <div>
-                <form action="/explore.html" method="GET" class="atlas-search-form">
-                    <label for="heroSearchInput" class="sr-only">Search dishes by name, state, or ingredient</label>
-                    <input
-                        type="text"
-                        id="heroSearchInput"
-                        name="search"
-                        placeholder="e.g. Litti Chokha, Sattu, Bihari Malpua, Gujarat, Winter..."
-                        required
+            <div class="taste-hero-visual">
+                <div class="hero-photo-frame">
+                    <img
+                        src="/assets/images/foods/hero-indian-thali.webp"
+                        alt="Colorful traditional Indian Thali food spread featuring dals, curries, breads, rice, and sweets"
                     />
-                    <button type="submit" class="btn btn-gold">Search Archive →</button>
-                </form>
-                <div class="atlas-quick-chips">
-                    <span>Index Shortcuts:</span>
-                    <a href="/explore.html?search=Litti%20Chokha" class="atlas-quick-chip">Litti Chokha</a>
-                    <a href="/explore.html?search=sattu" class="atlas-quick-chip">Sattu</a>
-                    <a href="/explore.html?search=Bihar" class="atlas-quick-chip">Bihar</a>
-                    <a href="/explore.html?search=Khaja" class="atlas-quick-chip">Silao Khaja</a>
-                    <a href="/explore.html?search=Dosa" class="atlas-quick-chip">Masala Dosa</a>
-                    <a href="/explore.html?search=Dhokla" class="atlas-quick-chip">Dhokla</a>
+                </div>
+                <div class="hero-photo-badge">
+                    <div>
+                        <strong>Traditional Indian Culinary Heritage</strong>
+                        <span>Handpicked regional dishes crafted from seasonal grains &amp; heirloom spices</span>
+                    </div>
+                    <a href="/explore.html" class="btn btn-gold btn-sm">Browse All 37 Dishes →</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 03. Database-Powered Atlas Statistics Ledger -->
-    <section class="section-tight" aria-label="Database Metrics">
+    <!-- 2. PROMINENT FOOD SEARCH -->
+    <section class="taste-search-band" aria-label="Search Traditional Indian Foods">
         <div class="container">
-            <div class="stats-ledger" id="statsGrid">
-                <div class="stats-ledger-cell">
-                    <div class="stats-ledger-num" id="statFoods">37</div>
-                    <div class="stats-ledger-label">Cataloged Dishes</div>
-                </div>
-                <div class="stats-ledger-cell">
-                    <div class="stats-ledger-num" id="statStates">21</div>
-                    <div class="stats-ledger-label">States Represented</div>
-                </div>
-                <div class="stats-ledger-cell">
-                    <div class="stats-ledger-num" id="statRegions">6</div>
-                    <div class="stats-ledger-label">Geographical Zones</div>
-                </div>
-                <div class="stats-ledger-cell">
-                    <div class="stats-ledger-num" id="statRefs">12</div>
-                    <div class="stats-ledger-label">Verified Sources</div>
+            <div class="taste-search-card">
+                <div class="taste-search-grid">
+                    <div>
+                        <span class="section-kicker">Find a Traditional Dish</span>
+                        <h2 class="taste-search-heading">What Flavor Are You Exploring Today?</h2>
+                        <p style="font-size: 0.92rem; color: var(--text-muted);">
+                            Search by dish name, regional script, state, core ingredient like <em>sattu</em>, or festival.
+                        </p>
+                    </div>
+                    <div>
+                        <form action="/explore.html" method="GET" class="taste-search-form">
+                            <label for="heroSearchInput" class="sr-only">Search dishes by name, state, or ingredient</label>
+                            <input
+                                type="text"
+                                id="heroSearchInput"
+                                name="search"
+                                placeholder="Try Litti Chokha, Sattu, Bihari Malpua, Gujarat, Winter..."
+                                required
+                            />
+                            <button type="submit" class="btn btn-primary">Search Dishes →</button>
+                        </form>
+                        <div class="craving-chips">
+                            <span>Quick picks:</span>
+                            <a href="/explore.html?search=Litti%20Chokha" class="craving-chip">Litti Chokha</a>
+                            <a href="/explore.html?search=sattu" class="craving-chip">Sattu</a>
+                            <a href="/explore.html?search=Bihar" class="craving-chip">Bihar Specialties</a>
+                            <a href="/explore.html?search=Khaja" class="craving-chip">Silao Khaja</a>
+                            <a href="/explore.html?search=Dosa" class="craving-chip">Masala Dosa</a>
+                            <a href="/explore.html?search=Dhokla" class="craving-chip">Dhokla</a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 04. Featured Regional Foods (Asymmetrical Lead + Editorial Grid) -->
+    <!-- 3. POPULAR / FEATURED TRADITIONAL FOODS -->
     <section class="section">
         <div class="container">
-            <div class="editorial-header">
+            <div class="section-header-row">
                 <div>
-                    <span class="section-index-label">03 / Featured Plates</span>
-                    <h2 class="editorial-heading">Selected Regional Classics</h2>
+                    <span class="section-kicker">Signature Dishes</span>
+                    <h2 class="section-title">Popular Traditional Foods of India</h2>
+                    <p class="section-subtitle">
+                        Appetizing regional classics from cherished family kitchens, festival tables, and street-food traditions.
+                    </p>
                 </div>
-                <a href="/explore.html" class="btn btn-secondary btn-sm">Open Complete Index →</a>
+                <a href="/explore.html" class="btn btn-secondary btn-sm">View All Traditional Foods →</a>
             </div>
 
-            <div id="featuredLeadContainer"></div>
             <div class="foods-grid" id="featuredGrid">
                 <div class="state-container" style="grid-column: 1 / -1;">
                     <div class="spinner"></div>
-                    <h3 class="state-title">Loading Editorial Plates...</h3>
+                    <h3 class="state-title">Serving Featured Dishes...</h3>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 05. Food Atlas by Geographical Region -->
-    <section class="section section-surface-muted">
+    <!-- 4. EXPLORE FOODS BY REGION -->
+    <section class="section section-soft-peach">
         <div class="container">
-            <div class="editorial-header">
+            <div class="section-header-row">
                 <div>
-                    <span class="section-index-label">04 / Regional Atlas</span>
-                    <h2 class="editorial-heading">Food Geography of India</h2>
+                    <span class="section-kicker">Culinary Map of India</span>
+                    <h2 class="section-title">Explore Foods by Region</h2>
+                    <p class="section-subtitle">
+                        From snow-fed Himalayan stews and spicy coastal curries to Gangetic sweetmeats — taste every corner of India.
+                    </p>
                 </div>
-                <p class="editorial-lead">
-                    Six curated macro-zones tracing how river basins, coastal deltas, deserts, and mountain valleys shaped staple diets.
-                </p>
+                <a href="/regions.html" class="btn btn-primary btn-sm">Open Interactive Regions →</a>
             </div>
 
-            <div class="region-atlas-grid">
-                <a href="/regions.html?region=North%20India" class="region-atlas-cell">
-                    <div>
-                        <span class="region-cell-num">ZONE 01</span>
-                        <h3 class="region-cell-title">North India</h3>
-                        <p class="region-cell-desc">Himalayan valleys and Indo-Gangetic wheat belts across Punjab, Kashmir, Himachal, Uttarakhand, UP, and Rajasthan.</p>
+            <div class="region-photo-grid" id="homeRegionsGrid">
+                <a href="/regions.html?region=North%20India" class="region-photo-card">
+                    <div class="region-photo-wrap">
+                        <img src="/assets/images/foods/sarson-saag.webp" alt="Sarson Ka Saag from North India" loading="lazy" />
+                        <span class="region-count-badge" id="regCountNorth">North India</span>
                     </div>
-                    <span class="atlas-entry-link">Browse Zone ↗</span>
+                    <div class="region-photo-body">
+                        <h3 class="region-photo-title">North India</h3>
+                        <p class="region-photo-desc">Hearty winter greens, slow-simmered Rogan Josh, Himachali steamed breads, and tangy Kadhi Pakora.</p>
+                        <span class="view-dish-link">Explore North India →</span>
+                    </div>
                 </a>
-                <a href="/regions.html?region=South%20India" class="region-atlas-cell">
-                    <div>
-                        <span class="region-cell-num">ZONE 02</span>
-                        <h3 class="region-cell-title">South India</h3>
-                        <p class="region-cell-desc">Peninsular plateaus and coasts rich in fermented rice-lentil batters, coconut, tamarind, and peppercorn traditions.</p>
+
+                <a href="/regions.html?region=South%20India" class="region-photo-card">
+                    <div class="region-photo-wrap">
+                        <img src="/assets/images/foods/masala-dosa.webp" alt="Crispy Masala Dosa from South India" loading="lazy" />
+                        <span class="region-count-badge" id="regCountSouth">South India</span>
                     </div>
-                    <span class="atlas-entry-link">Browse Zone ↗</span>
+                    <div class="region-photo-body">
+                        <h3 class="region-photo-title">South India</h3>
+                        <p class="region-photo-desc">Fermented lacy Appams and crisp Dosas, peppery Ven Pongal, coconut Avial, and slow-cooked Haleem.</p>
+                        <span class="view-dish-link">Explore South India →</span>
+                    </div>
                 </a>
-                <a href="/regions.html?region=East%20India" class="region-atlas-cell">
-                    <div>
-                        <span class="region-cell-num">ZONE 03</span>
-                        <h3 class="region-cell-title">East India</h3>
-                        <p class="region-cell-desc">Fertile Gangetic plains and deltas spanning Bihar, Bengal, and Odisha — celebrated for sattu, mustard oil, and chhena sweets.</p>
+
+                <a href="/regions.html?region=East%20India" class="region-photo-card">
+                    <div class="region-photo-wrap">
+                        <img src="/assets/images/foods/litti-chokha.webp" alt="Traditional Litti Chokha from East India" loading="lazy" />
+                        <span class="region-count-badge" id="regCountEast">East India</span>
                     </div>
-                    <span class="atlas-entry-link">Browse Zone ↗</span>
+                    <div class="region-photo-body">
+                        <h3 class="region-photo-title">East India</h3>
+                        <p class="region-photo-desc">Smoky Bihari Litti Chokha, Chhath Thekua, Bengali Mishti Doi &amp; fish curries, and roasted Odia Chhena Poda.</p>
+                        <span class="view-dish-link">Explore East India →</span>
+                    </div>
                 </a>
-                <a href="/regions.html?region=West%20India" class="region-atlas-cell">
-                    <div>
-                        <span class="region-cell-num">ZONE 04</span>
-                        <h3 class="region-cell-title">West India</h3>
-                        <p class="region-cell-desc">Arid ingenuity and Konkan coastal richness spanning Gujarat, Maharashtra, and Goa with fermented farsan and kokum curries.</p>
+
+                <a href="/regions.html?region=West%20India" class="region-photo-card">
+                    <div class="region-photo-wrap">
+                        <img src="/assets/images/foods/dal-baati.webp" alt="Rajasthani Dal Baati Churma from West India" loading="lazy" />
+                        <span class="region-count-badge" id="regCountWest">West India</span>
                     </div>
-                    <span class="atlas-entry-link">Browse Zone ↗</span>
+                    <div class="region-photo-body">
+                        <h3 class="region-photo-title">West India</h3>
+                        <p class="region-photo-desc">Golden Dal Baati Churma, fluffy Gujarati Dhokla, festive Puran Poli, fiery Misal Pav, and Goan Fish Curry.</p>
+                        <span class="view-dish-link">Explore West India →</span>
+                    </div>
                 </a>
-                <a href="/regions.html?region=Central%20India" class="region-atlas-cell">
-                    <div>
-                        <span class="region-cell-num">ZONE 05</span>
-                        <h3 class="region-cell-title">Central India</h3>
-                        <p class="region-cell-desc">The Malwa and Chhattisgarh heartland noted for steamed poha, monsoon corn (bhutte), and indigenous grains.</p>
+
+                <a href="/regions.html?region=Central%20India" class="region-photo-card">
+                    <div class="region-photo-wrap">
+                        <img src="/assets/images/foods/indori-poha.webp" alt="Indori Poha from Central India" loading="lazy" />
+                        <span class="region-count-badge" id="regCountCentral">Central India</span>
                     </div>
-                    <span class="atlas-entry-link">Browse Zone ↗</span>
+                    <div class="region-photo-body">
+                        <h3 class="region-photo-title">Central India</h3>
+                        <p class="region-photo-desc">Steamed fluffy Indori Poha topped with crunchy sev and traditional monsoon corn delicacies.</p>
+                        <span class="view-dish-link">Explore Central India →</span>
+                    </div>
                 </a>
-                <a href="/regions.html?region=North-East%20India" class="region-atlas-cell">
-                    <div>
-                        <span class="region-cell-num">ZONE 06</span>
-                        <h3 class="region-cell-title">North-East India</h3>
-                        <p class="region-cell-desc">Biodiversity-rich hills and valleys across Assam, Nagaland, Manipur, and Sikkim featuring banana-ash alkali and bamboo shoots.</p>
+
+                <a href="/regions.html?region=North-East%20India" class="region-photo-card">
+                    <div class="region-photo-wrap">
+                        <img src="/assets/images/foods/naga-pork.webp" alt="Naga Smoked Pork with Bamboo Shoot from North-East India" loading="lazy" />
+                        <span class="region-count-badge" id="regCountNE">North-East India</span>
                     </div>
-                    <span class="atlas-entry-link">Browse Zone ↗</span>
+                    <div class="region-photo-body">
+                        <h3 class="region-photo-title">North-East India</h3>
+                        <p class="region-photo-desc">Tangy Assamese Masor Tenga, fermented bamboo-shoot stews, Manipuri Kangshoi, and steaming Himalayan Thukpa.</p>
+                        <span class="view-dish-link">Explore North-East India →</span>
+                    </div>
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- 06. Seasonal Traditions Calendar -->
+    <!-- 5. BIHAR FOOD SECTION — FROM THE KITCHENS OF BIHAR -->
+    <section class="section bihar-showcase-section">
+        <div class="container">
+            <div class="section-header-row">
+                <div>
+                    <span class="section-kicker">Regional Spotlight · Bihar</span>
+                    <h2 class="section-title">From the Kitchens of Bihar</h2>
+                    <p class="section-subtitle">
+                        Discover the traditional dishes, ingredients, and food customs of Bihar.
+                    </p>
+                </div>
+                <a href="/explore.html?state=Bihar" class="btn btn-gold btn-sm">Explore All 8 Bihar Dishes →</a>
+            </div>
+
+            <div class="bihar-photo-grid" id="biharArchiveGrid">
+                <!-- Populated dynamically via /api/foods?state=Bihar with real photos -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. SEASONAL FOOD DISCOVERY -->
     <section class="section">
         <div class="container">
-            <div class="editorial-header">
+            <div class="section-header-row">
                 <div>
-                    <span class="section-index-label">05 / Ritu-Charya Calendar</span>
-                    <h2 class="editorial-heading">Seasonal Dietary Traditions</h2>
+                    <span class="section-kicker">Ritu-Charya &amp; Harvest Kitchen</span>
+                    <h2 class="section-title">Seasonal Food Discovery</h2>
+                    <p class="section-subtitle">
+                        Traditional Indian kitchens transform with the weather, celebrating fresh seasonal crops and festival delicacies.
+                    </p>
                 </div>
-                <a href="/seasonal.html" class="btn btn-secondary btn-sm">Open Seasonal Calendar →</a>
+                <a href="/seasonal.html" class="btn btn-secondary btn-sm">Open Seasonal Guide →</a>
             </div>
 
-            <div class="seasonal-calendar-strip">
-                <a href="/seasonal.html?season=Summer" class="season-calendar-card gold-top">
-                    <div>
-                        <span class="region-cell-num">GRISHMA · SUMMER</span>
-                        <h3 class="region-cell-title" style="font-size: 1.3rem;">Cooling &amp; Hydrating</h3>
-                        <p class="region-cell-desc" style="margin-bottom: 0.75rem;">Roasted gram sattu infusions, elephant-apple broths, and fermented summer rice.</p>
+            <div class="seasonal-photo-grid">
+                <a href="/seasonal.html?season=Summer" class="season-photo-card">
+                    <div class="season-photo-media">
+                        <img src="/assets/images/foods/sattu-sharbat.webp" alt="Cooling Sattu Sharbat in summer glasses" loading="lazy" />
+                        <span class="season-tag-overlay">Summer · Grishma</span>
                     </div>
-                    <span class="atlas-entry-link">View Dishes ↗</span>
+                    <div class="season-photo-body">
+                        <h3 class="dish-card-title" style="font-size: 1.25rem;">Cooling Summer Kitchen</h3>
+                        <p class="dish-card-desc" style="margin-bottom: 0.75rem;">Chilled roasted-gram Sattu Sharbat, fresh lime, and light tangy fish curries.</p>
+                        <span class="view-dish-link" style="margin-top: auto;">View Summer Foods →</span>
+                    </div>
                 </a>
-                <a href="/seasonal.html?season=Monsoon" class="season-calendar-card">
-                    <div>
-                        <span class="region-cell-num">VARSHA · MONSOON</span>
-                        <h3 class="region-cell-title" style="font-size: 1.3rem;">Rainy Harvest Kitchen</h3>
-                        <p class="region-cell-desc" style="margin-bottom: 0.75rem;">Freshly grated monsoon corn (bhutte ka kees), warm kadhi, and ginger spices.</p>
+
+                <a href="/seasonal.html?season=Monsoon" class="season-photo-card">
+                    <div class="season-photo-media">
+                        <img src="/assets/images/foods/kadhi-pakora.webp" alt="Warm spiced Kadhi Pakora for monsoon" loading="lazy" />
+                        <span class="season-tag-overlay">Monsoon · Varsha</span>
                     </div>
-                    <span class="atlas-entry-link">View Dishes ↗</span>
+                    <div class="season-photo-body">
+                        <h3 class="dish-card-title" style="font-size: 1.25rem;">Monsoon Comfort Bowls</h3>
+                        <p class="dish-card-desc" style="margin-bottom: 0.75rem;">Steaming Kadhi Pakora, fresh sweetcorn, and aromatic spice infusions for rainy evenings.</p>
+                        <span class="view-dish-link" style="margin-top: auto;">View Monsoon Foods →</span>
+                    </div>
                 </a>
-                <a href="/seasonal.html?season=Autumn" class="season-calendar-card gold-top">
-                    <div>
-                        <span class="region-cell-num">SHARAD · AUTUMN</span>
-                        <h3 class="region-cell-title" style="font-size: 1.3rem;">Post-Monsoon Feasts</h3>
-                        <p class="region-cell-desc" style="margin-bottom: 0.75rem;">Festival prasad such as Chhath Thekua, lotus-seed kheer, and temple Dalma.</p>
+
+                <a href="/seasonal.html?season=Autumn" class="season-photo-card">
+                    <div class="season-photo-media">
+                        <img src="/assets/images/foods/thekua.webp" alt="Festive golden Thekua cookies for Autumn Chhath Puja" loading="lazy" />
+                        <span class="season-tag-overlay">Autumn · Sharad</span>
                     </div>
-                    <span class="atlas-entry-link">View Dishes ↗</span>
+                    <div class="season-photo-body">
+                        <h3 class="dish-card-title" style="font-size: 1.25rem;">Autumn Festival Feasts</h3>
+                        <p class="dish-card-desc" style="margin-bottom: 0.75rem;">Traditional Chhath Thekua, creamy Makhana Kheer, and wholesome temple Dalma.</p>
+                        <span class="view-dish-link" style="margin-top: auto;">View Autumn Foods →</span>
+                    </div>
                 </a>
-                <a href="/seasonal.html?season=Winter" class="season-calendar-card">
-                    <div>
-                        <span class="region-cell-num">SHISHIR · WINTER</span>
-                        <h3 class="region-cell-title" style="font-size: 1.3rem;">Warming Winter Grains</h3>
-                        <p class="region-cell-desc" style="margin-bottom: 0.75rem;">Mustard greens, maize flatbreads, sesame-jaggery tilkut, and ember-baked litti.</p>
+
+                <a href="/seasonal.html?season=Winter" class="season-photo-card">
+                    <div class="season-photo-media">
+                        <img src="/assets/images/foods/gaya-tilkut.webp" alt="Crisp sesame and jaggery Gaya Tilkut for Winter" loading="lazy" />
+                        <span class="season-tag-overlay">Winter · Shishir</span>
                     </div>
-                    <span class="atlas-entry-link">View Dishes ↗</span>
+                    <div class="season-photo-body">
+                        <h3 class="dish-card-title" style="font-size: 1.25rem;">Warming Winter Harvest</h3>
+                        <p class="dish-card-desc" style="margin-bottom: 0.75rem;">Crunchy Gaya Tilkut, ember-roasted Litti Chokha, mustard greens, and hot Thukpa.</p>
+                        <span class="view-dish-link" style="margin-top: auto;">View Winter Foods →</span>
+                    </div>
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- 07. Selected Bihar Food Heritage Highlight -->
-    <section class="section section-surface-forest">
-        <div class="container">
-            <div class="editorial-header">
-                <div>
-                    <span class="section-index-label">06 / Regional Deep Archive</span>
-                    <h2 class="editorial-heading">Selected Bihar Food Heritage</h2>
-                </div>
-                <a href="/explore.html?state=Bihar" class="btn btn-outline-light btn-sm">Explore All 8 Bihar Dishes →</a>
-            </div>
-
-            <div class="bihar-heritage-grid" id="biharArchiveGrid">
-                <!-- Populated dynamically via /api/foods?state=Bihar -->
-            </div>
-        </div>
-    </section>
-
-    <!-- 08. Cultural Knowledge & About Project Colophon -->
+    <!-- 7. CULTURAL TRADITIONS BEHIND FOOD -->
     <section class="section section-surface-white">
-        <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; align-items: start;">
-            <div>
-                <span class="section-index-label">07 / Indian Knowledge Systems</span>
-                <h2 class="editorial-heading" style="font-size: 2rem; margin-bottom: 1rem;">Culinary Traditions as Living Science</h2>
-                <p style="color: var(--text-muted); margin-bottom: 1rem;">
-                    Indian foodways preserve empirically refined methods passed across centuries: wild lactic fermentation in coastal crepes, natural banana-ash alkalinity in Assamese kitchens, sun-dried grain resilience in rural Bihar, and harvest alignment across six natural seasons.
-                </p>
-                <a href="/references.html" class="atlas-entry-link">Consult Academic Bibliography ↗</a>
+        <div class="container story-split-grid">
+            <div class="story-photo-frame">
+                <img
+                    src="/assets/images/foods/indian-spices.webp"
+                    alt="Colorful array of traditional whole Indian spices, heirloom lentils, and aromatic seeds"
+                    loading="lazy"
+                />
             </div>
+
             <div>
-                <span class="section-index-label">08 / About the Archive</span>
-                <h2 class="editorial-heading" style="font-size: 2rem; margin-bottom: 1rem;">Structured Academic Documentation</h2>
-                <p style="color: var(--text-muted); margin-bottom: 1.25rem;">
-                    <strong>Bharat Bhojan</strong> is a curated educational information system (BCA 5th-Semester Project #25) documenting selected traditional Indian foods using relational database modeling and REST APIs.
+                <span class="section-kicker">Indian Knowledge Systems</span>
+                <h2 class="section-title" style="margin-bottom: 1rem;">Cultural Wisdom Inside Every Kitchen</h2>
+                <p style="color: var(--text-muted); font-size: 1.02rem; line-height: 1.75; margin-bottom: 1.15rem;">
+                    Behind every traditional Indian dish sits generations of local know-how: sun-dried chickpeas roasted into nutty <em>sattu</em>, natural wild rice fermentation for airy dosas and fluffy dhokla, clay-pot slow caramelization in Bengal's sweets, and harvest calendars that align fresh greens, millets, and spices with nature's rhythms.
                 </p>
-                <div class="archival-callout">
-                    <strong>Educational Prototype Notice:</strong> Content documents baseline cultural practices sourced from published archives without claiming exclusive household recipes or medical benefits.
+                <div class="warm-note-box" style="margin-bottom: 1.5rem;">
+                    <strong>Living Traditions:</strong> Bharat Bhojan documents how grains, vessels, festivals, and geographies weave together in India's everyday cooking — honoring household variety across communities.
                 </div>
-                <div style="margin-top: 1.25rem;">
-                    <a href="/about.html" class="btn btn-secondary btn-sm">Read Full Project Monograph →</a>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
+                    <a href="/explore.html" class="btn btn-primary btn-sm">Explore Dishes &amp; Stories →</a>
+                    <a href="/references.html" class="btn btn-secondary btn-sm">Browse Sources &amp; Books</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 09. Editorial Footer -->
+    <!-- 8. PROJECT INFORMATION (AFTER FOOD PHOTOGRAPHY) -->
+    <section class="section section-soft-peach" aria-label="About the Project and Database Metrics">
+        <div class="container">
+            <div class="section-header-row" style="margin-bottom: 1.5rem;">
+                <div>
+                    <span class="section-kicker">Academic Project #25</span>
+                    <h2 class="section-title">About Bharat Bhojan</h2>
+                    <p class="section-subtitle">
+                        Traditional Indian Food Knowledge Information System — a clean, relational web portal created for BCA Fifth Semester study.
+                    </p>
+                </div>
+                <a href="/about.html" class="btn btn-secondary btn-sm">Read Full Project Story →</a>
+            </div>
+
+            <div class="project-stats-row" id="statsGrid">
+                <div class="project-stat-pill">
+                    <div class="project-stat-num" id="statFoods">37</div>
+                    <div class="project-stat-label">Traditional Dishes</div>
+                </div>
+                <div class="project-stat-pill">
+                    <div class="project-stat-num" id="statStates">21</div>
+                    <div class="project-stat-label">Indian States</div>
+                </div>
+                <div class="project-stat-pill">
+                    <div class="project-stat-num" id="statRegions">6</div>
+                    <div class="project-stat-label">Culinary Regions</div>
+                </div>
+                <div class="project-stat-pill">
+                    <div class="project-stat-num" id="statRefs">12</div>
+                    <div class="project-stat-label">Academic Sources</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. FOOTER -->
     <footer class="site-footer">
         <div class="container">
             <div class="footer-grid">
                 <div>
                     <h3 class="footer-brand-title">Bharat Bhojan</h3>
                     <p class="footer-brand-desc">
-                        The Indian Food Atlas — A normalized database-driven portal documenting traditional regional foods, ingredients, seasonality, and cultural provenance.
+                        Taste of India — A database-driven food discovery portal celebrating regional dishes, ingredients, seasonal cooking, and India's culinary heritage.
                     </p>
                     <span class="footer-disclaimer-badge">Curated Educational Prototype</span>
                 </div>
 
                 <div>
-                    <h4 class="footer-heading">Atlas Navigation</h4>
+                    <h4 class="footer-heading">Explore Taste of India</h4>
                     <ul class="footer-links">
-                        <li><a href="/">Discover</a></li>
-                        <li><a href="/explore.html">Food Atlas</a></li>
-                        <li><a href="/regions.html">Geographical Regions</a></li>
-                        <li><a href="/seasonal.html">Seasonal Traditions</a></li>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/explore.html">Explore Foods</a></li>
+                        <li><a href="/regions.html">Indian Regions</a></li>
+                        <li><a href="/seasonal.html">Seasonal Foods</a></li>
                     </ul>
                 </div>
 
                 <div>
-                    <h4 class="footer-heading">Documentation</h4>
+                    <h4 class="footer-heading">About &amp; Sources</h4>
                     <ul class="footer-links">
                         <li><a href="/about.html">About the Project</a></li>
-                        <li><a href="/references.html">Scholarly Sources</a></li>
-                        <li><a href="/admin/login.html">Administrator Portal</a></li>
+                        <li><a href="/references.html">Sources &amp; References</a></li>
+                        <li><a href="/explore.html?state=Bihar">Bihar Food Specialties</a></li>
+                        <li><a href="/admin/login.html">Admin Login</a></li>
                     </ul>
                 </div>
 
                 <div>
-                    <h4 class="footer-heading">Academic Metadata</h4>
-                    <p style="font-size: 0.85rem; line-height: 1.65; color: #B9C7C0;">
+                    <h4 class="footer-heading">Academic Project</h4>
+                    <p style="font-size: 0.85rem; line-height: 1.65; color: #DECBB9;">
                         <strong>BCA 5th-Semester Project #25</strong><br>
-                        Architecture: HTML5 · CSS3 · Vanilla JS · Express · SQLite<br>
-                        Data: 37 Dishes · 6 Zones · 12 Sources
+                        Traditional Indian Food-Knowledge Information System<br>
+                        For educational documentation only; household recipes naturally vary.
                     </p>
                 </div>
             </div>
 
             <div class="footer-bottom">
-                <div>© 2026 Bharat Bhojan — The Indian Food Atlas. Educational Academic Project.</div>
-                <div>Preserving Culinary Knowledge Through Structured Databases</div>
+                <div>© 2026 Bharat Bhojan — Taste of India. Educational Academic Project.</div>
+                <div>Celebrating Traditional Indian Food Heritage</div>
             </div>
         </div>
     </footer>
@@ -396,66 +464,70 @@
     <script src="/js/main.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', async () => {
-            // Load Featured Plates
-            const leadContainer = document.getElementById('featuredLeadContainer');
+            // Load Popular / Featured Traditional Foods
             const grid = document.getElementById('featuredGrid');
             try {
                 const res = await fetch('/api/foods/featured');
                 const json = await res.json();
-                if (json.success && json.data && json.data.length > 0) {
-                    const lead = json.data[0];
-                    const rest = json.data.slice(1, 7);
-                    if (leadContainer) {
-                        leadContainer.innerHTML = `
-                            <article class="atlas-featured-lead">
-                                <a href="/food.html?slug=${encodeURIComponent(lead.slug)}" class="atlas-featured-lead-img">
-                                    <img src="${escapeHtml(lead.image_url || '/assets/images/placeholder.svg')}" alt="${escapeHtml(lead.name)}" onerror="handleImageError(this)" />
-                                </a>
-                                <div class="atlas-featured-lead-body">
-                                    <div>
-                                        <span class="section-index-label" style="margin-bottom: 0.35rem;">Lead Entry · ${escapeHtml(lead.state_name)} (${escapeHtml(lead.region_name)})</span>
-                                        <h3 style="font-family: var(--font-display); font-size: 2rem; color: var(--text-primary); margin-bottom: 0.25rem;">${escapeHtml(lead.name)}</h3>
-                                        ${lead.local_name ? `<p style="font-size: 1.05rem; color: var(--brand-secondary); margin-bottom: 0.85rem;">${escapeHtml(lead.local_name)}</p>` : ''}
-                                        <p style="color: var(--text-muted); line-height: 1.65; margin-bottom: 1.25rem;">${escapeHtml(lead.short_description)}</p>
-                                    </div>
-                                    <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; border-top: 1px solid var(--border-color);">
-                                        <span class="diet-tag ${lead.veg_type === 'Vegetarian' ? 'veg' : 'non-veg'}">${escapeHtml(lead.veg_type)} · ${escapeHtml(lead.category_name)}</span>
-                                        <a href="/food.html?slug=${encodeURIComponent(lead.slug)}" class="btn btn-primary btn-sm">Inspect Full Dossier ↗</a>
-                                    </div>
-                                </div>
-                            </article>
-                        `;
-                    }
-                    if (grid) {
-                        grid.innerHTML = rest.map(f => createFoodCardHtml(f)).join('');
-                    }
+                if (json.success && json.data && json.data.length > 0 && grid) {
+                    grid.innerHTML = json.data.slice(0, 6).map(f => createFoodCardHtml(f)).join('');
                 }
             } catch (err) {
-                console.error('Error loading featured plates:', err);
+                console.error('Error loading featured foods:', err);
                 if (grid) grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center;">Unable to load featured foods.</p>`;
             }
 
-            // Load Selected Bihar Heritage Section
+            // Update region badges with real counts from /api/regions
+            try {
+                const regRes = await fetch('/api/regions');
+                const regJson = await regRes.json();
+                if (regJson.success && regJson.data) {
+                    const mapId = {
+                        'North India': 'regCountNorth',
+                        'South India': 'regCountSouth',
+                        'East India': 'regCountEast',
+                        'West India': 'regCountWest',
+                        'Central India': 'regCountCentral',
+                        'North-East India': 'regCountNE'
+                    };
+                    regJson.data.forEach(r => {
+                        const el = document.getElementById(mapId[r.name]);
+                        if (el) el.textContent = `${r.food_count || 0} Dishes`;
+                    });
+                }
+            } catch (e) { /* keep graceful static labels */ }
+
+            // Load From the Kitchens of Bihar showcase (all 8 Bihar dishes with real verified photos)
             const biharGrid = document.getElementById('biharArchiveGrid');
             if (biharGrid) {
                 try {
                     const bRes = await fetch('/api/foods?state=Bihar');
                     const bJson = await bRes.json();
                     if (bJson.success && bJson.data) {
-                        biharGrid.innerHTML = bJson.data.slice(0, 4).map((b, idx) => `
-                            <a href="/food.html?slug=${encodeURIComponent(b.slug)}" class="bihar-mini-card">
-                                <div>
-                                    <span style="font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-gold); display: block; margin-bottom: 0.4rem;">Bihar Entry 0${idx + 1} · ${escapeHtml(b.category_name)}</span>
-                                    <h3 style="font-family: var(--font-display); font-size: 1.35rem; margin-bottom: 0.25rem;">${escapeHtml(b.name)}</h3>
-                                    ${b.local_name ? `<div style="font-size: 0.88rem; color: var(--surface-muted); margin-bottom: 0.6rem;">${escapeHtml(b.local_name)}</div>` : ''}
-                                    <p style="font-size: 0.84rem; color: #C6D6CE; line-height: 1.5; margin-bottom: 1rem;">${escapeHtml(b.short_description)}</p>
-                                </div>
-                                <span style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-gold);">Open Entry ↗</span>
-                            </a>
-                        `).join('');
+                        biharGrid.innerHTML = bJson.data.slice(0, 8).map(b => {
+                            const media = resolveFoodMedia(b);
+                            return `
+                                <a href="/food.html?slug=${encodeURIComponent(b.slug)}" class="bihar-dish-card">
+                                    <div class="bihar-dish-img">
+                                        <img
+                                            src="${escapeHtml(media.src)}"
+                                            alt="${escapeHtml(b.name)} — Traditional Bihar dish"
+                                            loading="lazy"
+                                            onerror="handleImageError(this, '${escapeHtml(media.fallback)}')"
+                                        />
+                                    </div>
+                                    <div class="bihar-dish-body">
+                                        <h3 class="bihar-dish-title">${escapeHtml(b.name)}</h3>
+                                        ${b.local_name ? `<div class="bihar-dish-native">${escapeHtml(b.local_name)}</div>` : ''}
+                                        <p class="bihar-dish-desc">${escapeHtml(b.short_description)}</p>
+                                        <span style="margin-top: auto; font-size: 0.78rem; font-weight: 700; color: var(--brand-secondary);">Taste Story →</span>
+                                    </div>
+                                </a>
+                            `;
+                        }).join('');
                     }
                 } catch (e) {
-                    console.warn('Could not load Bihar preview:', e);
+                    console.warn('Could not load Bihar showcase:', e);
                 }
             }
         });

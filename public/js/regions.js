@@ -1,13 +1,12 @@
 /**
- * BHARAT BHOJAN — THE INDIAN FOOD ATLAS
- * Editorial Geographical Region Explorer
+ * BHARAT BHOJAN — TASTE OF INDIA
+ * Regions Discovery Explorer with Verified Regional Photography
  */
 
 let allRegions = [];
 let allStates = [];
 let currentRegion = null;
 
-// Editorial display sequence matching specification: North, South, East, West, Central, North-East
 const preferredOrder = [
     'North India',
     'South India',
@@ -16,6 +15,15 @@ const preferredOrder = [
     'Central India',
     'North-East India'
 ];
+
+const regionFeaturePhoto = {
+    'North India': { img: '/assets/images/foods/sarson-saag.webp', caption: 'Sarson Ka Saag & Makki Di Roti (Punjab)' },
+    'South India': { img: '/assets/images/foods/masala-dosa.webp', caption: 'Traditional Masala Dosa (Karnataka)' },
+    'East India': { img: '/assets/images/foods/litti-chokha.webp', caption: 'Traditional Litti Chokha (Bihar)' },
+    'West India': { img: '/assets/images/foods/dal-baati.webp', caption: 'Dal Baati Churma (Rajasthan)' },
+    'Central India': { img: '/assets/images/foods/indori-poha.webp', caption: 'Indori Poha (Madhya Pradesh)' },
+    'North-East India': { img: '/assets/images/foods/naga-pork.webp', caption: 'Naga Pork with Bamboo Shoot (Nagaland)' }
+};
 
 document.addEventListener('DOMContentLoaded', async () => {
     await loadInitialData();
@@ -61,7 +69,7 @@ function renderRegionTabs() {
         const num = String(idx + 1).padStart(2, '0');
         return `
             <button type="button" class="region-panel-btn" role="tab" data-id="${r.id}" onclick="handleTabClick(${r.id})">
-                <span class="region-btn-num">ZONE ${num}</span>
+                <span class="region-btn-num">Region ${num}</span>
                 <span class="region-btn-name">${escapeHtml(r.name)}</span>
                 <span class="region-btn-meta">${stateCount} States · ${r.food_count || 0} Dishes</span>
             </button>
@@ -88,46 +96,48 @@ async function selectRegion(region) {
 
     const infoContainer = document.getElementById('regionDetailBox');
     const regionStates = allStates.filter(s => s.region_id === region.id);
-    const zoneIndex = String(allRegions.findIndex(r => r.id === region.id) + 1).padStart(2, '0');
+    const feature = regionFeaturePhoto[region.name] || { img: '/assets/images/foods/hero-indian-thali.webp', caption: region.name };
 
     if (infoContainer) {
         infoContainer.innerHTML = `
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
+            <div class="zone-showcase-grid">
                 <div>
-                    <span class="section-index-label">Zone ${zoneIndex} · Regional Dossier</span>
-                    <h2 style="font-family: var(--font-display); font-size: 2.15rem; color: var(--brand-primary); line-height: 1.15;">
+                    <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
+                        <span class="section-kicker" style="margin-bottom: 0;">Culinary Zone Spotlight</span>
+                        <span class="season-pill">${region.food_count || 0} Traditional Dishes</span>
+                    </div>
+                    <h2 style="font-family: var(--font-display); font-size: 2.2rem; color: var(--brand-primary); line-height: 1.15; margin-bottom: 0.75rem;">
                         ${escapeHtml(region.name)}
                     </h2>
-                </div>
-                <div style="background-color: var(--surface-muted); border: 1px solid var(--border-strong); padding: 0.55rem 1rem; font-weight: 700; font-size: 0.85rem; color: var(--brand-primary);">
-                    ${region.food_count || 0} Documented Dishes
-                </div>
-            </div>
+                    <p style="font-size: 1rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1.25rem;">
+                        ${escapeHtml(region.description)}
+                    </p>
 
-            <p style="font-size: 1.02rem; color: var(--text-muted); margin-top: 0.85rem; line-height: 1.7;">
-                ${escapeHtml(region.description)}
-            </p>
+                    <div style="margin-bottom: 1.25rem;">
+                        <strong style="font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-subtle); display: block; margin-bottom: 0.45rem;">
+                            Browse States in ${escapeHtml(region.name)} (${regionStates.length})
+                        </strong>
+                        <div>
+                            ${regionStates.map(s => `
+                                <a href="/explore.html?state=${encodeURIComponent(s.name)}" class="state-chip" title="Explore dishes from ${escapeHtml(s.name)}">
+                                    ${escapeHtml(s.name)}${s.food_count ? ` (${s.food_count})` : ''}
+                                </a>
+                            `).join('')}
+                        </div>
+                    </div>
 
-            <div style="margin-top: 1.5rem; padding-top: 1.15rem; border-top: 1px solid var(--border-color); display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;">
-                <div>
-                    <strong style="font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--brand-secondary); display: block; margin-bottom: 0.6rem;">
-                        States &amp; Territories Represented (${regionStates.length})
-                    </strong>
-                    <div>
-                        ${regionStates.map(s => `
-                            <a href="/explore.html?state=${encodeURIComponent(s.name)}" class="state-chip" title="Browse dishes from ${escapeHtml(s.name)}">
-                                ${escapeHtml(s.name)}${s.food_count ? ` (${s.food_count})` : ''}
-                            </a>
-                        `).join('')}
-                    </div>
+                    <a href="/explore.html?region=${encodeURIComponent(region.name)}" class="btn btn-primary btn-sm">
+                        Explore ${escapeHtml(region.name)} Catalog →
+                    </a>
                 </div>
+
                 <div>
-                    <strong style="font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--brand-secondary); display: block; margin-bottom: 0.6rem;">
-                        Featured Dishes in ${escapeHtml(region.name)}
-                    </strong>
-                    <div id="representativeFoodsList">
-                        <span style="font-size: 0.88rem; color: var(--text-subtle);">Loading regional index...</span>
+                    <div class="food-story-photo-wrap" style="border-width: 4px;">
+                        <img src="${escapeHtml(feature.img)}" alt="${escapeHtml(feature.caption)}" />
                     </div>
+                    <p style="font-size: 0.8rem; color: var(--text-subtle); text-align: center; margin-top: 0.55rem;">
+                        Featured Dish: ${escapeHtml(feature.caption)}
+                    </p>
                 </div>
             </div>
         `;
@@ -143,7 +153,7 @@ async function loadFoodsForRegion(regionName) {
     grid.innerHTML = `
         <div class="state-container" style="grid-column: 1 / -1;">
             <div class="spinner"></div>
-            <h3 class="state-title">Loading Plates for ${escapeHtml(regionName)}...</h3>
+            <h3 class="state-title">Loading Dishes from ${escapeHtml(regionName)}...</h3>
         </div>
     `;
 
@@ -157,22 +167,11 @@ async function loadFoodsForRegion(regionName) {
 
         const foods = json.data || [];
 
-        const repListEl = document.getElementById('representativeFoodsList');
-        if (repListEl) {
-            repListEl.innerHTML = foods.length > 0
-                ? foods.slice(0, 6).map(f => `
-                    <a href="/food.html?slug=${encodeURIComponent(f.slug)}" class="state-chip" style="background-color: var(--surface-muted); color: var(--brand-primary);">
-                        ${escapeHtml(f.name)} ↗
-                    </a>
-                `).join('')
-                : `<span style="font-size: 0.88rem; color: var(--text-subtle);">No dishes archived yet.</span>`;
-        }
-
         if (foods.length === 0) {
             grid.innerHTML = `
                 <div class="state-container" style="grid-column: 1 / -1;">
-                    <h3 class="state-title">No Dishes Archived Yet</h3>
-                    <p class="state-desc">Entries for this geographical zone will appear here once added.</p>
+                    <h3 class="state-title">No Dishes Found</h3>
+                    <p class="state-desc">Dishes for ${escapeHtml(regionName)} will appear here once added.</p>
                 </div>
             `;
             return;
@@ -182,7 +181,7 @@ async function loadFoodsForRegion(regionName) {
     } catch (err) {
         grid.innerHTML = `
             <div class="state-container" style="grid-column: 1 / -1;">
-                <h3 class="state-title">Error Loading Regional Records</h3>
+                <h3 class="state-title">Error Loading Regional Dishes</h3>
                 <p class="state-desc">${escapeHtml(err.message)}</p>
             </div>
         `;

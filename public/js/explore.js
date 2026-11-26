@@ -1,7 +1,6 @@
 /**
- * BHARAT BHOJAN — THE INDIAN FOOD ATLAS
- * Explore Foods Page Logic: Real-time search, multi-filter combinations, active filter pills, sorting & mobile filter drawer.
- * Preserves exact API routes and query contracts.
+ * BHARAT BHOJAN — TASTE OF INDIA
+ * Explore Traditional Foods Catalog Logic
  */
 
 let allStates = [];
@@ -78,7 +77,7 @@ async function loadFilterDropdowns() {
             }
         }
     } catch (err) {
-        console.error('Failed to load filter metadata:', err);
+        console.error('Failed to load filter options:', err);
     }
 }
 
@@ -118,7 +117,7 @@ function attachEventListeners() {
         mobileToggle.addEventListener('click', () => {
             const isOpen = filterRail.classList.toggle('open');
             mobileToggle.setAttribute('aria-expanded', String(isOpen));
-            mobileToggle.textContent = isOpen ? '✕ Close Filters Panel' : '⚙ Open Filters Panel';
+            mobileToggle.textContent = isOpen ? '✕ Hide Filters' : '⚙ Show Filters';
         });
     }
 
@@ -127,7 +126,7 @@ function attachEventListeners() {
             clearTimeout(debounceTimer);
             debounceTimer = setTimeout(() => {
                 fetchAndRenderFoods();
-            }, 280);
+            }, 260);
         });
     }
 
@@ -157,8 +156,8 @@ function renderActiveFilters() {
     if (!strip) return;
 
     const filters = [
-        { id: 'searchInput', label: 'Query', val: (document.getElementById('searchInput')?.value || '').trim() },
-        { id: 'filterRegion', label: 'Zone', val: document.getElementById('filterRegion')?.value || '' },
+        { id: 'searchInput', label: 'Search', val: (document.getElementById('searchInput')?.value || '').trim() },
+        { id: 'filterRegion', label: 'Region', val: document.getElementById('filterRegion')?.value || '' },
         { id: 'filterState', label: 'State', val: document.getElementById('filterState')?.value || '' },
         { id: 'filterSeason', label: 'Season', val: document.getElementById('filterSeason')?.value || '' },
         { id: 'filterCategory', label: 'Category', val: document.getElementById('filterCategory')?.value || '' },
@@ -195,8 +194,8 @@ async function fetchAndRenderFoods() {
     grid.innerHTML = `
         <div class="state-container" style="grid-column: 1 / -1;">
             <div class="spinner"></div>
-            <h3 class="state-title">Querying the Food Atlas...</h3>
-            <p class="state-desc">Retrieving regional culinary entries from SQLite archive.</p>
+            <h3 class="state-title">Finding Traditional Dishes...</h3>
+            <p class="state-desc">Filtering authentic foods across states, seasons, and ingredients.</p>
         </div>
     `;
 
@@ -222,23 +221,23 @@ async function fetchAndRenderFoods() {
         const result = await response.json();
 
         if (!response.ok || !result.success) {
-            throw new Error(result.message || 'Failed to retrieve food records.');
+            throw new Error(result.message || 'Failed to load traditional dishes.');
         }
 
         const foods = result.data || [];
 
         if (resultsCountEl) {
-            resultsCountEl.innerHTML = `Showing <strong>${foods.length}</strong> cataloged entries`;
+            resultsCountEl.innerHTML = `Showing <strong>${foods.length}</strong> traditional ${foods.length === 1 ? 'dish' : 'dishes'}`;
         }
 
         if (foods.length === 0) {
             grid.innerHTML = `
                 <div class="state-container" style="grid-column: 1 / -1;">
-                    <h3 class="state-title">No Matching Atlas Entries Found</h3>
+                    <h3 class="state-title">No Matching Dishes Found</h3>
                     <p class="state-desc">
-                        No traditional food records matched your active search or filter criteria. Clear filters to view the full archive.
+                        No traditional Indian dishes matched those filters. Try clearing one or browsing all dishes.
                     </p>
-                    <button type="button" class="btn btn-primary" onclick="resetAllFilters()">Reset All Filters</button>
+                    <button type="button" class="btn btn-primary" onclick="resetAllFilters()">Clear All Filters</button>
                 </div>
             `;
             return;
@@ -249,9 +248,9 @@ async function fetchAndRenderFoods() {
         console.error('Fetch error:', error);
         grid.innerHTML = `
             <div class="state-container" style="grid-column: 1 / -1;">
-                <h3 class="state-title">Unable to Query Archive</h3>
+                <h3 class="state-title">Unable to Load Dishes</h3>
                 <p class="state-desc">${escapeHtml(error.message)}</p>
-                <button type="button" class="btn btn-secondary" onclick="fetchAndRenderFoods()">Retry Query</button>
+                <button type="button" class="btn btn-secondary" onclick="fetchAndRenderFoods()">Retry</button>
             </div>
         `;
     }
